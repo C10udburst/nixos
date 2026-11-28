@@ -157,6 +157,17 @@ const SHARED_POLL_MS = FAST ? 60 : 2_000;
 /** How long an unscoped lease may sit idle before being dropped. */
 const STALE_ANON_MS = 30 * 60_000;
 
+/**
+ * Nudge every other conversation on this note: the machine or the wire just moved, and
+ * a parked one should look now rather than when its own nap ends.
+ */
+function stir(note: string, except?: Lease): void {
+    if (!note) return;
+    for (const lease of SHARED.leases.values()) {
+        if (lease !== except && lease.note === note) lease.wake();
+    }
+}
+
 const STATUS_KEY = "evo-x2-queue";
 
 // ------------------------------------------------------------------ types
@@ -305,6 +316,8 @@ class Lease {
     joinedAtMs = 0;
     /** Single-flight: every gate caller in this conversation awaits one pass. */
     flight: Promise<void> | undefined;
+    /** Set by a parked pass: how long to sleep before the gate looks again. */
+    parkedMs: number | undefined;
     private wakeFn: (() => void) | undefined;
     private lastExtendAttemptMs = 0;
     private lastSeenMs = Date.now();
@@ -419,6 +432,7 @@ class Lease {
         if (!group || group.streaming !== this) return;
         group.streaming = undefined;
         group.seats.delete(this);
+        stir(this.note, this);
     }
 
     /** Drop every trace of this conversation from its note (session gone). */
@@ -432,9 +446,42 @@ class Lease {
         group.seats.delete(this);
     }
 
-    /** True once any of our rows sits in the waitlist, so we never queue twice. */
-    inLine(): boolean {
-        return this.ourRows.size > 0;
+    /** Is the active row one this conversation may take over as its own? */
+    canAdopt(active: ActiveReservation | null | undefined): boolean {
+        return !!active && (this.isOurs(active) || this.ownsNote(active));
+    }
+
+    /**
+     * Still standing in the waitlist, so we never queue twice. Given the live state, a
+     * row only counts while the server still lists it: one it dropped, promoted or
+     * expired is not a place in line, and counting it parks us on a free machine.
+     */
+    inLine(state?: ReservationState): boolean {
+        if (!this.ourRows.size) return false;
+        if (!state) return true;
+        for (const id of this.ourRows) {
+            if (state.queue?.some((entry) => entry.id === id)) return true;
+        }
+        return false;
+    }
+
+    /**
+     * Forget waitlist rows the server no longer lists — ours and the group's. Runs on
+     * every gate pass except the one where a live active row is ours, whose id stays as
+     * the ownership anchor.
+     */
+    forgetGoneRows(state: ReservationState): void {
+        if (this.isOurs(state.active)) return;
+        const listed = new Set((state.queue ?? []).map((entry) => entry.id));
+        for (const id of [...this.ourRows]) {
+            if (!listed.has(id)) this.ourRows.delete(id);
+        }
+        const group = this.note ? noteGroups.get(this.note) : undefined;
+        if (group) {
+            for (const id of [...group.queued]) {
+                if (!listed.has(id)) group.queued.delete(id);
+            }
+        }
     }
 
     /**
@@ -467,13 +514,17 @@ class Lease {
         };
     }
 
+    /**
+     * Take an active row as ours. Deliberately not recorded in `ourRows`: that set is
+     * the waitlist, and `identity` is what makes an active row ours. A dead row id left
+     * behind there reads as a place in line and stops this conversation queueing again.
+     */
     adopt(active: ActiveReservation): void {
         const expiresAtMs =
             typeof active.expires_at === "number"
                 ? active.expires_at * 1000
                 : Date.now() + this.wantedMinutes * 60_000;
         this.identity = { id: active.id, expiresAtMs };
-        this.ourRows.add(active.id);
     }
 
 
@@ -550,7 +601,11 @@ class Lease {
             // typing the same note share one reservation on the server; adopting it
             // would make each of them an owner who streams immediately — and who can
             // release the machine while the other is still working.
-            if (res.status === "already_active" && act && this.ourRows.has(act.id)) {
+            if (
+                res.status === "already_active" &&
+                act &&
+                (this.identity?.id === act.id || this.ourRows.has(act.id))
+            ) {
                 this.adopt(act);
                 return { kind: "held" };
             }
@@ -621,9 +676,17 @@ class Lease {
                 return;
             } catch (err) {
                 if (err instanceof ApiError && err.status === 409 && minutes > EXTEND_MIN_MINUTES) continue;
+                // Nothing was added, so the current expiry stands and is re-won when it
+                // passes. Say so: a silent no-show here looks like a stuck gate.
+                const why = err instanceof Error ? err.message : "error";
+                this.status(`evo-x2: extend refused (${why}) — ${formatRemaining(this.identity?.expiresAtMs)} left`);
                 return;
             }
         }
+        this.say(
+            `cannot extend past a scheduled slot — the lease ends in ${formatRemaining(this.identity?.expiresAtMs)}`,
+            "warning",
+        );
     }
 
     /**
@@ -645,7 +708,7 @@ class Lease {
                 // The server expires the slot on its own.
             }
         }
-        for (const row of state.queue) {
+        for (const row of state.queue ?? []) {
             if (!this.ourRows.has(row.id) && !this.ownsNote(row)) continue;
             try {
                 await this.api("/cancel", { id: row.id });
@@ -667,20 +730,22 @@ class Lease {
                 continue;
             }
             // An identity only lives while its row is the active one.
+            const heldOne = !!this.identity;
             if (this.identity && state.active?.id !== this.identity.id) this.identity = undefined;
-            // Waitlist rows the server no longer lists were dropped (cancelled or
-            // retained away): forget them so the join-the-FIFO check stays honest.
-            if (state.active && !this.isOurs(state.active)) {
-                for (const id of this.ourRows) {
-                    if (!state.queue?.some((e) => e.id === id)) this.ourRows.delete(id);
-                }
+            // Rows the server dropped, promoted or let expire are not places in line.
+            this.forgetGoneRows(state);
+            // Losing the machine mid-session is worth saying out loud, but only when this
+            // pass cannot straighten it out by adopting the row that is active now — a
+            // promotion or a sibling's handover is not a lost lease.
+            if (heldOne && !this.identity && !this.canAdopt(state.active)) {
+                this.say("lease ended — queueing for the machine again", "warning");
             }
             // Someone else holds the box: join the FIFO once with our own comment
             // (or a sibling's identical one), then watch for promotion.
             if (
                 state.active &&
                 !this.isOurs(state.active) &&
-                !this.inLine() &&
+                !this.inLine(state) &&
                 !this.noteQueued(state)
             ) {
                 const outcome = await this.reserve(this.wantedMinutes);
@@ -710,7 +775,7 @@ class Lease {
                 this.status(`evo-x2: your turn on "${this.note}"`);
                 return;
             }
-            if (!state.active && !this.inLine() && !this.noteQueued(state)) {
+            if (!state.active && !this.inLine(state) && !this.noteQueued(state)) {
                 const outcome = await this.reserve(this.wantedMinutes);
                 if (outcome.kind === "held") {
                     this.status(this.heldStatus());
@@ -727,10 +792,14 @@ class Lease {
                 await this.nap(MIN_WAIT_MS, signal);
                 continue;
             }
-            // Somebody else's machine, and we are in line for it. Give the wire back
-            // and come away empty-handed: sitting on it while parked would stall every
-            // other conversation, and sleeping here would keep this caller out of the
-            // gate. The gate re-checks on its own clock until the FIFO promotes us.
+            // Somebody else's machine, and we are in line for it. Give the wire back and
+            // come away empty-handed: sitting on it while parked would stall every other
+            // conversation. `gate` sleeps on the interval below until the FIFO promotes.
+            const leftMs =
+                typeof state.active.remaining_seconds === "number"
+                    ? state.active.remaining_seconds * 1000
+                    : MIN_WAIT_MS;
+            this.parkedMs = Math.min(MIN_WAIT_MS, Math.max(1_000, leftMs));
             this.releaseTurn();
             this.status(
                 `evo-x2: held by ${state.active.client_name ?? "another client"} (${formatDuration(state.active.remaining_seconds)} left)`,
@@ -771,6 +840,12 @@ class Lease {
             if (!mine) {
                 await this.nap(MIN_WAIT_MS, signal);
                 continue;
+            }
+            // The pass we drove ended empty-handed, which only happens when the machine
+            // belongs to somebody else, and it returns without sleeping. Sleeping here is
+            // what keeps the reservations API on a poll instead of a hot loop.
+            if (this.wantLease && !this.giveUp && !this.shuttingDown && !signal?.aborted) {
+                await this.nap(this.parkedMs ?? MIN_WAIT_MS, signal);
             }
         }
     }
@@ -834,6 +909,7 @@ class Lease {
     // ---------------------------------------------------------- lifecycle
 
     reset(ctx?: ExtensionContext): void {
+        this.parkedMs = undefined;
         this.forgetTurn();
         this.wantLease = false;
         this.giveUp = false;
@@ -860,6 +936,7 @@ class Lease {
         this.identity = undefined;
         this.ourRows.clear();
         this.releaseTurn();
+        stir(this.note, this);
         // Wipe the note's bookkeeping so a later /enqueue queues from scratch — but
         // only when we owned it and nobody else is still standing behind the comment.
         const group = this.note ? noteGroups.get(this.note) : undefined;
@@ -893,6 +970,7 @@ class Lease {
         await this.releaseAndCancel(); // ownership-checked against the live server state
         this.identity = undefined;
         this.ourRows.clear();
+        stir(this.note, this);
         this.status("evo-x2: idle — released; the next request will re-queue");
         this.say(`work settled with ${left} left — released the machine; next request re-queues`);
     }

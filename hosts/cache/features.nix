@@ -56,6 +56,11 @@ _: {
       web.enable = true;
     };
 
+    shell.utils.llm.pi.web = {
+      enable = true;
+      dash.enable = true;
+    };
+
     compat = {
       wine = true;
       waydroid = true;

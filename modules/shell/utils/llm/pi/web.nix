@@ -145,7 +145,7 @@ in {
     dash = {
       enable = lib.mkOption {
         type = lib.types.bool;
-        default = cfg.enable && false;
+        default = cfg.enable && true;
       };
 
       # 0.0.0.0 for the same reason pi-web is: server.web.pi-dash fronts this

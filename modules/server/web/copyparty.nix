@@ -77,14 +77,16 @@ in {
         # fails its uint16 SPIFF cases against Pillow 13, so skip just those: NixOS/nixpkgs#582776.
         nixpkgs.overlays = [
           (_final: prev: {
-            pythonPackagesExtensions = prev.pythonPackagesExtensions ++ [
-              (_pf: pp:
-                lib.optionalAttrs (pp ? pillow-jpls) {
-                  pillow-jpls = pp.pillow-jpls.overridePythonAttrs (old: {
-                    disabledTests = (old.disabledTests or []) ++ [ "test_encode_with_spiff_header" ];
-                  });
-                })
-            ];
+            pythonPackagesExtensions =
+              prev.pythonPackagesExtensions
+              ++ [
+                (_pf: pp:
+                  lib.optionalAttrs (pp ? pillow-jpls) {
+                    pillow-jpls = pp.pillow-jpls.overridePythonAttrs (old: {
+                      disabledTests = (old.disabledTests or []) ++ ["test_encode_with_spiff_header"];
+                    });
+                  })
+              ];
           })
         ];
 
