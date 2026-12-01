@@ -7,7 +7,7 @@
   pkgs,
   src,
 }: let
-  npmDepsHash = "sha256-HlvCsXAatJh0XKyAFIsCYDtVihL4j9qiw7UqcJGZ5iw=";
+  npmDepsHash = "sha256-t4CnB7B/3g8Bx1bqKcMRgZr3Xp9KmbjqENRg4x4ksAA=";
 
   version = (builtins.fromJSON (builtins.readFile (src + "/package.json"))).version;
 

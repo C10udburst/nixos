@@ -1202,11 +1202,11 @@
         "nixpkgs": "nixpkgs_3"
       },
       "locked": {
-        "lastModified": 1795818492,
-        "narHash": "sha256-TfODJVfoIbxxonuXJ5tvGpJnx9VNdT/FoeCnwqkuNrQ=",
+        "lastModified": 1796130233,
+        "narHash": "sha256-KVPGJZogSdr2g5VH+qyf4ZYErdfO4hkh7ilSySfnh6g=",
         "ref": "refs/heads/master",
-        "rev": "7c51019993a98aa6521206bcc6bcc000528dcfed",
-        "revCount": 154,
+        "rev": "92753d2f9e034ab5324d6487a8ca6280cf012471",
+        "revCount": 155,
         "type": "git",
         "url": "ssh://git@github.com/C10udburst/Organizeer.git"
       },
@@ -1248,11 +1248,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795821398,
-        "narHash": "sha256-PL4jlIGWa/HctCLxUwE9O6oD3mieNtQX5hiVqe9p1CA=",
+        "lastModified": 1795888858,
+        "narHash": "sha256-r76gSqU5akq6a7rbJGB8IMH3+8Wk3wAdkqiywn32DSM=",
         "owner": "C10udburst",
         "repo": "pi-dashboard",
-        "rev": "51555d8ba5be4713df45ee84484e29e00a681cbc",
+        "rev": "2cf3b065e047046bc7762be83716c05ae6c9c89b",
         "type": "github"
       },
       "original": {
@@ -1264,11 +1264,11 @@
     "pi-web": {
       "flake": false,
       "locked": {
-        "lastModified": 1795843762,
-        "narHash": "sha256-UzPByr9FYKgxyvGaWPAZjnpul+NTKdLAKdC5tJw7H1Q=",
+        "lastModified": 1796126751,
+        "narHash": "sha256-hE7zHYyNefrqQnSPggLDKTakmD2iYR1c3uNB6qDOEcA=",
         "owner": "agegr",
         "repo": "pi-web",
-        "rev": "3288d5456a1a51315efe1e9d74803883c923074b",
+        "rev": "8856ba23b1d731217fabf555cff689362ff6695f",
         "type": "github"
       },
       "original": {
