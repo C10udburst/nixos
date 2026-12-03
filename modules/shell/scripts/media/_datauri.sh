@@ -18,7 +18,7 @@ if [ -f "$1" ]; then
 
   printf "data:%s;base64,%s" \
     "$mimeType" \
-    "$(openssl base64 -in "$1" | tr -d "\n")"
+    "$(base64 -w 0 "$1")"
 else
   echo "$1 is not a file." >&2
   exit 1

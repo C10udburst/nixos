@@ -23,6 +23,7 @@ Nothing here gets installed with apt, pip or npm -g, and a program missing from 
 ```
 
 The leading `,` is the command's real name, not a typo. `,-x <program>` prints the store path instead of running, `,-s <program>` opens a shell with the package loaded.
+Don't execute commands using comma if you need tty, you will get `Failed to open tty: No such device or address`.
 {%- endif %}
 {%- if nix %}
 
