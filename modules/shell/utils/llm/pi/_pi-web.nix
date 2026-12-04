@@ -3,11 +3,14 @@
 # `next build` fetches Noto Sans Mono through `next/font/google`, which the
 # sandbox forbids, so both layouts import a shim instead and the CSS variable
 # the stylesheets already consume gets the client's own monospace stack.
+#
+# The dependency hash is the offline tree of the upstream package-lock.json and
+# therefore moves with every pi-web input bump: `./npmdeps` regenerates it.
 {
   pkgs,
   src,
 }: let
-  npmDepsHash = "sha256-t4CnB7B/3g8Bx1bqKcMRgZr3Xp9KmbjqENRg4x4ksAA=";
+  npmDepsHash = pkgs.lib.fileContents ./_npm-deps-hash;
 
   version = (builtins.fromJSON (builtins.readFile (src + "/package.json"))).version;
 

@@ -1,0 +1,59 @@
+#!/usr/bin/env bash
+#
+# Refreshes npm dependency hashes from the package-lock.json of locked flake inputs
+#
+# buildNpmPackage hashes the offline dependency tree it downloads, so an input
+# bump that touches an upstream lockfile invalidates the hash a module reads.
+# Rather than fishing the expected SRI out of a failed build log, this runs
+# prefetch-npm-deps over the locked source and rewrites the small hash file the
+# module reads with lib.fileContents.
+#
+#   ./npmdeps              refresh every entry
+#   ./npmdeps --check      exit non-zero when any hash no longer matches its lockfile
+#   ./npmdeps pi-web       restrict to the named inputs
+set -eo pipefail
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+pushd "$SCRIPT_DIR" > /dev/null
+
+# <hash file> <flake input> <lockfile inside the input>
+SPECS=(
+  "modules/shell/utils/llm/pi/_npm-deps-hash pi-web package-lock.json"
+)
+
+CHECK=0
+if [[ "${1:-}" == "--check" ]]; then CHECK=1; shift; fi
+
+PREFETCH=$(
+  nix build --no-link --print-out-paths --no-write-lock-file --impure --expr \
+    '(builtins.getFlake (toString ./.)).inputs.nixpkgs.legacyPackages.x86_64-linux.prefetch-npm-deps'
+)
+
+stale=0
+for spec in "${SPECS[@]}"; do
+  read -r file input lock <<<"$spec"
+  if (($# > 0)) && [[ ! " $* " =~ " $input " ]]; then continue; fi
+
+  src=$(nix eval --raw --impure --expr "(builtins.getFlake (toString ./.)).inputs.${input}.outPath")
+  [[ -f "$src/$lock" ]] || {
+    echo "❌ $input: no $lock in $src"
+    exit 1
+  }
+
+  hash=$("$PREFETCH/bin/prefetch-npm-deps" "$src/$lock" 2>/dev/null | tail -1)
+  current=$(cat "$file" 2>/dev/null || echo "missing")
+
+  if [[ "$hash" == "$current" ]]; then
+    echo "✅ $input: $(basename "$file") matches $lock"
+  elif ((CHECK)); then
+    echo "❌ $input: $(basename "$file") holds $current, $lock wants $hash"
+    stale=1
+  else
+    printf '%s\n' "$hash" >"$file"
+    echo "🔄 $input: $(basename "$file") → $hash"
+    stale=1
+  fi
+done
+
+popd > /dev/null
+exit "$stale"
