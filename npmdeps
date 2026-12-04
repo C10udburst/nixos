@@ -1,24 +1,33 @@
 #!/usr/bin/env bash
 #
-# Refreshes npm dependency hashes from the package-lock.json of locked flake inputs
+# Refreshes and checks the dependency-tree hashes of flake-input Node builds
 #
-# buildNpmPackage hashes the offline dependency tree it downloads, so an input
-# bump that touches an upstream lockfile invalidates the hash a module reads.
-# Rather than fishing the expected SRI out of a failed build log, this runs
-# prefetch-npm-deps over the locked source and rewrites the small hash file the
-# module reads with lib.fileContents.
+# A fixed-output fetch hashes the vendor tree a package manager materialises, so
+# the hash moves whenever either the upstream lockfile or the fetcher version in
+# scope moves. Rather than fishing the expected SRI out of a four-hour build log:
 #
-#   ./npmdeps              refresh every entry
-#   ./npmdeps --check      exit non-zero when any hash no longer matches its lockfile
+#   ./npmdeps              rewrite every npm hash this repo owns
+#   ./npmdeps --check      exit non-zero when any hash no longer matches (CI gate)
 #   ./npmdeps pi-web       restrict to the named inputs
+#
+# npm hashes live here, so a refresh writes them. pnpm hashes live in the input
+# repo, so those entries only recompute and report the remediation.
 set -eo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 pushd "$SCRIPT_DIR" > /dev/null
 
 # <hash file> <flake input> <lockfile inside the input>
-SPECS=(
+NPM_SPECS=(
   "modules/shell/utils/llm/pi/_npm-deps-hash pi-web package-lock.json"
+)
+
+# Inputs whose pnpm tree hash is pinned in their own repo: rebuilding them only
+# reaches the fetch, so a stale pin fails here in seconds instead of deep inside
+# a host build.
+# <flake input> <package attribute in that flake>
+PNPM_SPECS=(
+  "fetlife-browser packages.x86_64-linux.default"
 )
 
 CHECK=0
@@ -30,7 +39,8 @@ PREFETCH=$(
 )
 
 stale=0
-for spec in "${SPECS[@]}"; do
+
+for spec in "${NPM_SPECS[@]}"; do
   read -r file input lock <<<"$spec"
   if (($# > 0)) && [[ ! " $* " =~ " $input " ]]; then continue; fi
 
@@ -51,6 +61,31 @@ for spec in "${SPECS[@]}"; do
   else
     printf '%s\n' "$hash" >"$file"
     echo "🔄 $input: $(basename "$file") → $hash"
+    stale=1
+  fi
+done
+
+PNPM=$(
+  nix eval --raw --impure --expr \
+    '(builtins.getFlake (toString ./.)).inputs.nixpkgs.legacyPackages.x86_64-linux.pnpm.version'
+)
+
+for spec in "${PNPM_SPECS[@]}"; do
+  read -r input attr <<<"$spec"
+  if (($# > 0)) && [[ ! " $* " =~ " $input " ]]; then continue; fi
+
+  if log=$(nix build --no-link --no-write-lock-file --impure --expr "
+    (builtins.getFlake (toString ./.)).inputs.$input.$attr" 2>&1); then
+    echo "✅ $input: pnpm $PNPM fetch still resolves"
+  else
+    want=$(printf '%s\n' "$log" | grep -oE 'got:[[:space:]]+sha256-[A-Za-z0-9+/]{43}=' | tail -1 | awk '{print $2}')
+    if [[ -n "$want" ]]; then
+      echo "❌ $input: its pinned pnpm tree hash is stale, pnpm $PNPM wants $want"
+      echo "   bump it in the $input repo, with its own flake.lock, then: nix flake update $input"
+    else
+      echo "❌ $input: $attr failed to build"
+      printf '%s\n' "$log" | tail -8
+    fi
     stale=1
   fi
 done

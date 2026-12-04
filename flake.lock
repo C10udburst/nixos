@@ -295,11 +295,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1790456897,
-        "narHash": "sha256-95wUM2p+Aj8Ae/6jZoVk+BggPTWGIxz4mXRCJOFNpzc=",
+        "lastModified": 1796392879,
+        "narHash": "sha256-p73N1U6a7hyjA37jKh7FQ7a1ekrVlUdOhiH3j8fFiJg=",
         "ref": "refs/heads/main",
-        "rev": "5facdd90733a162542262e2d6e504b4fcc9df4a4",
-        "revCount": 31,
+        "rev": "6d6ebc0214c9c9b78233b8134b8c156adb375416",
+        "revCount": 33,
         "type": "git",
         "url": "ssh://git@github.com/C10udburst/fetlife-browser.git"
       },
