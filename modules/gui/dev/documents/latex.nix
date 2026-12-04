@@ -13,8 +13,7 @@ in {
   };
 
   config = lib.mkIf cfg {
-    environment.systemPackages = with pkgs; [
-      texlive.combined.scheme-medium
-    ];
+    # texlive.combined.* schemes are deprecated for removal in 27.05.
+    environment.systemPackages = [pkgs.texliveMedium];
   };
 }

@@ -52,6 +52,9 @@ in {
     };
 
     security.polkit.enable = true;
+    # 26.11 made the setuid pkexec wrapper opt-in; noctalia's polkit agent (and any
+    # `pkexec` from a shell) needs it, so keep the pre-26.11 behaviour.
+    security.polkit.enablePkexecWrapper = true;
     security.sudo.extraConfig = ''
       Defaults env_keep += "SSH_AUTH_SOCK"
     '';

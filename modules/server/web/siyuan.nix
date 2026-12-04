@@ -2,7 +2,6 @@
   config,
   lib,
   pkgs,
-  pkgsUnstable,
   ...
 }: let
   cfg = config.features.server.web.siyuan;
@@ -55,7 +54,7 @@ in {
 
           serviceConfig = {
             ExecStart = ''
-              ${pkgsUnstable.siyuan.kernel}/bin/kernel serve \
+              ${pkgs.siyuan.kernel}/bin/kernel serve \
                 --workspace=${storage}/siyuan \
                 --wd=${pkgs.siyuan}/share/siyuan/resources \
                 --port=6806

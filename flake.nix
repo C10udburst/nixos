@@ -10,10 +10,6 @@
       url = "github:ryantm/agenix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    antigravity-nix = {
-      url = "github:jacopone/antigravity-nix";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
     artcraft = {
       url = "github:mahlquistj/artcraft-flake";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -56,7 +52,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     home-manager = {
-      url = "github:nix-community/home-manager/release-26.05";
+      url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     import-tree.url = "github:denful/import-tree";
@@ -85,12 +81,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     nixos-hardware.url = "github:NixOS/nixos-hardware/master";
-    nixos-unstable.url = "github:nixos/nixpkgs/nixos-unstable";
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.05";
-    noctalia = {
-      url = "github:noctalia-dev/noctalia";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
+    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.11";
     noctalia-cloudburst = {
       url = "github:C10udburst/noctalia-v5";
       flake = false;
@@ -176,19 +167,11 @@
       flake = false;
     };
     stylix = {
-      url = "github:nix-community/stylix/release-26.05";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-    tailcat = {
-      url = "github:tailscale/tailcat";
+      url = "github:nix-community/stylix/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     webicons = {
       url = "github:C10udburst/webicons-nix";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-    zapfast = {
-      url = "github:crmne/zapfast";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };

@@ -3,7 +3,6 @@
   pkgs,
   lib,
   inputs,
-  pkgsUnstable,
   ...
 }: {
   imports = [
@@ -15,7 +14,7 @@
 
   # msi-ec out-of-tree kernel module for MSI Embedded Controller support
   boot.extraModulePackages = [
-    (pkgsUnstable.linuxKernel.packagesFor config.boot.kernelPackages.kernel).msi-ec
+    (pkgs.linuxKernel.packagesFor config.boot.kernelPackages.kernel).msi-ec
   ];
   boot.kernelModules = [
     "msi-ec"

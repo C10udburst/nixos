@@ -2,7 +2,6 @@
   config,
   lib,
   pkgs,
-  inputs,
   ...
 }: let
   cfg = config.features.shell.utils.llm.antigravity;
@@ -13,27 +12,8 @@ in {
     default = llmEnabled && true;
   };
 
-  config = lib.mkMerge [
-    {
-      flake-file.inputs = {
-        antigravity-nix = {
-          url = "github:jacopone/antigravity-nix";
-          inputs.nixpkgs.follows = "nixpkgs";
-        };
-      };
-    }
-    (lib.mkIf cfg {
-      environment.systemPackages =
-        lib.optionals
-        (
-          inputs ? antigravity-nix
-          && inputs.antigravity-nix ? packages
-          && inputs.antigravity-nix.packages ? ${pkgs.stdenv.hostPlatform.system}
-        )
-        [
-          #inputs.antigravity-nix.packages.${pkgs.stdenv.hostPlatform.system}.default
-          inputs.antigravity-nix.packages.${pkgs.stdenv.hostPlatform.system}.google-antigravity-cli
-        ];
-    })
-  ];
+  # antigravity(-cli) is in nixpkgs since 26.11, so the antigravity-nix input is gone.
+  config = lib.mkIf cfg {
+    environment.systemPackages = [pkgs.antigravity-cli];
+  };
 }

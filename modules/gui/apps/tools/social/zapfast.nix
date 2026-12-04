@@ -2,7 +2,6 @@
   config,
   lib,
   pkgs,
-  inputs,
   ...
 }: let
   cfg = config.features.gui.apps.tools.social.zapfast;
@@ -13,19 +12,8 @@ in {
     default = socialEnabled && true;
   };
 
-  config = lib.mkMerge [
-    {
-      flake-file.inputs = {
-        zapfast = {
-          url = "github:crmne/zapfast";
-          inputs.nixpkgs.follows = "nixpkgs";
-        };
-      };
-    }
-    (lib.mkIf cfg {
-      environment.systemPackages = [
-        inputs.zapfast.packages.${pkgs.stdenv.hostPlatform.system}.default
-      ];
-    })
-  ];
+  config = lib.mkIf cfg {
+    # zapfast is in nixpkgs since 26.11, no input needed.
+    environment.systemPackages = [pkgs.zapfast];
+  };
 }

@@ -21,7 +21,7 @@
 
   greetdSessionScript = pkgs.writeShellScript "greetd-session" ''
     ${lib.optionalString (config.features.core.hardware.touchscreen or false) "auto-rotate &"}
-    exec ${config.programs.regreet.package}/bin/regreet
+    exec ${config.services.displayManager.regreet.package}/bin/regreet
   '';
 in {
   options.features.gui.greeter.regreet = lib.mkOption {
@@ -35,7 +35,7 @@ in {
       user = "greeter";
     };
 
-    programs.regreet = {
+    services.displayManager.regreet = {
       enable = true;
       settings = {
         widget.clock = {

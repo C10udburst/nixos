@@ -2,7 +2,6 @@
   config,
   lib,
   pkgs,
-  pkgsUnstable,
   ...
 }: let
   cfg = config.features.server.web.karakeep;
@@ -75,7 +74,7 @@ in {
 
         services.karakeep = {
           enable = true;
-          package = pkgsUnstable.karakeep;
+          package = pkgs.karakeep;
           environmentFile = config.age.secrets.karakeep-env.path;
           browser.enable = true;
           meilisearch.enable = true;

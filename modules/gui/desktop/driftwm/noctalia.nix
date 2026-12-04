@@ -120,10 +120,6 @@ in {
   config = lib.mkMerge [
     {
       flake-file.inputs = {
-        noctalia = {
-          url = "github:noctalia-dev/noctalia";
-          inputs.nixpkgs.follows = "nixpkgs";
-        };
         noctalia-community-plugins = {
           url = "github:noctalia-dev/community-plugins";
           flake = false;
@@ -138,11 +134,9 @@ in {
       home-manager.users.cloudburst = {config, ...}: let
         colors = config.lib.stylix.colors.withHashtag;
       in {
-        imports =
-          lib.optional (
-            inputs ? noctalia && inputs.noctalia ? homeModules
-          )
-          inputs.noctalia.homeModules.default;
+        # Stylix 26.11 grew a noctalia target that writes the same settings by hand
+        # below (palette `Stylix.json`, theme, opacity, fonts), so leave it off.
+        stylix.targets.noctalia.enable = false;
 
         home.packages = with pkgs;
           [
@@ -214,8 +208,11 @@ in {
           };
         };
 
+        # Noctalia 5.6 is packaged in nixpkgs together with its home-manager module,
+        # so the upstream flake input is gone.
         programs.noctalia = {
           enable = true;
+          package = pkgs.noctalia;
           settings = {
             shell = {
               setup_wizard_enabled = false;

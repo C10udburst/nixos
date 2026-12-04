@@ -53,7 +53,8 @@ in {
         lib.optionals cfg.core (
           with pkgs; [
             android-tools
-            jmtpfs
+            # jmtpfs was dropped from nixpkgs as unmaintained; mtp-mount is its fuse3 successor
+            mtp-mount
             android-file-transfer
           ]
         )

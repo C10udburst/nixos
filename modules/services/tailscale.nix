@@ -30,14 +30,6 @@ in {
   };
 
   config = lib.mkMerge [
-    {
-      flake-file.inputs = {
-        tailcat = {
-          url = "github:tailscale/tailcat";
-          inputs.nixpkgs.follows = "nixpkgs";
-        };
-      };
-    }
     (lib.mkIf cfg.enable {
       services.tailscale = {
         enable = true;

@@ -2,7 +2,6 @@
   config,
   lib,
   pkgs,
-  inputs,
   ...
 }: let
   cfg = config.features.shell.utils.nettools;
@@ -14,23 +13,21 @@ in {
   };
 
   config = lib.mkIf cfg {
-    environment.systemPackages = with pkgs;
-      [
-        netcat-gnu
-        nmap
-        dnsutils
-        traceroute
-        nettools
-        websocat
-        lsof
-        wakeonlan
-        inetutils
-        wirelesstools
-        socat
-      ]
-      ++ lib.optionals (inputs ? tailcat && inputs.tailcat ? packages && inputs.tailcat.packages ? ${pkgs.stdenv.hostPlatform.system}) [
-        inputs.tailcat.packages.${pkgs.stdenv.hostPlatform.system}.default
-      ];
+    environment.systemPackages = with pkgs; [
+      netcat-gnu
+      nmap
+      dnsutils
+      traceroute
+      nettools
+      websocat
+      lsof
+      wakeonlan
+      inetutils
+      wirelesstools
+      socat
+      # tailcat is in nixpkgs since 26.11, no input needed
+      tailcat
+    ];
 
     programs.wireshark = {
       enable = true;

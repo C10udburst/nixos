@@ -46,28 +46,29 @@ in {
         suspend = "i2pd.service";
       })
       {
+        # 26.11 replaced the structured i2pd options with the RFC42 `settings` free-form config.
         services.i2pd = {
           enable = true;
-          port = 4567;
-          upnp.enable = true;
-          addressbook = {
-            defaulturl = "http://shx5vqsw7usdaunyzr2qmes2fq37oumybpudrd4jjj4e4vk4uusa.b32.i2p/hosts.txt";
-            subscriptions = [
-              "http://shx5vqsw7usdaunyzr2qmes2fq37oumybpudrd4jjj4e4vk4uusa.b32.i2p/hosts.txt"
-              "http://reg.i2p/hosts.txt"
-              "http://stats.i2p/cgi-bin/newhosts.txt"
-              "http://identiguy.i2p/hosts.txt"
-            ];
-          };
-          proto.http = {
-            enable = true;
-            address = "127.0.0.1";
-            port = 7657;
-            strictHeaders = false;
-            hostname = "i2prouter.local";
-          };
-          proto.httpProxy = {
-            enable = true;
+          settings = {
+            port = 4567;
+            upnp.enabled = true;
+            addressbook = {
+              defaulturl = "http://shx5vqsw7usdaunyzr2qmes2fq37oumybpudrd4jjj4e4vk4uusa.b32.i2p/hosts.txt";
+              subscriptions = [
+                "http://shx5vqsw7usdaunyzr2qmes2fq37oumybpudrd4jjj4e4vk4uusa.b32.i2p/hosts.txt"
+                "http://reg.i2p/hosts.txt"
+                "http://stats.i2p/cgi-bin/newhosts.txt"
+                "http://identiguy.i2p/hosts.txt"
+              ];
+            };
+            http = {
+              enabled = true;
+              address = "127.0.0.1";
+              port = 7657;
+              strictheaders = false;
+              hostname = "i2prouter.local";
+            };
+            httpproxy.enabled = true;
           };
         };
 

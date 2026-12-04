@@ -56,6 +56,8 @@ in {
       programs.nushell = {
         enable = true;
         package = pkgs.nushell;
+        # New in HM 26.11: source the HM/system session env in env.nu (new default).
+        loadSessionVariables = true;
         extraConfig =
           ''
             $env.config.show_banner = false

@@ -46,10 +46,7 @@ in {
               inputs ? driftwm
               && inputs.driftwm ? packages
               && inputs.driftwm.packages ? ${prev.stdenv.hostPlatform.system}
-            then
-              inputs.driftwm.packages.${prev.stdenv.hostPlatform.system}.default.overrideAttrs (_: {
-                doCheck = false;
-              })
+            then inputs.driftwm.packages.${prev.stdenv.hostPlatform.system}.default
             else prev.driftwm or null;
         })
       ];

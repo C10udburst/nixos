@@ -50,7 +50,7 @@ in {
           stateDir = "${storage}/gitea";
           settings = {
             server = {
-              DOMAIN = "git.${baseDomain}";
+              # Gitea 28 dropped DOMAIN; ROOT_URL is the single source of truth.
               ROOT_URL = "https://git.${baseDomain}/";
               HTTP_PORT = 3000;
               DISABLE_SSH = true;

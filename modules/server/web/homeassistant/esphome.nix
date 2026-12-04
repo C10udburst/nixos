@@ -28,7 +28,8 @@ in {
       ];
 
       systemd.services.esphome.serviceConfig = {
-        ExecStart = lib.mkForce "${pkgs.esphome}/bin/esphome dashboard --address 127.0.0.1 --port 6052 ${esphomeDir}";
+        # The module hardcodes /var/lib/esphome, so keep the projects on shared storage.
+        ExecStart = lib.mkForce "${lib.getExe pkgs.esphome-device-builder} --host=127.0.0.1 --port=6052 ${esphomeDir}";
         WorkingDirectory = lib.mkForce esphomeDir;
         ReadWritePaths = [esphomeDir];
         ExecPaths = [esphomeDir];
@@ -38,7 +39,6 @@ in {
         enable = true;
         port = 6052;
         address = "127.0.0.1";
-        usePing = true;
       };
 
       networking.firewall.allowedUDPPorts = [5353];

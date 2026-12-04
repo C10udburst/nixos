@@ -12,16 +12,15 @@ in {
   };
 
   config = lib.mkIf cfg.fuse {
+    # 26.11 made this module opt-in; consumers must enable it themselves.
+    programs.fuse.enable = true;
     programs.fuse.userAllowOther = true;
 
-    environment.systemPackages =
-      [
-        pkgs.cifs-utils
-        pkgs.sshfs
-      ]
-      ++ lib.optionals (config.features.gui.dev.android.enable or false) [
-        pkgs.adbfs-rootless
-      ];
+    # adbfs-rootless was dropped together with fuse2; adb from features.gui.dev.android covers devices.
+    environment.systemPackages = [
+      pkgs.cifs-utils
+      pkgs.sshfs
+    ];
 
     age.secrets.smb-secrets = {
       file = ../../../secrets/smb-secrets.age;
