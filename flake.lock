@@ -296,11 +296,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1788643948,
-        "narHash": "sha256-7hcapPzAcjhbfbIo5XCME4KEyUBwS4vC9KEBEa4ATuA=",
+        "lastModified": 1796389436,
+        "narHash": "sha256-g3ztDFNQPm2k+sv1ewgsAXodPYd5T0o6+CP/ZyrhRG0=",
         "owner": "C10udburst",
         "repo": "driftwm-desktop",
-        "rev": "c7c52167e75fea0c629d0cef6d7aad98a2d8a36d",
+        "rev": "133389a128a312396a0c90e0c0ec0a06fa264425",
         "type": "github"
       },
       "original": {
@@ -1248,11 +1248,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795888858,
-        "narHash": "sha256-r76gSqU5akq6a7rbJGB8IMH3+8Wk3wAdkqiywn32DSM=",
+        "lastModified": 1796394946,
+        "narHash": "sha256-5BVoPa/18YRGPGgLebySc3NDhYBha+MkQQrjk5X4mbw=",
         "owner": "C10udburst",
         "repo": "pi-dashboard",
-        "rev": "2cf3b065e047046bc7762be83716c05ae6c9c89b",
+        "rev": "d216a87f11974d9201f2ab3febf56fdd798c702d",
         "type": "github"
       },
       "original": {

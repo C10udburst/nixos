@@ -8,6 +8,7 @@
   isSlow = config.features.core.hardware.slow or false;
   isTouchscreen = config.features.core.hardware.touchscreen or false;
   noctaliaEnabled = config.features.gui.desktop.driftwm.noctalia.enable or false;
+  desktopEnabled = config.features.gui.desktop.driftwm.desktop or false;
 
   # keybinding help menu shown on mod+f1 (uses the rofi -> noctalia dmenu compat shim)
   helpDmenu = pkgs.writeShellApplication {
@@ -199,10 +200,11 @@ in {
             mousePassApps
           )
         )
-        ++ lib.optionals (cfg.desktop or false) [
+        ++ lib.optionals desktopEnabled [
           {
             app_id = "driftwm.desktop";
-            widget = true;
+            title = "driftwm-desktop-icon-*";
+            widget = "movable";
             decoration = "none";
           }
         ]
@@ -221,7 +223,7 @@ in {
             cfg.extracmds
             ++ lib.optional isTouchscreen "auto-rotate"
             ++ lib.optional noctaliaEnabled "noctalia"
-            ++ lib.optional (cfg.desktop or false) "driftwm-desktop";
+            ++ lib.optional desktopEnabled "driftwm-desktop";
           window_placement = "auto";
           env = {
             "_JAVA_AWT_WM_NONREPARENTING" = "1";
@@ -247,9 +249,13 @@ in {
           };
           cursor.inactive_opacity = 0.25;
           mouse = {
-            on-canvas = lib.optionalAttrs noctaliaEnabled {
-              "right" = "spawn noctalia msg panel-toggle launcher";
-            };
+            on-canvas =
+              lib.optionalAttrs (noctaliaEnabled && !desktopEnabled) {
+                "right" = "spawn noctalia msg panel-toggle launcher";
+              }
+              // lib.optionalAttrs desktopEnabled {
+                "right" = "spawn driftwm-desktop menu";
+              };
             anywhere = {
               "ctrl+alt+trackpad-scroll" = "pan-viewport";
               "ctrl+alt+left" = "pan-viewport";

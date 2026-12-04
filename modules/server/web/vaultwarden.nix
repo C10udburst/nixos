@@ -24,9 +24,9 @@ in {
           "vaultwarden"
         ];
         port = 8222;
-        suspend = [
-          "vaultwarden.service"
-        ];
+        # Never suspend: a password manager has to answer on the first request,
+        # and the Sablier wake-up round-trip is one more thing between the user
+        # and the vault they are already late for.
         oidc = {
           id = "vaultwarden";
           name = "Vaultwarden";

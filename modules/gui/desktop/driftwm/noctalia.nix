@@ -20,6 +20,8 @@
   hasNixIndex = config.features.shell.utils.nix or false;
   hasVoxtype = config.features.gui.services.voxtype.enable or false;
   hasOsk = steviaEnabled || handwritingEnabled;
+  # rylos/usb-manager mounts, unlocks and safely removes media via udisksctl
+  usbManagerEnabled = cfg.plugins.hardware && !slow;
 
   pluginMap = {
     battery-threshold = "damian-ds7/battery-threshold";
@@ -32,17 +34,17 @@
     drive-health = "gustav0ar/drive-health";
     hassio = "pozzoo/hassio";
     voxtype = "gabedunn/voxtype";
-    mini-docker = "8bury/mini-docker";
+    shipyard = "ishan0121/shipyard";
     phone-connect = "icefish/phone-connect";
     procmon = "weinguyen/procmon";
     screen-toolkit = "cloudburst/screen-toolkit";
     tailscale = "davemhammer/tailscale";
-    udiskie = "aristides/udiskie";
+    usb-manager = "rylos/usb-manager";
     vpn-manager = "andrewdems/vpn-manager";
   };
 
   batteryPluginNames = lib.optionals cfg.plugins.batteryThreshold ["battery-threshold"];
-  dockerPluginNames = lib.optionals (hasDocker && !slow && cfg.plugins.containers) ["mini-docker"];
+  containerPluginNames = lib.optionals (hasDocker && !slow && cfg.plugins.containers) ["shipyard"];
   tailscalePluginNames = lib.optionals (hasTailscale && cfg.plugins.connectivity) ["tailscale"];
   vpnPluginNames = lib.optionals (hasOpenvpn && cfg.plugins.connectivity) ["vpn-manager"];
   nixIndexPluginNames = lib.optionals hasNixIndex ["cloudburst-nix"];
@@ -62,11 +64,11 @@
     ++ lib.optionals (!slow) ["crashes"]
     ++ lib.optionals (cfg.plugins.hardware && !slow) [
       "drive-health"
-      "udiskie"
+      "usb-manager"
     ]
     ++ lib.optionals (cfg.plugins.connectivity && !slow) ["phone-connect"]
     ++ batteryPluginNames
-    ++ dockerPluginNames
+    ++ containerPluginNames
     ++ tailscalePluginNames
     ++ vpnPluginNames
     ++ nixIndexPluginNames
@@ -157,7 +159,6 @@ in {
           ])
           ++ (lib.optionals mobile [upower])
           ++ (lib.optionals (!slow) [
-            udiskie
             smartmontools
             kdePackages.kdeconnect-kde
             sshfs
@@ -495,7 +496,7 @@ in {
                           "privacy"
                         ]
                         ++ (lib.optionals (!slow) [
-                          "udiskie_status"
+                          "usb_manager"
                           "drive_summary"
                         ]);
                     }
@@ -533,7 +534,7 @@ in {
                           "procmon_widget"
                           "crashes_button"
                         ])
-                        ++ lib.optionals (hasDocker && !slow) ["mini-docker"];
+                        ++ lib.optionals (hasDocker && !slow) ["shipyard"];
                     }
                   ]
                   ++ lib.optionals (steviaEnabled || handwritingEnabled) [
@@ -585,10 +586,7 @@ in {
                 result_placement = "attached";
                 selected-ocr-lang = "eng+pl"; # Dont use cammelCase here
               };
-              "${udiskie}" = {
-                manager_open_near_click = true;
-                file_manager_cmd = "dolphin";
-              };
+              "${usb-manager}".file_manager = "dolphin";
               "${drive-health}".drives_placement = "attached";
               "${phone-connect}".panel_placement = "floating";
               "${hassio}" = {
@@ -601,7 +599,7 @@ in {
                 terminal_cmd = "konsole --workdir /home/cloudburst/nixos -e";
               };
               "${battery-threshold}".panel_placement = "attached";
-              "${mini-docker}".manager_placement = "attached";
+              "${shipyard}".manager_placement = "attached";
               "${tailscale}".manager_placement = "attached";
               "${vpn-manager}".panel_placement = "attached";
               "${voxtype}".osd_enabled = true;
@@ -643,7 +641,7 @@ in {
                     right = "panel-toggle control-center system";
                   };
                 };
-                udiskie_status.type = "${udiskie}:status";
+                usb_manager.type = "${usb-manager}:bar";
                 hassio_status.type = "${hassio}:status";
                 voxtype_status.type = "${voxtype}:status";
                 drive_summary.type = "${drive-health}:summary";
@@ -663,7 +661,7 @@ in {
                 battery-threshold.type = "${battery-threshold}:battery-threshold";
               }
               // lib.optionalAttrs hasDocker {
-                mini-docker.type = "${mini-docker}:mini-docker";
+                shipyard.type = "${shipyard}:shipyard";
               }
               // lib.optionalAttrs hasTailscale {
                 tailscale_status.type = "${tailscale}:status";
@@ -694,6 +692,9 @@ in {
           };
         };
       };
+    })
+    (lib.mkIf (cfg.enable && usbManagerEnabled) {
+      services.udisks2.enable = true;
     })
     (lib.mkIf (cfg.enable && cfg.plugins.batteryThreshold) {
       users.groups.battery_ctl = {};
