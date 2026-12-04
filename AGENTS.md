@@ -253,7 +253,7 @@ Modules coordinate this via conditional defaults referencing the parent node's e
     default = config.features.<parent>.enable && canonicalDefault;
   };
   ```
-- Modules receive common helpers as a first-class module argument: `{ config, lib, pkgs, helpers, ... }:` (e.g. `helpers.render`, `helpers.cleanColors`, `helpers.associatePackage`).
+- Modules receive common helpers as a first-class module argument: `{ config, lib, pkgs, helpers, ... }:` (e.g. `helpers.render`, `helpers.cleanColors`, `helpers.associatePackage`, `helpers.mkTOML`).
 
 ---
 
@@ -354,8 +354,11 @@ Each host directory under `hosts/<hostname>/` is organized into four distinct fi
    Never use `pkgs.fetchurl` directly for external archives or binaries. Always declare all external URLs, archives, and dependencies co-located in `flake-file.inputs` (e.g. with `flake = false;`), and run `./flake` to regenerate `flake.nix`.
 9. **Option Definition Convention (No `coercedTo lib.types.bool`)**:
    Never use `lib.types.coercedTo lib.types.bool`. Keep option definitions simple:
-   - If a given `options.features` node has children or other config flags, use `options.features.<path>.enable = parent && true/false` (defined alongside its sibling options/submodules).
+   - If a given `options.features` node has children or other config flags, use `options.features.<path>.enable = parent && true/false` (defined alongside its sibling options/submodules). "Children" means **other features** (see rule 10), never fields of a generated config file.
    - If it is just a bare option without any extras, use `options.features.<path> = parent && true/false` directly as a boolean option (`lib.mkOption { type = lib.types.bool; default = ...; }`).
-10. **Never Decrypt or Inspect Secrets (Strict Privacy Rule)**:
+10. **`features.*` Exposes Toggles, Never Config-File Fields**:
+    A dendritic option exists to answer "is this feature on, here?" — plus the rare value a host genuinely varies per machine (a port, a path, a package, a list of extra commands). Everything an application itself configures is **module-internal data**: build it in the module's `let` block.
+    - Do **not** mirror an upstream config schema as options, no one-option-per-TOML-key, no `package` option for a package that has exactly one source.
+11. **Never Decrypt or Inspect Secrets (Strict Privacy Rule)**:
     Agents are strictly prohibited from decrypting, reading, or inspecting secret files (e.g. running `agenix -d`, `age -d`, reading decrypted paths in `/run/agenix`, or inspecting secret contents). When configuring services with secrets, wire the secret paths (e.g. via `config.age.secrets.<name>.path`), define public keys in `secrets.nix`, and either generate random placeholder passwords or instruct the user to edit secrets with `agenix -e`. Never read existing secret plaintext.
 
