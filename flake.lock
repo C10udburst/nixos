@@ -512,11 +512,11 @@
     "freecad-nxt": {
       "flake": false,
       "locked": {
-        "lastModified": 1796257754,
-        "narHash": "sha256-nBuh1qQG3J8yNgDFuh+QksUo8cJMIFxESvFAMXNa8Hc=",
+        "lastModified": 1796416203,
+        "narHash": "sha256-syA7Jt/AyQMoHmCrUKoLlHDexKUKsGri2+cVO8fj4Zs=",
         "owner": "obelisk79",
         "repo": "FreeCAD-Nxt",
-        "rev": "56b00ebe5b9e4e1eb9ef7ebe29e196569ca627db",
+        "rev": "f4fb3cf7d839ef0a47cce66868e97025ce4a5663",
         "type": "github"
       },
       "original": {
@@ -792,11 +792,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796245313,
-        "narHash": "sha256-D3bmgtUXaKQycqG3gVxwQnjhjlrhA7O0wI9tBjX7AGU=",
+        "lastModified": 1796344925,
+        "narHash": "sha256-VGIVQcE7fvkeKnMTTcZ2BD9f5aRCQ2Moxh5v3aUJ37g=",
         "owner": "nix-community",
         "repo": "nix-vscode-extensions",
-        "rev": "b0ad51b6f98f21a4c2c768cdcd66c08af6a42a30",
+        "rev": "2241998e360c5af266a195b78e905f4dba18f5fb",
         "type": "github"
       },
       "original": {
@@ -906,11 +906,11 @@
     },
     "nixpkgs_2": {
       "locked": {
-        "lastModified": 1796208495,
-        "narHash": "sha256-G8xrdE/SekvMGFcFUBT6yRhWtfuewfq9tCb70HiSy3k=",
+        "lastModified": 1796288735,
+        "narHash": "sha256-T8KUB70oTLD9fjeCP0yS2gNVD4FiVTParnFUtZy42oI=",
         "owner": "nixos",
         "repo": "nixpkgs",
-        "rev": "ddb397fda8b255035d717e1d2b9170f57a8edfc7",
+        "rev": "dd3cfcafd3168dacca0c76edcb40f60247041ade",
         "type": "github"
       },
       "original": {
@@ -939,11 +939,11 @@
     "noctalia-cloudburst": {
       "flake": false,
       "locked": {
-        "lastModified": 1796321976,
-        "narHash": "sha256-zJ+MsfFg735fj/fn8Y7iukNftDfTs8P6mL7SP9JOR1w=",
+        "lastModified": 1796416635,
+        "narHash": "sha256-AeEw/slWlBKEm0mBJqE0LUvXul5Z0VuWUQxAQWwKT3Y=",
         "owner": "C10udburst",
         "repo": "noctalia-v5",
-        "rev": "345cfd3cf24494a407c3273d900cbdf8b5b44823",
+        "rev": "f292290621a8bc9e8a38e0a8bce9c81d7043f6e9",
         "type": "github"
       },
       "original": {
@@ -955,11 +955,11 @@
     "noctalia-community-plugins": {
       "flake": false,
       "locked": {
-        "lastModified": 1796323353,
-        "narHash": "sha256-SWNSPfFITEllUoIogmPmFfig++GuES2tehjq6KICQqk=",
+        "lastModified": 1796392952,
+        "narHash": "sha256-KAm1xVe6O/+mk84RfrNSFdU82GnCBeBOhegiG4gFlmM=",
         "owner": "noctalia-dev",
         "repo": "community-plugins",
-        "rev": "2820fad7a6b178df0141947f24242d94459d36c5",
+        "rev": "cf9da3aa62fbb9bbd02b00809fbdb791ec2ddf0f",
         "type": "github"
       },
       "original": {
@@ -1026,11 +1026,11 @@
         "rust-overlay": "rust-overlay"
       },
       "locked": {
-        "lastModified": 1796336086,
-        "narHash": "sha256-qoZKov/M83mPS5n6Z2CSJt2WQDSO6jDgSriXwkww3+Y=",
+        "lastModified": 1796414939,
+        "narHash": "sha256-LtjElb3i5j4X+pES4f4Z82hWEzZSHlkjhIjmYZynuKM=",
         "owner": "can1357",
         "repo": "oh-my-pi",
-        "rev": "d99984859cdb242ebfc3c2a808e15cb460673c28",
+        "rev": "d9cccc82ec376441caf3e4b9ebbbdfc4852e7bb3",
         "type": "github"
       },
       "original": {
@@ -1042,11 +1042,11 @@
     "openscad-bosl2": {
       "flake": false,
       "locked": {
-        "lastModified": 1796288166,
-        "narHash": "sha256-70OfiXK24/FVXFUQhMuxzMQ93TyN6j0BLbpL8eBe5RA=",
+        "lastModified": 1796389908,
+        "narHash": "sha256-AwtYd6w2HbHXHvf25Q0eDlubQxn3iw5Qu/i0tntee7M=",
         "owner": "BelfrySCAD",
         "repo": "BOSL2",
-        "rev": "9d2cf8ed906c611c499a3974f8b26cfe89612f53",
+        "rev": "8158a70535ac09fd6d84235a168610f941e10217",
         "type": "github"
       },
       "original": {
@@ -1136,11 +1136,11 @@
         "nixpkgs-x86_64-darwin": "nixpkgs-x86_64-darwin"
       },
       "locked": {
-        "lastModified": 1796306017,
-        "narHash": "sha256-fEv5dAv1D4yh47SvycgIAnio8l/GkObbDnyUtDjweCY=",
+        "lastModified": 1796403998,
+        "narHash": "sha256-kg+SX4iepGKZGKSz9ZMGSmCHtcxYX7yg8TL1AZWn4Io=",
         "owner": "lukasl-dev",
         "repo": "pi.nix",
-        "rev": "f8d38ca949ad5703f96a161984984a30dddab667",
+        "rev": "5f43ab539d813f58a84f8bbbfa98220fe8af4d6c",
         "type": "github"
       },
       "original": {
@@ -1173,11 +1173,11 @@
     "pi-web": {
       "flake": false,
       "locked": {
-        "lastModified": 1796320990,
-        "narHash": "sha256-nBNVbrsgnuJr+SdRn+iZgFa6S8pyZm2Pvqin5z7RvPY=",
+        "lastModified": 1796390712,
+        "narHash": "sha256-af7YndwpAsLG7cOyZv1uOQKZf5y9l1aVaRqkd7jBEqU=",
         "owner": "agegr",
         "repo": "pi-web",
-        "rev": "b0d6e3f38a0cadf3d3ff2c4c274f231b6cde4292",
+        "rev": "052e831a7da3adfb55856bc2c108bf6b4ac0230f",
         "type": "github"
       },
       "original": {
