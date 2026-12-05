@@ -17,6 +17,11 @@ _: {
       };
       web = {
         enable = true;
+        # these now run on zeph and serve their own domain; brix0 must not
+        # duplicate the vhosts
+        pi = false;
+        code = false;
+        pi-dash = false;
       };
     };
     services = {

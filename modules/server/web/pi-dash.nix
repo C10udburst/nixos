@@ -21,8 +21,13 @@ in {
       aliases = [
         "pi-stats"
         "pi-analytics"
+        "stats"
       ];
-      upstream = "zeph:${toString dash.port}";
+      # the service runs on this host whenever the dash is enabled here
+      upstream =
+        if dash.enable
+        then "127.0.0.1:${toString dash.port}"
+        else "zeph:${toString dash.port}";
     }
   );
 }

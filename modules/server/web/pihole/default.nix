@@ -26,6 +26,16 @@
     if corednsEnabled
     then 5354
     else 53;
+
+  # hosts whose DNS records pin a fixed address; DHCP must always hand them
+  # that same lease
+  dhcpStaticHosts = [
+    {
+      name = "zeph";
+      mac = "34:6f:24:b5:05:07";
+      ip = "192.168.1.206";
+    }
+  ];
 in {
   options.features.server.web.pihole = {
     enable = lib.mkOption {
@@ -85,6 +95,11 @@ in {
           "dnsmasq.d/dhcp-ntp.conf".text = ''
             dhcp-option=option:ntp-server,192.168.1.1
           '';
+          "dnsmasq.d/dhcp-static-hosts.conf".text =
+            lib.concatStringsSep "\n" (
+              map (h: "dhcp-host=${h.mac},${h.ip},${h.name}") dhcpStaticHosts
+            )
+            + "\n";
         };
 
         systemd.tmpfiles.rules = [

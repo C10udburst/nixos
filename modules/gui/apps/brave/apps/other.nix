@@ -48,6 +48,7 @@ in {
         (mkWebApp {
           name = "Pi Web";
           homelab = "pi";
+          domain = "zeph.wilkins.pl.eu.org";
           icon = icons."pi-web" or "";
           categories = [
             "Development"
@@ -71,6 +72,7 @@ in {
         (mkWebApp {
           name = "Code";
           homelab = "code";
+          domain = "zeph.wilkins.pl.eu.org";
           icon = icons.vscode or "";
           categories = [
             "Development"

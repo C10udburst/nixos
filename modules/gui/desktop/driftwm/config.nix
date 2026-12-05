@@ -253,6 +253,9 @@ in {
               lib.optionalAttrs (noctaliaEnabled && !desktopEnabled) {
                 "right" = "spawn noctalia msg panel-toggle launcher";
               }
+              // lib.optionalAttrs noctaliaEnabled {
+                "middle" = "spawn noctalia msg panel-toggle launcher";
+              }
               // lib.optionalAttrs desktopEnabled {
                 "right" = "spawn driftwm-desktop menu";
               };

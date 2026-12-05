@@ -9,7 +9,6 @@
   isSlow = config.features.core.hardware.slow or false;
   noctaliaEnabled = cfg.noctalia.enable or false;
 
-
   desktopMenu =
     [
       {
@@ -31,11 +30,23 @@
       {
         separator = true;
       }
+      # the open_* built-ins break on the canvas: with no icon target they get
+      # an empty path, so drive the CLI, which resolves the desktop dir itself
       {
-        action = "open_in_files";
+        label = {
+          en = "Open in Files";
+          pl = "Otwórz w menedżerze plików";
+        };
+        icon = "system-file-manager";
+        exec = "driftwm-desktop open-files";
       }
       {
-        action = "open_terminal_here";
+        label = {
+          en = "Open Terminal Here";
+          pl = "Otwórz terminal tutaj";
+        };
+        icon = "utilities-terminal";
+        exec = "driftwm-desktop open-terminal";
       }
       {
         separator = true;

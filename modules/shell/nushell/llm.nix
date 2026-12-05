@@ -14,7 +14,7 @@ in {
     };
     model = lib.mkOption {
       type = lib.types.str;
-      default = "mimo-v2.6-flash-mopd";
+      default = "qwen4-35b-a3b";
     };
   };
 

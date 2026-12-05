@@ -16,12 +16,17 @@ in {
   config = lib.mkIf cfg (
     webHelper.mkWebApp {
       name = "pi";
+      # no "zeph" alias: it collides with zeph's own base domain, making the
+      # redirect vhost match its apex host
       aliases = [
         "pi-web"
         "pi-agent"
-        "zeph"
       ];
-      upstream = "zeph:${toString piWeb.port}";
+      # the service runs on this host whenever pi-web is enabled here
+      upstream =
+        if piWeb.enable
+        then "127.0.0.1:${toString piWeb.port}"
+        else "zeph:${toString piWeb.port}";
     }
   );
 }

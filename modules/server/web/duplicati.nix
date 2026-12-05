@@ -54,6 +54,9 @@ in {
             {
               echo "--webservice-allowedhostnames=*"
               printf -- "--webservice-password=%s\n" "$(< ${config.age.secrets.duplicati-pass.path})"
+              # dataDir is 2750 (shared read with the web group), which trips the
+              # preload.json security check; the group has no write access.
+              echo "--allow-insecure-datafolder"
             } > /run/duplicati/parameters
           '';
         };

@@ -21,7 +21,11 @@ in {
         "vscodium"
         "vscode"
       ];
-      upstream = "zeph:${toString vscode.web.port}";
+      # the service runs on this host whenever the web editor is enabled here
+      upstream =
+        if vscode.web.enable
+        then "127.0.0.1:${toString vscode.web.port}"
+        else "zeph:${toString vscode.web.port}";
     }
   );
 }

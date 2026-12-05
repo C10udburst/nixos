@@ -108,6 +108,11 @@ in {
           local = [];
           tailscale = ["100.121.147.100"];
         };
+        # zeph fronts pi/code/pi-dash with its own caddy
+        "zeph.wilkins.pl.eu.org" = {
+          local = ["192.168.1.206"];
+          tailscale = ["100.92.91.104"];
+        };
         "home.praworzadnyzly.pl" = {
           local = [];
           tailscale = ["100.80.36.58"];

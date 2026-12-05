@@ -441,7 +441,6 @@ in {
                   ]
                   else [
                     "group:window_session"
-                    "active_window"
                     "clipboard"
                     "group:notifications_group"
                   ];

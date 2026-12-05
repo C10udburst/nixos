@@ -3,9 +3,10 @@
   pkgs,
 }: {
   homelab ? "",
+  domain ? "brix0.wilkins.pl.eu.org",
   url ? (
     if homelab != ""
-    then "https://${homelab}.brix0.wilkins.pl.eu.org/"
+    then "https://${homelab}.${domain}/"
     else ""
   ),
   name,
