@@ -55,12 +55,50 @@ in {
             "Utility"
           ];
         })
+        (mkWebApp {
+          name = "Pi Web statistics";
+          homelab = "pi-dash";
+          domain = "zeph.wilkins.pl.eu.org";
+          icon = "preferences-system-windows-effect-showfps";
+          categories = [
+            "Development"
+            "Utility"
+          ];
+        })
+        (mkWebApp {
+          name = "AI Inference Dashboard";
+          homelab = "evo-x2";
+          icon = "preferences-system-startup";
+          categories = [
+            "Network"
+            "Utility"
+          ];
+        })
+        (mkWebApp {
+          name = "File Convert";
+          homelab = "convert";
+          icon = "format-convert-to-path";
+          categories = [
+            "Office"
+            "Utility"
+          ];
+        })
       ]
       ++ lib.optionals (config.features.gui.apps.threed.enable or false) [
         (mkWebApp {
           name = "Gridfinity Cutout";
           url = "https://gridfinity-cutout.pages.dev/";
           icon = icons.gridfinity or "";
+          categories = [
+            "Graphics"
+            "3DGraphics"
+            "Utility"
+          ];
+        })
+        (mkWebApp {
+          name = "Fluidd - Qidi Plus4";
+          url = "http://go/3d";
+          icon = "printer";
           categories = [
             "Graphics"
             "3DGraphics"

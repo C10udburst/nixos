@@ -1,15 +1,16 @@
 #!/usr/bin/env python3
-import os
+"""driftwm keybinding help menu.
+
+Lists the effective bindings (built-in defaults merged with the config,
+including hot reloads) via `driftwm msg --json bindings`, lets the user pick
+one with rofi (noctalia dmenu shim) and re-runs it via `driftwm msg action`.
+"""
+
+import json
+import re
 import subprocess
 import sys
 
-try:
-    import tomli
-except ImportError:
-    print("Error: The 'tomli' package is required. Install it using: pip install tomli", file=sys.stderr)
-    sys.exit(1)
-
-# Unicode mapping dictionary for a cleaner layout
 KEY_MAP = {
     # Modifiers
     "mod": "⌘",
@@ -27,6 +28,7 @@ KEY_MAP = {
     "tab": "⇥",
     "escape": "⎋",
     "esc": "⎋",
+    "print": "⎙",
     # Punctuation & Math
     "period": ".",
     "comma": ",",
@@ -45,82 +47,104 @@ KEY_MAP = {
     "right": "→",
 }
 
+MODIFIERS = {"mod", "super", "win", "shift", "alt", "ctrl", "control"}
 
-def clean_and_prettify(raw_keybind: str) -> str:
-    """Removes XF86 prefixes, handles spacing, and replaces keys with Unicode glyphs."""
-    # Remove XF86Audio, XF86Mon, etc., keeping only the core action name (e.g., RaiseVolume)
-    if "xf86" in raw_keybind.lower():
-        raw_keybind = raw_keybind.replace("XF86", "").replace("xf86", "")
+# Only keyboard bindings are listed; taps, mouse, gestures and touch are skipped.
+SECTIONS = [
+    ("keys", None, True),
+]
 
-    # Split by standard delimiters like '+' or '-' inside the config
-    delimiter = "+" if "+" in raw_keybind else "-" if "-" in raw_keybind else " "
-    parts = [p.strip() for p in raw_keybind.split(delimiter)]
 
-    # Map parts to symbols if they exist, otherwise keep original title-cased text
-    prettified_parts = []
-    for part in parts:
-        lower_part = part.lower()
-        if lower_part in KEY_MAP:
-            prettified_parts.append(KEY_MAP[lower_part])
+def camel_case(name: str) -> str:
+    """XF86AudioRaiseVolume -> Audio Raise Volume."""
+    name = name.replace("XF86", "")
+    return re.sub(r"(?<=[a-z])(?=[A-Z])", " ", name)
+
+
+def prettify_trigger(trigger: str, keyboard: bool) -> str:
+    """Maps modifier and key names to glyphs; button/gesture words stay literal."""
+    parts = []
+    for part in trigger.split("+"):
+        lower = part.lower()
+        if part.startswith("XF86"):
+            parts.append(camel_case(part))
+        elif lower in KEY_MAP and (keyboard or lower in MODIFIERS):
+            parts.append(KEY_MAP[lower])
         else:
-            prettified_parts.append(part)
+            parts.append(part)
+    return " ".join(parts)
 
-    # Join modifiers and keys cleanly with a slim space or no delimiter for symbols
-    return " ".join(prettified_parts)
+
+def shorten_action(action: str) -> str:
+    """Renders absolute paths (exec/spawn targets) as their basename."""
+
+    def repl(m: re.Match) -> str:
+        name = m.group(0).rstrip("/").split("/")[-1]
+        # strip the 32-char nix hash prefix from store basenames
+        return re.sub(r"^[0-9a-z]{32}-", "", name)
+
+    return re.sub(r"(?<!\S)/\S*", repl, action)
+
+
+def load_bindings() -> dict:
+    try:
+        proc = subprocess.run(
+            ["driftwm", "msg", "--json", "bindings"],
+            capture_output=True,
+            text=True,
+            check=True,
+        )
+    except FileNotFoundError:
+        sys.exit("Error: 'driftwm' not found in PATH.")
+    except subprocess.CalledProcessError as e:
+        sys.exit(f"Error running 'driftwm msg --json bindings': {(e.stderr or '').strip() or e}")
+
+    try:
+        reply = json.loads(proc.stdout)
+    except json.JSONDecodeError as e:
+        sys.exit(f"Error parsing bindings JSON: {e}")
+
+    if "Ok" not in reply:
+        sys.exit(f"driftwm returned an error: {reply.get('Err', reply)}")
+    return reply["Ok"]["Bindings"]
+
+
+def build_menu(bindings: dict) -> dict:
+    """Maps the pretty menu line -> the action to re-run."""
+    menu = {}
+    for field, prefix, keyboard in SECTIONS:
+        for binding in bindings.get(field, []):
+            trigger = prettify_trigger(binding["trigger"], keyboard)
+            context = binding.get("context")
+            ctx = f" [{context}]" if context else ""
+            label = f"{prefix} " if prefix else ""
+            action = binding["action"]
+            line = f"{label}{trigger}{ctx}  │  {shorten_action(action)}"
+            menu[line] = action
+    return menu
 
 
 def main():
-    config_path = os.path.expanduser("~/.config/driftwm/config.toml")
+    menu = build_menu(load_bindings())
+    if not menu:
+        sys.exit("No bindings found.")
 
-    if not os.path.exists(config_path):
-        print(f"Error: Configuration file {config_path} not found.", file=sys.stderr)
-        sys.exit(1)
-
-    try:
-        with open(config_path, "rb") as f:
-            config = tomli.load(f)
-    except Exception as e:
-        print(f"Error parsing TOML file: {e}", file=sys.stderr)
-        sys.exit(1)
-
-    # Read the [keybindings] section
-    keybindings = config.get("keybindings", {})
-    if not keybindings:
-        print("The [keybindings] section is missing or empty.", file=sys.stderr)
-        sys.exit(0)
-
-    # Create a mapping of the pretty menu string -> original action string
-    menu_map = {}
-    for raw_key, raw_action in keybindings.items():
-        pretty_key = clean_and_prettify(raw_key)
-        menu_entry = f"{pretty_key}  │  {raw_action.strip()}"
-        menu_map[menu_entry] = raw_action.strip()
-
-    # Compose input string for rofi (noctalia dmenu compat shim)
-    rofi_input = "\n".join(menu_map.keys())
-
-    # Spawn rofi dmenu
+    rofi_input = "\n".join(menu.keys())
     try:
         rofi_proc = subprocess.run(
             ["rofi", "-dmenu", "-p", "⌨ Keybindings", "-i"],
             input=rofi_input,
             capture_output=True,
             text=True,
-            check=True
+            check=True,
         )
         selected = rofi_proc.stdout.strip()
     except subprocess.CalledProcessError:
         # Exit smoothly if the user presses Escape or closes the menu
         sys.exit(0)
 
-    # Execute the command associated with the selection
-    if selected in menu_map:
-        action = menu_map[selected]
-        cmd = ["driftwm", "msg", "action", action]
-        try:
-            subprocess.Popen(cmd)
-        except Exception as e:
-            print(f"Error executing command: {e}", file=sys.stderr)
+    if selected in menu:
+        subprocess.Popen(["driftwm", "msg", "action", menu[selected]])
 
 
 if __name__ == "__main__":

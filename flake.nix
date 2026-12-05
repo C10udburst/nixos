@@ -10,10 +10,6 @@
       url = "github:ryantm/agenix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    artcraft = {
-      url = "github:mahlquistj/artcraft-flake";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
     curveswb = {
       url = "github:tomate44/CurvesWB";
       flake = false;

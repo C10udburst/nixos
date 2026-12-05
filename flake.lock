@@ -20,26 +20,6 @@
         "type": "github"
       }
     },
-    "artcraft": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1796062335,
-        "narHash": "sha256-/+b4lcestUO9DhuZV0SMwpS+eVDei15pgsYNc7rPo48=",
-        "owner": "mahlquistj",
-        "repo": "artcraft-flake",
-        "rev": "24d6975982426335e3115bcd6e51b29317a72871",
-        "type": "github"
-      },
-      "original": {
-        "owner": "mahlquistj",
-        "repo": "artcraft-flake",
-        "type": "github"
-      }
-    },
     "base16": {
       "inputs": {
         "fromYaml": "fromYaml"
@@ -275,11 +255,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796473202,
-        "narHash": "sha256-QR+wNsRF3t+MUxEYYkjP0GagXRiSXuu5CSnzneHbJoo=",
+        "lastModified": 1796506482,
+        "narHash": "sha256-k3z2JlDzCrIP44AG6si46KYN6weXB+dw5I2EeFtEOU4=",
         "owner": "C10udburst",
         "repo": "driftwm-desktop",
-        "rev": "f57c77e2300297b9b0df424556fc4a0a503cb1c0",
+        "rev": "e524d9b22e9f1f97ededa0d46b647735739625b0",
         "type": "github"
       },
       "original": {
@@ -1157,11 +1137,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796394946,
-        "narHash": "sha256-5BVoPa/18YRGPGgLebySc3NDhYBha+MkQQrjk5X4mbw=",
+        "lastModified": 1796495544,
+        "narHash": "sha256-tCpQtMByuCMSalswAZk+ib3e0USiD2By2APs9ZZt41w=",
         "owner": "C10udburst",
         "repo": "pi-dashboard",
-        "rev": "d216a87f11974d9201f2ab3febf56fdd798c702d",
+        "rev": "24f0964fff3dd8dfacac9bcdbb709ded18a5e9eb",
         "type": "github"
       },
       "original": {
@@ -1280,7 +1260,6 @@
     "root": {
       "inputs": {
         "agenix": "agenix",
-        "artcraft": "artcraft",
         "curveswb": "curveswb",
         "driftwm": "driftwm",
         "driftwm-desktop": "driftwm-desktop",

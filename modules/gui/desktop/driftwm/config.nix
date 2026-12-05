@@ -13,7 +13,7 @@
   # keybinding help menu shown on mod+f1 (uses the rofi -> noctalia dmenu compat shim)
   helpDmenu = pkgs.writeShellApplication {
     name = "driftwm-help-dmenu";
-    runtimeInputs = [(pkgs.python3.withPackages (ps: [ps.tomli]))];
+    runtimeInputs = [pkgs.python3];
     text = ''
       exec python ${./_help-dmenu.py} "$@"
     '';

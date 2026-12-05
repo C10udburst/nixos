@@ -2,35 +2,17 @@
   config,
   lib,
   pkgs,
-  inputs,
   ...
 }: let
   cfg = config.features.gui.apps.editors.artcraft;
   editorsEnabled = config.features.gui.apps.editors.enable;
-
-  craft = inputs.artcraft.packages.${pkgs.stdenv.hostPlatform.system};
-
-  app = name: [
-    craft.${name}
-    craft.${name}.desktop
-  ];
 in {
-  config = lib.mkMerge [
-    {
-      flake-file.inputs = {
-        artcraft = {
-          url = "github:mahlquistj/artcraft-flake";
-          inputs.nixpkgs.follows = "nixpkgs";
-        };
-      };
-    }
-    (lib.mkIf cfg.enable {
-      environment.systemPackages =
-        lib.optionals cfg.gridcraft (app "gridcraft")
-        ++ lib.optionals cfg.wordcraft (app "wordcraft")
-        ++ lib.optionals cfg.deckcraft (app "deckcraft");
-    })
-  ];
+  config = lib.mkIf cfg.enable {
+    environment.systemPackages =
+      lib.optionals cfg.gridcraft [pkgs.gridcraft]
+      ++ lib.optionals cfg.wordcraft [pkgs.wordcraft]
+      ++ lib.optionals cfg.deckcraft [pkgs.deckcraft];
+  };
 
   options.features.gui.apps.editors.artcraft = {
     enable = lib.mkOption {

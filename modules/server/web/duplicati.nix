@@ -49,14 +49,15 @@ in {
           serviceConfig = {
             RuntimeDirectory = "duplicati";
             RuntimeDirectoryMode = "0700";
+            # dataDir is 2750 (shared read with the web group), which trips the
+            # preload.json security check. The flag is only honoured from the raw
+            # command line or this env var, never from --parameters-file.
+            Environment = "DUPLICATI__ALLOW_INSECURE_DATAFOLDER=true";
           };
           preStart = ''
             {
               echo "--webservice-allowedhostnames=*"
               printf -- "--webservice-password=%s\n" "$(< ${config.age.secrets.duplicati-pass.path})"
-              # dataDir is 2750 (shared read with the web group), which trips the
-              # preload.json security check; the group has no write access.
-              echo "--allow-insecure-datafolder"
             } > /run/duplicati/parameters
           '';
         };

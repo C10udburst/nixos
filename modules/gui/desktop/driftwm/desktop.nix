@@ -263,7 +263,7 @@
         desktop = {
           lang = "auto";
           icon_size = "md";
-          icon_backing = 0.5;
+          icon_backing = 0.75;
           show_hidden = false;
           terminal = "konsole";
           icon_theme = "breeze-dark";
