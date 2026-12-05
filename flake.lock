@@ -275,11 +275,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796389436,
-        "narHash": "sha256-g3ztDFNQPm2k+sv1ewgsAXodPYd5T0o6+CP/ZyrhRG0=",
+        "lastModified": 1796473202,
+        "narHash": "sha256-QR+wNsRF3t+MUxEYYkjP0GagXRiSXuu5CSnzneHbJoo=",
         "owner": "C10udburst",
         "repo": "driftwm-desktop",
-        "rev": "133389a128a312396a0c90e0c0ec0a06fa264425",
+        "rev": "f57c77e2300297b9b0df424556fc4a0a503cb1c0",
         "type": "github"
       },
       "original": {
@@ -939,11 +939,11 @@
     "noctalia-cloudburst": {
       "flake": false,
       "locked": {
-        "lastModified": 1796416635,
-        "narHash": "sha256-AeEw/slWlBKEm0mBJqE0LUvXul5Z0VuWUQxAQWwKT3Y=",
+        "lastModified": 1796473169,
+        "narHash": "sha256-D/xQUbpmS7oBfhCZ1GjKtvl5m2+GstPf9jRgnl75hig=",
         "owner": "C10udburst",
         "repo": "noctalia-v5",
-        "rev": "f292290621a8bc9e8a38e0a8bce9c81d7043f6e9",
+        "rev": "eb847f17a880886a56e494aa949c5b747bcf2c8a",
         "type": "github"
       },
       "original": {
