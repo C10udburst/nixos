@@ -1091,11 +1091,11 @@
         "nixpkgs": "nixpkgs_3"
       },
       "locked": {
-        "lastModified": 1796130233,
-        "narHash": "sha256-KVPGJZogSdr2g5VH+qyf4ZYErdfO4hkh7ilSySfnh6g=",
+        "lastModified": 1796520691,
+        "narHash": "sha256-HHOxO+5iMyFrdmDi8sZsg4WJZ79LntCcSPb/ErCJZ40=",
         "ref": "refs/heads/master",
-        "rev": "92753d2f9e034ab5324d6487a8ca6280cf012471",
-        "revCount": 155,
+        "rev": "fb3100ab62dd8e896210d829f12b3956a9de960f",
+        "revCount": 164,
         "type": "git",
         "url": "ssh://git@github.com/C10udburst/Organizeer.git"
       },

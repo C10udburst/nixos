@@ -338,7 +338,7 @@ hosts/cache/
  ├── core/                  # bare-minimum baseline every device inherits
  │    ├── configuration.nix # imports ../_base/configuration.nix + ./features.nix
  │    └── features.nix
- ├── boot/  desktop/  server/  apps/  dev/   # one dir per parallel worker
+ ├── boot/  desktop/  server/  apps/  threed/  dev/   # one dir per worker
  └── ...                    # adding a dir here adds a `cache-<name>` host + matrix job
 ```
 

@@ -3,7 +3,7 @@
   "ghcr.io/alexta69/metube:latest": "ghcr.io/alexta69/metube@sha256:c423654da5b9d29b02a8092713607b906d63d17fd7e0a2f52228218a0d3e2a7b",
   "ghcr.io/flaresolverr/flaresolverr:latest": "ghcr.io/flaresolverr/flaresolverr@sha256:c80ae007ce2ccdcd217a12426e4f039ef763ff90738c808d38810c3e59323767",
   "ghcr.io/highkay/googleaisearch2api:latest": "ghcr.io/highkay/googleaisearch2api@sha256:e3b4208eb38538cb36e5b3cc30cad7191a8b11de5f7e1d3ffa10a73e687bea7c",
-  "ghcr.io/homarr-labs/homarr:latest": "ghcr.io/homarr-labs/homarr@sha256:d2be161def9e13933e5a0aa85c7bf61e414ac4595645a97d6e29e9efda6b3356",
+  "ghcr.io/homarr-labs/homarr:latest": "ghcr.io/homarr-labs/homarr@sha256:8f697d0d94c04170708d2ea0aa42420ace43ad741639dcb325e232bc1c8bcabc",
   "ghcr.io/home-assistant/home-assistant:stable": "ghcr.io/home-assistant/home-assistant@sha256:c9919da0a62f34530d1c640e15c4ec145e86360e22c30d6c55fb59304824f6b6",
   "ghcr.io/ibuhub/aistudio-to-api:latest": "ghcr.io/ibuhub/aistudio-to-api@sha256:223e4a66af259e2617847947639b7c00224773207017a20b34b139f6dbf4d9d0",
   "ghcr.io/sablierapp/sablier:latest": "ghcr.io/sablierapp/sablier@sha256:6f2f55318ba7eeb2ad0dbfc555347d15ae3864cb152d684c0b261f6a769ee993",
