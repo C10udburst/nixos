@@ -10,7 +10,9 @@ _: {
 
     gui = {
       enable = false;
-      threed.enable = true;
-    }
+      # threed lives under gui.apps; an explicit enable wins over the
+      # gui.apps default that gates on gui.enable
+      apps.threed.enable = true;
+    };
   };
 }
