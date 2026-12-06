@@ -101,7 +101,11 @@ jobs:
 
           start_self_substituter
 
-          REFS=(".#nixosConfigurations.cache.config.system.build.toplevel")
+          # Live closure = union of every cache worker's toplevel
+          REFS=()
+          while IFS= read -r worker; do
+            REFS+=(".#nixosConfigurations.cache-${worker}.config.system.build.toplevel")
+          done < <(find hosts/cache -mindepth 1 -maxdepth 1 -type d ! -name '_*' -printf '%f\n' | sort)
           OUTPUT_PATHS=$(build_outputs "${REFS[@]}")
           mapfile -t paths_array <<< "$OUTPUT_PATHS"
           LIVE_CLOSURE=$(get_closure "${paths_array[@]}")

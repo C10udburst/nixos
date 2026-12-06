@@ -1,0 +1,140 @@
+name: Cache Worker
+
+# Builds one hosts/cache/<worker> configuration and publishes everything it
+# had to build locally to the shared GHCR OCI cache. Called by
+# build-and-cache.yml once for `core` and once per matrix worker.
+
+on:
+  workflow_call:
+    inputs:
+      worker:
+        description: "hosts/cache/<worker> directory name (flake target cache-<worker>)"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+  packages: write
+  id-token: write
+
+jobs:
+  cache:
+    name: Cache ${{ inputs.worker }}
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Free disk space
+        run: |
+          sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc /usr/local/share/boost "$AGENT_TOOLSDIRECTORY" 2>/dev/null || true
+          sudo docker image prune --all --force 2>/dev/null || true
+          df -h
+
+      - name: Set Swap Space
+        uses: pierotofy/set-swap-space@fc79b3f67fa8a838184ce84a674ca12238d2c761 # master
+        with:
+          swap-size-gb: 10
+
+      - name: Install Nix
+        uses: DeterminateSystems/nix-installer-action@3138316df39ed29be04236d7ffc686fa525866aa # v23
+        with:
+          extra-conf: |
+            max-jobs = 1
+            cores = 2
+
+      - name: Setup access for private dependencies
+        run: |
+          # 1. SSH key access (for git+ssh:// private repositories like Organizeer)
+          if [[ -n "${{ secrets.SSH_PRIVATE_KEY }}" ]]; then
+            mkdir -p ~/.ssh
+            ssh-keyscan github.com >> ~/.ssh/known_hosts 2>/dev/null
+            echo "${{ secrets.SSH_PRIVATE_KEY }}" > ~/.ssh/id_ed25519
+            chmod 600 ~/.ssh/id_ed25519
+
+            # Configure for root / nix-daemon as well
+            sudo mkdir -p /root/.ssh
+            sudo cp ~/.ssh/known_hosts /root/.ssh/known_hosts
+            echo "${{ secrets.SSH_PRIVATE_KEY }}" | sudo tee /root/.ssh/id_ed25519 >/dev/null
+            sudo chmod 600 /root/.ssh/id_ed25519
+
+            echo -e "Host github.com\n  IdentityFile /root/.ssh/id_ed25519\n  StrictHostKeyChecking accept-new" | sudo tee -a /etc/ssh/ssh_config >/dev/null || true
+            echo -e "Host github.com\n  IdentityFile ~/.ssh/id_ed25519\n  StrictHostKeyChecking accept-new" >> ~/.ssh/config
+
+            eval $(ssh-agent -s)
+            ssh-add ~/.ssh/id_ed25519
+            echo "SSH_AUTH_SOCK=$SSH_AUTH_SOCK" >> "$GITHUB_ENV"
+            echo "SSH_AGENT_PID=$SSH_AGENT_PID" >> "$GITHUB_ENV"
+            echo ">>> Configured SSH key for private repositories"
+          fi
+
+          # 2. Personal Access Token (PAT) fallback (rewrites SSH git URLs to HTTPS token auth)
+          if [[ -n "${{ secrets.GH_PAT }}" ]]; then
+            sudo git config --system url."https://x-access-token:${{ secrets.GH_PAT }}@github.com/".insteadOf "ssh://git@github.com/"
+            sudo git config --system --add url."https://x-access-token:${{ secrets.GH_PAT }}@github.com/".insteadOf "git@github.com:"
+            git config --global url."https://x-access-token:${{ secrets.GH_PAT }}@github.com/".insteadOf "ssh://git@github.com/"
+            git config --global --add url."https://x-access-token:${{ secrets.GH_PAT }}@github.com/".insteadOf "git@github.com:"
+            echo "extra-access-tokens = github.com=${{ secrets.GH_PAT }}" | sudo tee -a /etc/nix/nix.conf >/dev/null
+            echo ">>> Configured GitHub PAT for private repositories"
+          fi
+
+      - name: Setup signing key
+        run: |
+          if [[ -n "${{ secrets.NIX_SIGNING_KEY }}" ]]; then
+            echo "${{ secrets.NIX_SIGNING_KEY }}" > "$RUNNER_TEMP/signing-key"
+            echo "NIXCACHE_SIGNING_KEY_FILE=$RUNNER_TEMP/signing-key" >> "$GITHUB_ENV"
+            nix key convert-secret-to-public < "$RUNNER_TEMP/signing-key" > "$RUNNER_TEMP/signing-key.pub" 2>/dev/null || true
+            echo ">>> Signing key configured"
+            if [[ -f "$RUNNER_TEMP/signing-key.pub" ]]; then
+              echo ">>> Public key: $(cat "$RUNNER_TEMP/signing-key.pub")"
+            fi
+          else
+            echo ">>> No signing key configured — cache will be unsigned"
+            echo "::notice::Cache packages will not be signed. Set NIX_SIGNING_KEY secret to enable signing."
+          fi
+
+      - name: Log in to GHCR
+        run: echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+
+      - name: Check npm dependency hashes
+        run: |
+          ./npmdeps --check
+
+      - name: Build host and publish cache
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          NIXCACHE_CONFIG_DIR: "."
+          WORKER: ${{ inputs.worker }}
+        run: |
+          # Lowercase repo name for OCI registry compliance
+          REPO=$(echo "${{ github.repository }}" | tr '[:upper:]' '[:lower:]')
+          export NIXCACHE_REPO="$REPO"
+          export NIXCACHE_IMAGE="ghcr.io/${NIXCACHE_REPO}/nix-cache"
+
+          # Resolve nixcache-oci source directly from locked flake inputs
+          NIXCACHE_SRC=$(nix eval --raw --impure --expr '(builtins.getFlake (toString ./.)).inputs.nixcache-oci.outPath')
+          source "${NIXCACHE_SRC}/lib/cache-builder.sh"
+
+          # Target only this worker's configuration
+          discover_outputs() {
+            echo ".#nixosConfigurations.cache-${WORKER}.config.system.build.toplevel"
+          }
+
+          full_pipeline
+
+          # Park the index this run produced (existing entries + this worker's
+          # new ones) so publish-index can merge all workers without racing
+          # on the shared cache-index manifest.
+          if [[ -f "$NIXCACHE_WORK_DIR/cache-index.json" ]]; then
+            cp "$NIXCACHE_WORK_DIR/cache-index.json" "cache-fragment-${WORKER}.json"
+          fi
+
+      - name: Upload index fragment
+        if: ${{ hashFiles('cache-fragment-*.json') != '' }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: cache-fragment-${{ inputs.worker }}
+          path: cache-fragment-${{ inputs.worker }}.json
+          retention-days: 1
+          if-no-files-found: error

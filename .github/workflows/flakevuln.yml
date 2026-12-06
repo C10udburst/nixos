@@ -85,14 +85,27 @@ jobs:
 
           start_self_substituter
 
+          # Scan every cache worker's toplevel (the union of everything we cache)
+          TARGETS=()
+          while IFS= read -r worker; do
+            TARGETS+=("nixosConfigurations.cache-${worker}.config.system.build.toplevel")
+          done < <(find hosts/cache -mindepth 1 -maxdepth 1 -type d ! -name '_*' -printf '%f\n' | sort)
+
           # Run vulnerability scan
           nix run --max-jobs 1 --cores 2 github:tiiuae/flakevuln#flakevuln -- \
             local \
             --nixtracker \
             --nixprs \
-            nixosConfigurations.cache.config.system.build.toplevel
+            "${TARGETS[@]}"
 
           stop_self_substituter
+
+          # Fail loudly here instead of uploading an empty report later
+          if [[ ! -s .flakevuln/findings.json ]]; then
+            echo "::error::flakevuln produced no .flakevuln/findings.json"
+            ls -laR .flakevuln 2>/dev/null || true
+            exit 1
+          fi
 
       - name: Generete SARIF report
         run: |
@@ -100,21 +113,23 @@ jobs:
       - name: Set github action markdown to the raport
         run: |
           echo ">>> Setting markdown report"
-          REPORT_FILE=".flakevuln/report/nixosConfigurations.cache.config.system.build.toplevel.md"
-          if [[ -f "$REPORT_FILE" ]]; then
-            echo ">>> Report file found: $REPORT_FILE"
+          shopt -s nullglob
+          REPORT_FILES=(.flakevuln/report/*.md)
+          if [[ ${#REPORT_FILES[@]} -gt 0 ]]; then
+            echo ">>> Report files found: ${REPORT_FILES[*]}"
             echo ">>> Setting report as output"
             echo "report<<EOF" >> "$GITHUB_OUTPUT"
-            cat "$REPORT_FILE" >> "$GITHUB_OUTPUT"
+            cat "${REPORT_FILES[@]}" >> "$GITHUB_OUTPUT"
             echo "EOF" >> "$GITHUB_OUTPUT"
           else
-            echo ">>> Report file not found: $REPORT_FILE"
+            echo ">>> No report markdown files found"
           fi
       - name: Upload report artifact
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: flakevuln-report
-          path: .flakevuln/*
+          path: .flakevuln
+          if-no-files-found: error
       # - name: Upload SARIF artifact
       #   uses: github/codeql-action/upload-sarif@24c54180a607b1449ed407dd24f251e4e9147c8d # v4.38.3
       #   with:

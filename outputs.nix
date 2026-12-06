@@ -32,18 +32,37 @@
         dendriticModules
       ];
     };
+
+  # Cache workers: every hosts/cache/<name> directory (except _-prefixed shared
+  # bases) becomes a cache-<name> configuration. CI builds core first, then
+  # the rest in parallel (see .github/workflows/build-and-cache.yml).
+  cacheWorkers =
+    builtins.filter
+    (name:
+      builtins.substring 0 1 name
+      != "_"
+      && builtins.pathExists (./hosts/cache/${name}/configuration.nix))
+    (builtins.attrNames (builtins.readDir ./hosts/cache));
+
+  cacheConfigs = builtins.listToAttrs (map
+    (name: {
+      name = "cache-${name}";
+      value = mkHost {hostName = "cache/${name}";};
+    })
+    cacheWorkers);
 in {
-  nixosConfigurations = {
-    nixos-lxc = mkHost {hostName = "nixos-lxc";};
-    zeph = mkHost {hostName = "zeph";};
-    brix0 = mkHost {hostName = "brix0";};
-    cloudburst-desktop = mkHost {hostName = "cloudburst-desktop";};
-    cloudburst-laptop = mkHost {hostName = "cloudburst-laptop";};
-    cloudburst-tablet = mkHost {hostName = "cloudburst-tablet";};
-    surface = mkHost {hostName = "surface";};
-    bootstrap = mkHost {hostName = "bootstrap";};
-    cache = mkHost {hostName = "cache";};
-  };
+  nixosConfigurations =
+    {
+      nixos-lxc = mkHost {hostName = "nixos-lxc";};
+      zeph = mkHost {hostName = "zeph";};
+      brix0 = mkHost {hostName = "brix0";};
+      cloudburst-desktop = mkHost {hostName = "cloudburst-desktop";};
+      cloudburst-laptop = mkHost {hostName = "cloudburst-laptop";};
+      cloudburst-tablet = mkHost {hostName = "cloudburst-tablet";};
+      surface = mkHost {hostName = "surface";};
+      bootstrap = mkHost {hostName = "bootstrap";};
+    }
+    // cacheConfigs;
 
   packages.x86_64-linux = {
     iso = self.nixosConfigurations.bootstrap.config.system.build.isoImage;

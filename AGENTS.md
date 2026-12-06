@@ -323,6 +323,43 @@ Each host directory under `hosts/<hostname>/` is organized into four distinct fi
 
 ---
 
+## 6.5 Cache Workers (`hosts/cache/`)
+
+The CI binary cache is not a single host but a set of **per-domain workers**
+that build in parallel and publish to one shared GHCR OCI cache. This is a
+CI-only construct and intentionally departs from the 4-file host pattern.
+
+```
+hosts/cache/
+ ├── _base/                 # shared skeleton, NOT a worker (_ prefix = skipped)
+ │    ├── configuration.nix # imports hardware + home-manager, sets stateVersion
+ │    ├── hardware-configuration.nix
+ │    └── home-manager.nix
+ ├── core/                  # bare-minimum baseline every device inherits
+ │    ├── configuration.nix # imports ../_base/configuration.nix + ./features.nix
+ │    └── features.nix
+ ├── boot/  desktop/  server/  apps/  dev/   # one dir per parallel worker
+ └── ...                    # adding a dir here adds a `cache-<name>` host + matrix job
+```
+
+- **Discovery is automatic**: `outputs.nix` turns every `hosts/cache/<name>`
+  directory (except `_`-prefixed ones) into a `nixosConfigurations.cache-<name>`.
+  To add a worker, create `hosts/cache/<name>/{configuration,features}.nix` —
+  no `outputs.nix` edit needed.
+- **Each worker is lean**: its `features.nix` enables only its own domain and
+  switches off the rest (`gui.enable`, `shell.utils.llm.enable`, etc.) so it
+  builds a small closure. The shared base lives in `_base/`.
+- **CI ordering** (`.github/workflows/build-and-cache.yml`): `core` builds first
+  as its own job so the parallel workers can substitute its paths; every other
+  worker then runs as a matrix job; a final `publish-index` job merges each
+  worker's index fragment into the single `cache-index` manifest (parallel
+  workers must not race on that manifest). The reusable per-worker pipeline is
+  `.github/workflows/cache-worker.yml`.
+- **`gc-cache.yml` and `flakevuln.yml`** iterate over all `cache-*` workers,
+  not a single `cache` host.
+
+---
+
 ## 7. Rules & Best Practices for Future Agents
 
 1. **Dry-Run Rule (Crucial)**:
