@@ -26,7 +26,6 @@ _: {
           };
         };
         threed.freecad.enable = false;
-        threed.blender = false;
       };
       desktop = {
         driftwm = {
