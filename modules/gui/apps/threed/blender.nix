@@ -17,7 +17,7 @@ in {
     # cudaSupport enables precompiled Cycles CUDA/OptiX kernels and adds
     # /run/opengl-driver to the RUNPATH so libcuda.so.1 can be dlopened.
     environment.systemPackages = [
-      (pkgs.blender.override { cudaSupport = true; })
+      (pkgs.blender.override {cudaSupport = true;})
     ];
 
     home-manager.users.cloudburst = lib.mkMerge [
