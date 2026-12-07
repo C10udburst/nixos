@@ -6,8 +6,16 @@ import yaml
 from gateways import GATEWAYS
 from modelinfo import load_pricing
 
-secret_path = sys.argv[1] if len(sys.argv) > 1 else os.environ.get("LITELLM_SECRET_PATH", "/run/agenix/litellm")
-output_path = sys.argv[2] if len(sys.argv) > 2 else os.environ.get("LITELLM_CONFIG_PATH", "config.yaml")
+secret_path = (
+    sys.argv[1]
+    if len(sys.argv) > 1
+    else os.environ.get("LITELLM_SECRET_PATH", "/run/agenix/litellm")
+)
+output_path = (
+    sys.argv[2]
+    if len(sys.argv) > 2
+    else os.environ.get("LITELLM_CONFIG_PATH", "config.yaml")
+)
 
 secrets = {}
 if os.path.exists(secret_path):
@@ -56,6 +64,9 @@ config = {
     },
     "general_settings": {
         "allowed_cors_origins": ["*"],
+        # LiteLLM >= 1.104 refuses to boot without a master key; this proxy is
+        # deliberately unauthenticated (clients send the key "none").
+        "dangerously_permit_weak_or_unset_master_key": True,
     },
 }
 
@@ -69,7 +80,11 @@ for model in models_list:
 for provider, count in providers.items():
     print(f"  {provider}: {count}")
 
-if len(models_list) == 0 and os.path.exists(output_path) and os.path.getsize(output_path) > 0:
+if (
+    len(models_list) == 0
+    and os.path.exists(output_path)
+    and os.path.getsize(output_path) > 0
+):
     print(f"Warning: 0 models fetched, preserving existing config at {output_path}")
 else:
     output_dir = os.path.dirname(output_path)

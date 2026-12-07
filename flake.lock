@@ -275,11 +275,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796392879,
-        "narHash": "sha256-p73N1U6a7hyjA37jKh7FQ7a1ekrVlUdOhiH3j8fFiJg=",
+        "lastModified": 1796651642,
+        "narHash": "sha256-lU/79plbXA6gPepQQLYbsfERT3jzVNaaAYTfjWt1dLc=",
         "ref": "refs/heads/main",
-        "rev": "6d6ebc0214c9c9b78233b8134b8c156adb375416",
-        "revCount": 33,
+        "rev": "a69f16db0d1be49060c525be9848dc539eb6e8ee",
+        "revCount": 34,
         "type": "git",
         "url": "ssh://git@github.com/C10udburst/fetlife-browser.git"
       },
@@ -1091,11 +1091,11 @@
         "nixpkgs": "nixpkgs_3"
       },
       "locked": {
-        "lastModified": 1796520691,
-        "narHash": "sha256-HHOxO+5iMyFrdmDi8sZsg4WJZ79LntCcSPb/ErCJZ40=",
+        "lastModified": 1796677859,
+        "narHash": "sha256-FzMAwt5G7zmq91OcbXDh5lfKP575eVLT6PFBOXNKShw=",
         "ref": "refs/heads/master",
-        "rev": "fb3100ab62dd8e896210d829f12b3956a9de960f",
-        "revCount": 164,
+        "rev": "33b2e7f36ac4d14d35ffdd4b4485f58109b3f4f9",
+        "revCount": 166,
         "type": "git",
         "url": "ssh://git@github.com/C10udburst/Organizeer.git"
       },

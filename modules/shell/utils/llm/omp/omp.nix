@@ -95,7 +95,7 @@ in {
             edit.mode = "replace";
             colorBlindMode = false;
             symbolPreset = "nerd";
-            modelRoles.default = "llm/qwen3.8-flash-next";
+            modelRoles.default = "llm/qwen4-35b-a3b";
             browser.enabled = true;
             tui.textSizing = true;
             extendedContext = true;
