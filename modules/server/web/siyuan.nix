@@ -26,7 +26,13 @@ in {
         ];
         port = 6806;
         suspend = "siyuan.service";
-        protect = ["*"];
+        oidc = {
+          id = "siyuan";
+          name = "SiYuan";
+          redirectUris = [
+            "https://notes.${baseDomain}/api/system/oidc/callback"
+          ];
+        };
       })
       {
         age.secrets.siyuan-env = {
