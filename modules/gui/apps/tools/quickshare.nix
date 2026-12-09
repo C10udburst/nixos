@@ -2,7 +2,8 @@
   config,
   lib,
   pkgs,
-  ...}: let
+  ...
+}: let
   cfg = config.features.gui.apps.tools.quickshare;
   toolsEnabled = config.features.gui.apps.tools.enable;
 in {
