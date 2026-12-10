@@ -14,6 +14,10 @@
       url = "github:tomate44/CurvesWB";
       flake = false;
     };
+    discord-phoenix = {
+      url = "github:c10udburst-discord/DiscordPhoeNix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     driftwm = {
       url = "github:malbiruk/driftwm";
       inputs.nixpkgs.follows = "nixpkgs";

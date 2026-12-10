@@ -37,7 +37,7 @@ _: {
           net = false;
           organizeer = false;
           social = {
-            vesktop = false;
+            discord = false;
             signal = false;
           };
         };

@@ -203,7 +203,7 @@ tools = {
   obs = false;
   social = {
     enable = false; # off by default, but when true, its apps default to true
-    vesktop = true;
+    discord = true;
     telegram = true;
     signal = true;
     zapfast = true;
@@ -212,7 +212,7 @@ tools = {
 ```
 - If `gui.apps.tools.enable = false;`, all tools (dolphin, konsole, obs, social, associations) are **`false`**.
 - If `gui.apps.tools.enable = true;`, `dolphin` and `konsole` default to **`true`**, while `obs` and `social.enable` default to **`false`**.
-- If `gui.apps.tools.social.enable = true;`, then `vesktop`, `telegram`, `signal`, and `zapfast` default to **`true`**.
+- If `gui.apps.tools.social.enable = true;`, then `discord`, `telegram`, `signal`, and `zapfast` default to **`true`**.
 
 #### Example 2: Enabling `compat`
 In `features-full.nix`, `compat` is defined with:

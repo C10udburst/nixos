@@ -12,9 +12,13 @@ _: {
     };
 
     gui = {
-      apps.brave.apps = {
-        office = true;
-        other.vscode = true;
+      apps = {
+        brave.apps = {
+          office = true;
+          other.vscode = true;
+          social.discord = false;
+        };
+        tools.social.discord = true;
       };
       games.enable = true;
       dev.enable = true;

@@ -227,6 +227,27 @@
         "type": "github"
       }
     },
+    "discord-phoenix": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ],
+        "phoenix-patcher": "phoenix-patcher"
+      },
+      "locked": {
+        "lastModified": 1796922894,
+        "narHash": "sha256-DWymGOpKmdOQCc9VZDj5EIqzioimGt2C5n16Hxi+7Ks=",
+        "owner": "c10udburst-discord",
+        "repo": "DiscordPhoeNix",
+        "rev": "eba076c34eec716e01b6ece499fb6b5020ea7751",
+        "type": "github"
+      },
+      "original": {
+        "owner": "c10udburst-discord",
+        "repo": "DiscordPhoeNix",
+        "type": "github"
+      }
+    },
     "driftwm": {
       "inputs": {
         "nixpkgs": [
@@ -1104,6 +1125,22 @@
         "url": "ssh://git@github.com/C10udburst/Organizeer.git"
       }
     },
+    "phoenix-patcher": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1796821350,
+        "narHash": "sha256-usV5dQ+7CKx8XOsy/3BLofog3NO3ZAX6UsiBYj0540M=",
+        "owner": "Vendicated",
+        "repo": "DiscordPhoenixPatcher",
+        "rev": "839a0ad57e7e70b14f6f64bd3693b9b46e478e03",
+        "type": "github"
+      },
+      "original": {
+        "owner": "Vendicated",
+        "repo": "DiscordPhoenixPatcher",
+        "type": "github"
+      }
+    },
     "pi": {
       "inputs": {
         "bun2nix": "bun2nix_2",
@@ -1261,6 +1298,7 @@
       "inputs": {
         "agenix": "agenix",
         "curveswb": "curveswb",
+        "discord-phoenix": "discord-phoenix",
         "driftwm": "driftwm",
         "driftwm-desktop": "driftwm-desktop",
         "fetlife-browser": "fetlife-browser",

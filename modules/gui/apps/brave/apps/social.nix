@@ -17,7 +17,7 @@ in {
     };
     discord = lib.mkOption {
       type = lib.types.bool;
-      default = !(config.features.gui.apps.tools.social.vesktop or false);
+      default = !(config.features.gui.apps.tools.social.discord or false);
     };
     telegram = lib.mkOption {
       type = lib.types.bool;
