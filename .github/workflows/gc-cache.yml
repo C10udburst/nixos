@@ -79,6 +79,20 @@ jobs:
       - name: Log in to GHCR
         run: echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
 
+      # Without this, start_self_substituter cannot add extra-trusted-public-keys, nix
+      # (require-sigs = true) rejects every narinfo the proxy serves signed with
+      # cloudburst-nixos-1, and the job pulls/builds the whole closure instead of
+      # substituting it — six hours, then GitHub's timeout kills it.
+      - name: Setup signing key
+        run: |
+          if [[ -z "${{ secrets.NIX_SIGNING_KEY }}" ]]; then
+            echo "::error::NIX_SIGNING_KEY is not set — proxy narinfo would be rejected and nothing would substitute"; exit 1
+          fi
+          echo "${{ secrets.NIX_SIGNING_KEY }}" > "$RUNNER_TEMP/signing-key"
+          chmod 600 "$RUNNER_TEMP/signing-key"
+          echo "NIXCACHE_SIGNING_KEY_FILE=$RUNNER_TEMP/signing-key" >> "$GITHUB_ENV"
+          echo ">>> Signing key configured"
+
       - name: Run garbage collection
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
