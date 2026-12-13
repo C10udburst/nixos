@@ -446,14 +446,12 @@ in {
                   ];
 
                 end =
-                  [
-                    "tray"
-                  ]
-                  ++ lib.optionals (!compactMode) ["group:storage_privacy"]
+                  lib.optionals (!compactMode) ["group:storage_privacy"]
                   ++ lib.optionals mobile ["group:battery_group"]
                   ++ [
                     "group:network_group"
                     "group:system_controls"
+                    "tray"
                     "control-center"
                   ];
 
@@ -595,7 +593,11 @@ in {
                 terminal_cmd = "konsole --workdir /home/cloudburst/nixos -e";
               };
               "${battery-threshold}".panel_placement = "attached";
-              "${shipyard}".manager_placement = "attached";
+              "${shipyard}" = {
+                manager_placement = "attached";
+                compose_scan_dirs = ["~/Dokumenty" "~/Projekty"];
+                daemon_type = "podman";
+              };
               "${tailscale}".manager_placement = "attached";
               "${vpn-manager}".panel_placement = "attached";
               "${voxtype}".osd_enabled = true;

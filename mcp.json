@@ -9,7 +9,7 @@
         "github:utensils/mcp-nixos",
         "--"
       ],
-      "exposure": "deferred"
+      "exposure": "direct"
     }
   }
 }

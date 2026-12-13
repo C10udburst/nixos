@@ -1,6 +1,7 @@
 {
   config,
   lib,
+  inputs,
   ...
 }: let
   cfg = config.features.shell.utils.llm.pi.extensions;
@@ -11,12 +12,22 @@
   litellm = ./_litellm.ts;
   googleSearch = ./_google-search.ts;
   queue = ./_queue.ts;
+  # A pi package directory: pi resolves its package.json `pi.extensions`
+  # manifest, so the repo root is the extension path.
+  contextView = inputs.pi-context-view;
 
   # Substring a model's baseUrl must contain for the lease logic to arm itself;
   # models served from anywhere else run ungated. Also fixed: it names the
   # gateway host rather than a deployment choice.
   gatewayDomain = "evo-x2.brix0.wilkins.pl.eu.org";
 in {
+  config.flake-file.inputs = {
+    pi-context-view = {
+      url = "github:dimk90/pi-context-view";
+      flake = false;
+    };
+  };
+
   # Values shared with consumers that need one source or the gateway name on its
   # own: omp deploys files into its auto-discovery root rather than taking a
   # group wholesale, and it exports EVO_X2_QUEUE_DOMAIN straight from the module.
@@ -58,8 +69,8 @@ in {
     #   baseExtensions     the /enqueue machine lease; loaded by pi and omp.
     #   piExtensions       base + the LiteLLM catalog; loaded by the full pi agent
     #                      and the organizer pi.
-    #   piAgentExtensions  pi + the web search tool; loaded by the terminal pi and
-    #                      pi-web.
+    #   piAgentExtensions  pi + the web search tool + the context viewer; loaded
+    #                      by the terminal pi and pi-web.
     #
     # The prompt is not in any group: every pi agent takes it from SYSTEM.md in
     # its own agent directory, see the llm/pi/prompt/default.nix module.
@@ -78,7 +89,10 @@ in {
 
     piAgentExtensions = lib.mkOption {
       type = lib.types.listOf lib.types.path;
-      default = cfg.piExtensions ++ lib.optional (cfg.googleUrl != null) googleSearch;
+      default =
+        cfg.piExtensions
+        ++ lib.optional (cfg.googleUrl != null) googleSearch
+        ++ [contextView];
     };
 
     # The gateway URLs the deployed extensions read; every consumer exports the

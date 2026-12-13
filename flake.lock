@@ -235,11 +235,11 @@
         "phoenix-patcher": "phoenix-patcher"
       },
       "locked": {
-        "lastModified": 1796922894,
-        "narHash": "sha256-DWymGOpKmdOQCc9VZDj5EIqzioimGt2C5n16Hxi+7Ks=",
+        "lastModified": 1797162732,
+        "narHash": "sha256-3R0GEbfr0h/9cSjPRVJTHszKodQeb8b/9b35886E4ao=",
         "owner": "c10udburst-discord",
         "repo": "DiscordPhoeNix",
-        "rev": "eba076c34eec716e01b6ece499fb6b5020ea7751",
+        "rev": "36c48a8190b38ece6fd752be9c90754f6ee2474f",
         "type": "github"
       },
       "original": {
@@ -296,11 +296,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796651642,
-        "narHash": "sha256-lU/79plbXA6gPepQQLYbsfERT3jzVNaaAYTfjWt1dLc=",
+        "lastModified": 1797103273,
+        "narHash": "sha256-JCrg1k1YQUFyom7xAdlqSzDm5hULcyvbdoJ/6lCwfmk=",
         "ref": "refs/heads/main",
-        "rev": "a69f16db0d1be49060c525be9848dc539eb6e8ee",
-        "revCount": 34,
+        "rev": "f669755be8325837121b81ba581cdd4ac212c03f",
+        "revCount": 39,
         "type": "git",
         "url": "ssh://git@github.com/C10udburst/fetlife-browser.git"
       },
@@ -956,11 +956,11 @@
     "noctalia-community-plugins": {
       "flake": false,
       "locked": {
-        "lastModified": 1796651769,
-        "narHash": "sha256-6D5cKLJrwd8oAPSRdk3IULjGvxu/mQCwmSxmKH3fNB8=",
+        "lastModified": 1797180533,
+        "narHash": "sha256-91Lo7OiS69XkFk2pI6palp5sefcKlzyqRthBVrYrHMQ=",
         "owner": "noctalia-dev",
         "repo": "community-plugins",
-        "rev": "679907dd265772148fbbfce54fe46a1052b8b185",
+        "rev": "a5b98ae3d269b93303673b447b612db85b74cc74",
         "type": "github"
       },
       "original": {
@@ -1128,11 +1128,11 @@
     "phoenix-patcher": {
       "flake": false,
       "locked": {
-        "lastModified": 1796821350,
-        "narHash": "sha256-usV5dQ+7CKx8XOsy/3BLofog3NO3ZAX6UsiBYj0540M=",
+        "lastModified": 1797159415,
+        "narHash": "sha256-IlxO/v4RGfov7Cc2/zUsQ+Yb9w9avz3hDEWGo4sZDtA=",
         "owner": "Vendicated",
         "repo": "DiscordPhoenixPatcher",
-        "rev": "839a0ad57e7e70b14f6f64bd3693b9b46e478e03",
+        "rev": "7c23b6f9089541c945c53e6f17e3625af518eba9",
         "type": "github"
       },
       "original": {
@@ -1166,6 +1166,22 @@
         "type": "github"
       }
     },
+    "pi-context-view": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1796931651,
+        "narHash": "sha256-ZpEzUC0RRSphPwKlZUalJyB3/VvPW3aiHXjuJNQI0CI=",
+        "owner": "dimk90",
+        "repo": "pi-context-view",
+        "rev": "97b3178e5eac8fcbde5b6b4c5c12554f16155fdb",
+        "type": "github"
+      },
+      "original": {
+        "owner": "dimk90",
+        "repo": "pi-context-view",
+        "type": "github"
+      }
+    },
     "pi-dashboard": {
       "inputs": {
         "flake-utils": "flake-utils_4",
@@ -1190,11 +1206,11 @@
     "pi-web": {
       "flake": false,
       "locked": {
-        "lastModified": 1796479752,
-        "narHash": "sha256-zontZ8Ib/w/9RcYVIV/+Jc0vdFI6/VivixL2mp4mWdY=",
+        "lastModified": 1797139337,
+        "narHash": "sha256-ihuPHd7W68Ndo/OjP/1NgnN3Kn1fzVZRL0rVHum1wnQ=",
         "owner": "agegr",
         "repo": "pi-web",
-        "rev": "2ca2638e95d3381ae7f4a6404a63b09f031be2f3",
+        "rev": "0e176b044fb823ce673afa12fea396d85d252689",
         "type": "github"
       },
       "original": {
@@ -1328,6 +1344,7 @@
         "openscad-round-anything": "openscad-round-anything",
         "organizeer": "organizeer",
         "pi": "pi",
+        "pi-context-view": "pi-context-view",
         "pi-dashboard": "pi-dashboard",
         "pi-web": "pi-web",
         "pimpmyfreecad": "pimpmyfreecad",
@@ -1336,7 +1353,6 @@
         "ranger-devicons": "ranger-devicons",
         "rclone-flake": "rclone-flake",
         "scrcpy-app-src": "scrcpy-app-src",
-        "shell-undo": "shell-undo",
         "silentsddm": "silentsddm",
         "simplecad": "simplecad",
         "stylix": "stylix",
@@ -1381,26 +1397,6 @@
       "original": {
         "owner": "C10udburst",
         "repo": "scrcpy-app",
-        "type": "github"
-      }
-    },
-    "shell-undo": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1786355935,
-        "narHash": "sha256-I/lR05R1sx+VyQ6uVyx6BIRcF8K6T1WPOBI1Zo1dCNs=",
-        "owner": "edaywalid",
-        "repo": "undo",
-        "rev": "513536e2a4218b9f7ad22f16ceb88ab6c2e89292",
-        "type": "github"
-      },
-      "original": {
-        "owner": "edaywalid",
-        "repo": "undo",
         "type": "github"
       }
     },

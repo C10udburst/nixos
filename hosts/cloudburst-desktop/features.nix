@@ -31,6 +31,7 @@ _: {
       wine = true;
       waydroid = true;
       podman.enable = true;
+      appimage = true;
     };
 
     server.samba = {

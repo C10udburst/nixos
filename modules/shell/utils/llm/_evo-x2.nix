@@ -265,6 +265,22 @@ let
       };
     }
     {
+      id = "qwen4-35b-a3b-uncensored";
+      name = "Qwen4 35B-A3B Abliterated UD-Q4_K_XL with built-in MTP speculative decoding & vision";
+      contextWindow = 524288;
+      maxTokens = 32768;
+      input = [
+        "text"
+        "image"
+      ];
+      thinkingFormat = "qwen-chat-template";
+      effortMap = {
+        off = "none";
+        xhigh = "xhigh";
+        max = "max";
+      };
+    }
+    {
       id = "ripple-65b";
       name = "Ripple-65B Preview AD-Q6_K - dense 65B agentic coder (SWA + NoPE, recursive arch)";
       contextWindow = 262144;

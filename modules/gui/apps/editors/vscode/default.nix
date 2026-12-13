@@ -96,6 +96,10 @@ in {
           stylix.targets.vscode.enable = true;
         })
         {
+          # The extension host resolves its PATH from the login shell, not from
+          # this wrapper — nixd must live in the user profile for it to spawn.
+          home.packages = ext.homePackages;
+
           programs.vscode = {
             enable = true;
             package = ephemeralVscode;

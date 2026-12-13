@@ -119,6 +119,10 @@
       url = "github:lukasl-dev/pi.nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    pi-context-view = {
+      url = "github:dimk90/pi-context-view";
+      flake = false;
+    };
     pi-dashboard = {
       url = "github:C10udburst/pi-dashboard";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -152,10 +156,6 @@
     };
     scrcpy-app-src = {
       url = "github:C10udburst/scrcpy-app";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-    shell-undo = {
-      url = "github:edaywalid/undo";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     silentsddm = {

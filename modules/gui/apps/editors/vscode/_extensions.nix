@@ -173,8 +173,14 @@
       ]
       ++ [
         nixd
-        nixfmt
+        alejandra
       ];
+
+  # nixd on the user's profile PATH. vscode-server rebuilds the extension host
+  # PATH from the user's login shell environment, so the server wrapper's PATH
+  # never reaches extensions — nixd has to live in the profile. The formatter
+  # (alejandra, per nix.formatterPath) already ships via shell.utils.nix.
+  homePackages = [pkgs.nixd];
 
   # The same toolchain for the server, which only gets a PATH: there the python
   # tooling has to be folded into one interpreter, or ipykernel stays
@@ -203,7 +209,7 @@
     ]
     ++ [
       pkgs.nixd
-      pkgs.nixfmt
+      pkgs.alejandra
     ];
 in {
   overlay = kotlinServerErofsOverlay;
@@ -219,4 +225,6 @@ in {
     extensions = commonExtensions;
     packages = serverPackages;
   };
+
+  inherit homePackages;
 }

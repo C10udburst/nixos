@@ -24,9 +24,13 @@
   # plain symlinks is not enough: the server rewrites the `__metadata` block of
   # every manifest that carries one — jupyter's does, straight from the vsix —
   # and a manifest inside the read-only store answers EROFS. So the declared set
-  # is rebuilt as one directory whose payloads are still links into their own
-  # derivations while each manifest is a copy with the block removed, the shape
-  # the server leaves untouched.
+  # is rebuilt as one directory: top-level files are real copies and directories
+  # stay links into their own derivations, while each manifest is a copy with the
+  # `__metadata` block removed, the shape the server leaves untouched. The files
+  # must not be symlinks: extensions that list their own directory with
+  # `readdirSync(..., { withFileTypes: true })` filter on `Dirent.isFile()`,
+  # which is false for symlinks — markdown-all-in-one fails to activate without
+  # them and its keybinding commands never get registered.
   extensionsDir =
     pkgs.runCommand "vscodium-server-extensions" {
       nativeBuildInputs = [pkgs.jq];
@@ -38,7 +42,8 @@
         for extension in ${e}/share/vscode/extensions/*; do
           name="$(basename "$extension")"
           mkdir -p "$out/$name"
-          find "$extension" -mindepth 1 -maxdepth 1 -exec ln -s '{}' "$out/$name/" ';'
+          find "$extension" -mindepth 1 -maxdepth 1 -type f -exec cp '{}' "$out/$name/" ';'
+          find "$extension" -mindepth 1 -maxdepth 1 -type d -exec ln -s '{}' "$out/$name/" ';'
           rm -f "$out/$name/package.json"
           jq 'del(.__metadata)' "$extension/package.json" > "$out/$name/package.json"
         done
@@ -174,7 +179,7 @@ in {
 
     home-manager.users.cloudburst = {
       # while the desktop app is enabled it owns the `code` name
-      home.packages = [server] ++ lib.optionals (!vscodeCfg.enable) [codeLink];
+      home.packages = [server] ++ lib.optionals (!vscodeCfg.enable) [codeLink] ++ ext.homePackages;
 
       systemd.user.services.openvscode-server-web = {
         Unit = {
