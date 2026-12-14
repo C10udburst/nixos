@@ -19,6 +19,10 @@ in {
       type = lib.types.bool;
       default = !(config.features.gui.apps.tools.social.discord or false);
     };
+    teams = lib.mkOption {
+      type = lib.types.bool;
+      default = !(config.features.gui.apps.tools.social.teams or false);
+    };
     telegram = lib.mkOption {
       type = lib.types.bool;
       default = !(config.features.gui.apps.tools.social.telegram or false);
@@ -62,22 +66,24 @@ in {
           ];
         })
         (mkWebApp {
-          name = "Microsoft Teams";
-          url = "https://teams.microsoft.com/v2/";
-          icon = icons.teams or "";
-          categories = [
-            "Network"
-            "InstantMessaging"
-            "Chat"
-          ];
-        })
-        (mkWebApp {
           name = "Fetlife";
           url = "https://fetlife.com";
           icon = icons.fetlife or "";
           size = "900,1000";
           categories = [
             "Network"
+            "Chat"
+          ];
+        })
+      ]
+      ++ lib.optionals cfg.teams [
+        (mkWebApp {
+          name = "Microsoft Teams";
+          url = "https://teams.microsoft.com/v2/";
+          icon = icons.teams or "";
+          categories = [
+            "Network"
+            "InstantMessaging"
             "Chat"
           ];
         })

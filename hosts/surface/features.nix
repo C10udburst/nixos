@@ -37,7 +37,7 @@ _: {
           net = false;
           organizeer = false;
           social = {
-            discord = false;
+            teams = false;
             signal = false;
           };
         };

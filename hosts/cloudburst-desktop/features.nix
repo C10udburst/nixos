@@ -15,7 +15,6 @@ _: {
       ];
       apps = {
         editors.jetbrains = true;
-        tools.social.discord = true;
       };
       dev = {
         enable = true;

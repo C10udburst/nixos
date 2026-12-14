@@ -706,6 +706,32 @@
         "type": "github"
       }
     },
+    "libwebrtc-aarch64-linux": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1787145746,
+        "narHash": "sha256-NhYjT6W7Ae1VbrX3il2skUwr4u0MfXzJFf5CKloSI0M=",
+        "type": "tarball",
+        "url": "https://github.com/livekit/rust-sdks/releases/download/webrtc-89d790b/webrtc-linux-arm64-release.zip"
+      },
+      "original": {
+        "type": "tarball",
+        "url": "https://github.com/livekit/rust-sdks/releases/download/webrtc-89d790b/webrtc-linux-arm64-release.zip"
+      }
+    },
+    "libwebrtc-x86_64-linux": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1787129058,
+        "narHash": "sha256-qsjhLygyCqIJrk0PMxoP2aoUdd3DPvtFtYrlIOBLpx0=",
+        "type": "tarball",
+        "url": "https://github.com/livekit/rust-sdks/releases/download/webrtc-89d790b/webrtc-linux-x64-release.zip"
+      },
+      "original": {
+        "type": "tarball",
+        "url": "https://github.com/livekit/rust-sdks/releases/download/webrtc-89d790b/webrtc-linux-x64-release.zip"
+      }
+    },
     "mini-swe-agent-src": {
       "flake": false,
       "locked": {
@@ -1352,6 +1378,7 @@
         "ranger-archives": "ranger-archives",
         "ranger-devicons": "ranger-devicons",
         "rclone-flake": "rclone-flake",
+        "rusty-teams": "rusty-teams",
         "scrcpy-app-src": "scrcpy-app-src",
         "silentsddm": "silentsddm",
         "simplecad": "simplecad",
@@ -1377,6 +1404,28 @@
       "original": {
         "owner": "oxalica",
         "repo": "rust-overlay",
+        "type": "github"
+      }
+    },
+    "rusty-teams": {
+      "inputs": {
+        "libwebrtc-aarch64-linux": "libwebrtc-aarch64-linux",
+        "libwebrtc-x86_64-linux": "libwebrtc-x86_64-linux",
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797240686,
+        "narHash": "sha256-F766tpsG7aZG3J0SsmdN0NFkQTnmSnnIW350hj7D0jQ=",
+        "owner": "danieldaeschle",
+        "repo": "rusty-teams",
+        "rev": "73a80c66aa145f7778f982ac9c0d0523a66057ec",
+        "type": "github"
+      },
+      "original": {
+        "owner": "danieldaeschle",
+        "repo": "rusty-teams",
         "type": "github"
       }
     },

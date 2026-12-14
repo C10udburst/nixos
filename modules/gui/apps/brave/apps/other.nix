@@ -9,7 +9,7 @@
   braveEnabled = config.features.gui.apps.brave.apps.enable;
   icons = inputs.webicons.packages.${pkgs.stdenv.hostPlatform.system} or {};
   mkWebApp = import ../_mkwebapp.nix {inherit lib pkgs;};
-  isVscode = config.features.gui.apps.editors.vscode.enable or false;
+  #isVscode = config.features.gui.apps.editors.vscode.enable or false;
 in {
   options.features.gui.apps.brave.apps.other = {
     enable = lib.mkOption {
@@ -18,7 +18,7 @@ in {
     };
     vscode = lib.mkOption {
       type = lib.types.bool;
-      default = braveEnabled && (!isVscode);
+      default = braveEnabled && true;
     };
   };
 

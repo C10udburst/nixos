@@ -18,6 +18,9 @@
 
     export APPIMAGE="$appimage"
     export APPIMAGE_SILENT_INSTALL=1
+    # Skip AppImageLauncher desktop-integration: run the app without adding
+    # itself to the applications list / desktop file database.
+    export APPIMAGELAUNCHER_DISABLE=1
     # avoid AppImages picking up mismatched Qt plugins from the host
     unset QT_PLUGIN_PATH
 
@@ -223,6 +226,8 @@
 
     export APPIMAGE="$appimageFile"
     export OWD="$PWD"
+    # Multi-binary AppImages dispatch on the invocation name in AppRun.
+    export ARGV0="$(basename "$entry")"
 
     # Wait for the app instead of exec'ing, so the EXIT trap unmounts.
     "${appimageEnv}/bin/appimage" "$mountdir" "$entry" "$appimageFile" "''${appargs[@]}" "$@"

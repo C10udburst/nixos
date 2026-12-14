@@ -10,7 +10,7 @@
 in {
   options.features.gui.apps.tools.social.discord = lib.mkOption {
     type = lib.types.bool;
-    default = socialEnabled && false;
+    default = socialEnabled && true;
   };
 
   config = lib.mkMerge [

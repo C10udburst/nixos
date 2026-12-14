@@ -16,7 +16,7 @@ in {
         @complete external
         def --wrapped mount [...args] {
           if ($args | is-empty) {
-            ^mount | parse "{device} on {path} type {type} {args}"
+            ^mount | lines | parse --regex '^(?<device>\S+) on (?<path>\S+) type (?<type>\S+) \((?<options>.*)\)$'
           } else {
             ^mount ...$args
           }

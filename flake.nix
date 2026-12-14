@@ -154,6 +154,10 @@
       url = "github:C10udburst/rclone-flake";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    rusty-teams = {
+      url = "github:danieldaeschle/rusty-teams";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     scrcpy-app-src = {
       url = "github:C10udburst/scrcpy-app";
       inputs.nixpkgs.follows = "nixpkgs";
