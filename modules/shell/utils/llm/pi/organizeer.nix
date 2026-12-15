@@ -86,7 +86,6 @@ in {
           name = "organizeer";
           template = "organizeer";
           google = false;
-          comma = false;
           nix = false;
         };
         force = true;

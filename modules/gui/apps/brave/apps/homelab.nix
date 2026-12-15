@@ -63,6 +63,13 @@ in {
           categories = ["Utility"];
         })
         (mkWebApp {
+          name = "Open WebUI";
+          homelab = "chat";
+          icon = icons.open-webui or "";
+          size = "1200,800";
+          categories = ["Utility"];
+        })
+        (mkWebApp {
           name = "Tailscale Console";
           url = "https://console.tailscale.com/";
           icon = icons.tailscale or "";

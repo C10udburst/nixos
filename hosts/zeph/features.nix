@@ -18,6 +18,7 @@ _: {
           dev = true;
         };
         python.enable = true;
+        gh = true;
       };
       apps.editors.vscode.web = {
         enable = true;

@@ -393,6 +393,9 @@ in {
                   else 1.0;
                 compact = compactMode;
 
+                # dead-zone right click opens the control center by default
+                dead_zone.actions.right = "none";
+
                 # the left cluster sits between the cpu cat (sysmon_group) and the
                 # home assistant status: osk, lock keys, then the dictation button
                 start =
