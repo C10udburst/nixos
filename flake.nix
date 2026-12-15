@@ -64,6 +64,10 @@
       url = "github:IcaroJam/kimsay";
       flake = false;
     };
+    material-osc = {
+      url = "github:brahmkshatriya/material-osc";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     mini-swe-agent-src = {
       url = "github:swe-agent/mini-swe-agent";
       flake = false;

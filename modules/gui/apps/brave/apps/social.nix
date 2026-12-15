@@ -17,19 +17,19 @@ in {
     };
     discord = lib.mkOption {
       type = lib.types.bool;
-      default = !(config.features.gui.apps.tools.social.discord or false);
+      default = !(config.features.gui.apps.social.discord or false);
     };
     teams = lib.mkOption {
       type = lib.types.bool;
-      default = !(config.features.gui.apps.tools.social.teams or false);
+      default = !(config.features.gui.apps.social.teams or false);
     };
     telegram = lib.mkOption {
       type = lib.types.bool;
-      default = !(config.features.gui.apps.tools.social.telegram or false);
+      default = !(config.features.gui.apps.social.telegram or false);
     };
     whatsapp = lib.mkOption {
       type = lib.types.bool;
-      default = !(config.features.gui.apps.tools.social.zapfast or false);
+      default = !(config.features.gui.apps.social.zapfast or false);
     };
   };
 

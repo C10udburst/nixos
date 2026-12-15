@@ -32,14 +32,14 @@ _: {
           };
         };
         threed.enable = false;
+        social = {
+          teams = false;
+          signal = false;
+        };
         tools = {
           obs = false;
           net = false;
           organizeer = false;
-          social = {
-            teams = false;
-            signal = false;
-          };
         };
       };
       dev = {

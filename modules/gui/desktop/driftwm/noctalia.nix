@@ -379,6 +379,7 @@ in {
             bar = {
               order = ["main"];
               main = {
+                position = "bottom";
                 radius = 24;
                 background_opacity = 0.65;
                 margin_ends =

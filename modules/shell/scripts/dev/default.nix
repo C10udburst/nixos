@@ -13,7 +13,6 @@
     text = builtins.readFile ./_nix-index-update.sh;
   };
   nix-py = pkgs.writeShellScriptBin "nix-py" (builtins.readFile ./_nix-py.sh);
-  nx = pkgs.writeShellScriptBin "nx" (builtins.readFile ./_nx.sh);
   sarif-md = pkgs.writers.writePython3Bin "sarif-md" {} (builtins.readFile ./_sarif-md.py);
   oci-lock = inputs.oci-lock.packages.${pkgs.stdenv.hostPlatform.system}.default;
 in {
@@ -36,7 +35,6 @@ in {
         gh-origin-mod
         nix-index-update
         nix-py
-        nx
         sarif-md
         oci-lock
       ];

@@ -4,10 +4,10 @@
   pkgs,
   ...
 }: let
-  cfg = config.features.gui.apps.tools.social.zapfast;
-  socialEnabled = config.features.gui.apps.tools.social.enable;
+  cfg = config.features.gui.apps.social.zapfast;
+  socialEnabled = config.features.gui.apps.social.enable;
 in {
-  options.features.gui.apps.tools.social.zapfast = lib.mkOption {
+  options.features.gui.apps.social.zapfast = lib.mkOption {
     type = lib.types.bool;
     default = socialEnabled && true;
   };

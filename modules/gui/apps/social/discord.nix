@@ -5,10 +5,10 @@
   inputs,
   ...
 }: let
-  cfg = config.features.gui.apps.tools.social.discord;
-  socialEnabled = config.features.gui.apps.tools.social.enable;
+  cfg = config.features.gui.apps.social.discord;
+  socialEnabled = config.features.gui.apps.social.enable;
 in {
-  options.features.gui.apps.tools.social.discord = lib.mkOption {
+  options.features.gui.apps.social.discord = lib.mkOption {
     type = lib.types.bool;
     default = socialEnabled && true;
   };

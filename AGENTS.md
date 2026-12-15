@@ -60,7 +60,8 @@ features
  │    ├── apps             # Desktop applications
  │    │    ├── brave       # Brave browser & categorized webapps
  │    │    ├── editors     # VSCode, JetBrains (dynamic per lang), LibreOffice & PDF
- │    │    └── tools       # Dolphin, Konsole, OBS, social, MIME associations
+ │    │    ├── social      # Discord, Telegram, Signal, Teams, Zapfast
+ │    │    └── tools       # Dolphin, Konsole, OBS, MIME associations
  │    └── dev              # Workstation developer toolchains & environments
  │         ├── programming # Languages (rust, go, node, kotlin)
  │         ├── python      # Python stacks (dataScience, AI/CUDA, utils)
@@ -193,26 +194,19 @@ Do NOT manually modify the features-full.nix file, configure the defaults within
 
 ### Concrete Examples
 
-#### Example 1: Enabling `gui.apps.tools`
-In `features-full.nix`, `tools` is defined with:
+#### Example 1: Enabling `gui.apps.social`
+In `features-full.nix`, `social` is defined with:
 ```nix
-tools = {
+social = {
   enable = true;
-  dolphin = true;
-  konsole = true;
-  obs = false;
-  social = {
-    enable = false; # off by default, but when true, its apps default to true
-    discord = true;
-    telegram = true;
-    signal = true;
-    zapfast = true;
-  };
+  discord = true;
+  telegram = true;
+  signal = true;
+  zapfast = true;
 };
 ```
-- If `gui.apps.tools.enable = false;`, all tools (dolphin, konsole, obs, social, associations) are **`false`**.
-- If `gui.apps.tools.enable = true;`, `dolphin` and `konsole` default to **`true`**, while `obs` and `social.enable` default to **`false`**.
-- If `gui.apps.tools.social.enable = true;`, then `discord`, `telegram`, `signal`, and `zapfast` default to **`true`**.
+- If `gui.apps.social.enable = false;`, all social apps (discord, telegram, signal, zapfast) are **`false`**.
+- If `gui.apps.social.enable = true;`, `discord`, `telegram`, `signal`, and `zapfast` default to **`true`**.
 
 #### Example 2: Enabling `compat`
 In `features-full.nix`, `compat` is defined with:
