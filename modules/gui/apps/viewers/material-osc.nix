@@ -8,30 +8,30 @@
 }: let
   cfg = config.features.gui.apps.viewers.material-osc;
   viewersEnabled = config.features.gui.apps.viewers.enable;
-  inherit (helpers) render cleanColors associatePackage;
+  inherit (helpers) cleanColors associatePackage;
 
   system = pkgs.stdenv.hostPlatform.system;
 
-  # mpv carrying the material-osc OSC and thumbfast, straight from the flake
-  mpvPackage = inputs.material-osc.packages.${system}.mpv;
-
-  # material-osc theme, generated from the Stylix palette
-  materialOscConf = render "material-osc.conf" ./_material-osc.conf.j2 {
-    accent = cleanColors.base0D;
+  # mpv carrying the material-osc OSC, thumbfast, torrent streaming (webtorrent),
+  # MPRIS media-key support and undo/redo for accidental seeks; everything but
+  # material-osc comes from nixpkgs mpvScripts
+  mpvWithScripts = pkgs.mpv.override {
+    scripts = [
+      inputs.material-osc.packages.${system}.default
+      pkgs.mpvScripts.thumbfast
+      pkgs.mpvScripts.webtorrent-mpv-hook
+      pkgs.mpvScripts.mpris
+      pkgs.mpvScripts.eisa01.undoredo
+    ];
   };
 
-  # mpv has no window of its own when started without a file, so an app-grid
-  # launch opens a KDE file picker and plays whatever comes back.
-  materialOsc = pkgs.writeShellScriptBin "mpv" ''
-    if [ "$#" -eq 0 ]; then
-      file=$(${pkgs.kdePackages.kdialog}/bin/kdialog --getopenfilename "$HOME" \
-        "Videos & Audio (*.mp4 *.mkv *.webm *.avi *.mov *.m4v *.flv *.wmv *.mpg *.mpeg *.ts *.3gp;Video);;Audio (*.mp3 *.flac *.ogg *.opus *.m4a *.wav *.aac *.wma *.ape;Audio);;All files (*)")
-      [ -z "$file" ] && exit 0
-      exec ${lib.getExe mpvPackage} "$file"
-    else
-      exec ${lib.getExe mpvPackage} "$@"
-    fi
-  '';
+  # mpv ships its own mpv.desktop / umpv.desktop launcher entries; strip them
+  # so app launchers only show the material-osc entry below
+  mpvPackage = pkgs.symlinkJoin {
+    name = "mpv-material-osc";
+    paths = [ mpvWithScripts ];
+    postBuild = "rm -rf $out/share/applications";
+  };
 
   desktopEntry = pkgs.makeDesktopItem {
     name = "material-osc";
@@ -39,9 +39,9 @@
     genericName = "Media Player";
     comment = "mpv with the Material OSC interface";
     exec = "mpv %U";
-    # mpvPackage is not a top-level systemPackage (the wrapper owns bin/mpv),
-    # so point the icon at its bundled svg instead of relying on the icon theme.
-    icon = "${mpvPackage}/share/icons/hicolor/scalable/apps/mpv.svg";
+    icon = "mpv";
+    # mpv windows carry WM_CLASS "mpv", so associate them with this entry
+    startupWMClass = "mpv";
     categories = [
       "AudioVideo"
       "Audio"
@@ -50,14 +50,15 @@
     ];
   };
 
-  # default every video/audio MIME type mpv handles to the wrapper's desktop entry
-  mimeDefaults = lib.mapAttrs' (
-    mime: _: lib.nameValuePair mime ["material-osc.desktop"]
-  ) (
-    lib.filterAttrs (
-      mime: _: lib.hasPrefix "video/" mime || lib.hasPrefix "audio/" mime
-    ) (associatePackage mpvPackage)
-  );
+  # default every video/audio MIME type mpv handles to the material-osc desktop entry
+  mimeDefaults =
+    lib.mapAttrs' (
+      mime: _: lib.nameValuePair mime ["material-osc.desktop"]
+    ) (
+      lib.filterAttrs (
+        mime: _: lib.hasPrefix "video/" mime || lib.hasPrefix "audio/" mime
+      ) (associatePackage mpvWithScripts)
+    );
 in {
   options.features.gui.apps.viewers.material-osc = lib.mkOption {
     type = lib.types.bool;
@@ -72,15 +73,25 @@ in {
       };
     }
     (lib.mkIf cfg {
-      # the wrapper owns bin/mpv; mpvPackage stays a dependency (icon, MIME
-      # scan, the wrapper's exec target) but is not linked separately
       environment.systemPackages = [
-        materialOsc
+        mpvPackage
         desktopEntry
       ];
 
       home-manager.users.cloudburst = {
-        xdg.configFile."mpv/script-opts/material-osc.conf".source = materialOscConf;
+        # idle=yes keeps mpv open when launched without a file; border=no makes
+        # the window borderless so material-osc draws its own window controls
+        xdg.configFile."mpv/mpv.conf".text = ''
+          idle=yes
+          border=no
+        '';
+        # material-osc theme: accent_color is its only themeable knob (background
+        # and surfaces are hardcoded upstream); material-osc strips the quotes
+        xdg.configFile."mpv/script-opts/material-osc.conf".text = ''
+          accent_color = "#${cleanColors.base0B}"
+        '';
+        # thumbfast: also build thumbnails for network streams
+        xdg.configFile."mpv/script-opts/thumbfast.conf".text = "network=yes\n";
         xdg.mimeApps.defaultApplications = mimeDefaults;
       };
     })

@@ -739,11 +739,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797331430,
-        "narHash": "sha256-f4wEk03AWk+Ub4eqzTR9gFSDedbvNahcQiQq1wvuozg=",
+        "lastModified": 1797460988,
+        "narHash": "sha256-78srvqd1E6WZG0jGmmVyQB7E6AEVcXKCoUNIh7op0qU=",
         "owner": "brahmkshatriya",
         "repo": "material-osc",
-        "rev": "679527a90694180cdad78d57d91b72ccd785b4e6",
+        "rev": "9dc63baae00f68d300fd8fc8c40ca018fb5464b6",
         "type": "github"
       },
       "original": {
