@@ -12,9 +12,29 @@
 
   system = pkgs.stdenv.hostPlatform.system;
 
+  # mpv has no MIDI demuxer (and no pipe: stream protocol), so MIDI files are
+  # rendered to a temporary WAV with fluidsynth and re-opened by mpv through the
+  # stream-open-filename property (see the on_load hook in ./_midi.lua)
+  midiLua = pkgs.replaceVars ./_midi.lua {
+    soundfont = "${pkgs.soundfont-fluid}/share/soundfonts/FluidR3_GM2-2.sf2";
+    fluidsynth = "${pkgs.fluidsynth}/bin/fluidsynth";
+  };
+  # buildLua installs a script under its source file's basename; stage the script
+  # as a clean "midi.lua" rather than replaceVars' hash-prefixed store name
+  midiSrc = pkgs.runCommand "mpv-midi-src" { } ''
+    mkdir -p $out
+    cp ${midiLua} $out/midi.lua
+  '';
+  mpvMidi = pkgs.mpvScripts.buildLua {
+    pname = "mpv-midi";
+    version = "0.1.0";
+    dontUnpack = true;
+    scriptPath = "${midiSrc}/midi.lua";
+  };
+
   # mpv carrying the material-osc OSC, thumbfast, torrent streaming (webtorrent),
-  # MPRIS media-key support and undo/redo for accidental seeks; everything but
-  # material-osc comes from nixpkgs mpvScripts
+  # MPRIS media-key support, undo/redo for accidental seeks and an audio
+  # visualizer; everything but material-osc comes from nixpkgs mpvScripts
   mpvWithScripts = pkgs.mpv.override {
     scripts = [
       inputs.material-osc.packages.${system}.default
@@ -22,6 +42,8 @@
       pkgs.mpvScripts.webtorrent-mpv-hook
       pkgs.mpvScripts.mpris
       pkgs.mpvScripts.eisa01.undoredo
+      pkgs.mpvScripts.visualizer
+      mpvMidi
     ];
   };
 
@@ -92,7 +114,11 @@ in {
         '';
         # thumbfast: also build thumbnails for network streams
         xdg.configFile."mpv/script-opts/thumbfast.conf".text = "network=yes\n";
-        xdg.mimeApps.defaultApplications = mimeDefaults;
+        # mpv's own desktop file doesn't advertise audio/midi, so wire .mid/.midi/.kar
+        # to material-osc explicitly (the mpv-midi script renders them via fluidsynth)
+        xdg.mimeApps.defaultApplications =
+          mimeDefaults
+          // { "audio/midi" = [ "material-osc.desktop" ]; };
       };
     })
   ];
