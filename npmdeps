@@ -60,8 +60,7 @@ for spec in "${NPM_SPECS[@]}"; do
     stale=1
   else
     printf '%s\n' "$hash" >"$file"
-    echo "🔄 $input: $(basename "$file") → $hash"
-    stale=1
+    echo "🔄 $input: $(basename "$file") → $hash (updated; commit the new hash)"
   fi
 done
 
