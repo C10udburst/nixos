@@ -31,10 +31,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     flake-file.url = "github:vic/flake-file";
-    freecad-nxt = {
-      url = "github:obelisk79/FreeCAD-Nxt";
-      flake = false;
-    };
     freecad-searchbar = {
       url = "github:APEbbers/SearchBar";
       flake = false;

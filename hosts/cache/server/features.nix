@@ -1,8 +1,9 @@
-# Server worker: the web stack plus the pi web/dash agents. Unlike the other
-# workers this one keeps shell.utils.llm on, since pi.web lives under it.
+# Server worker: the web stack plus the pi web/dash agents. shell is off; the
+# explicit pi.web enable below overrides the gate, same trick as other workers.
 _: {
   features = {
     gui.enable = false;
+    shell.enable = false;
 
     server = {
       enable = true;

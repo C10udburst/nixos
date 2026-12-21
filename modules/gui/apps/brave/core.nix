@@ -23,7 +23,7 @@
     "enable-parallel-downloading@1"
     "enable-quic@1"
     "extensions-menu-access-control@1"
-    "middle-button-autoscroll@1"
+    "middle-click-autoscroll@1"
     "smooth-scrolling@1"
   ];
   effectiveFlags = flags ++ cfg.extraFlags;

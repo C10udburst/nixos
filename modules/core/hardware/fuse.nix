@@ -26,6 +26,36 @@ in {
       file = ../../../secrets/smb-secrets.age;
     };
 
+    # An open file handle on a CIFS share (e.g. a file an editor left open)
+    # makes umount fail with EBUSY and stalls shutdown retrying it; lazily
+    # detach the shares afterwards so poweroff never waits on them.
+    systemd.services.cifs-lazy-umount = {
+      description = "Lazy-unmount CIFS shares before shutdown";
+      # Stop ordering is the reverse of start ordering: the mount units get
+      # their clean umount attempt first, this service lazily detaches after.
+      before = ["umount.target" "mnt-brix0.mount" "mnt-dane.mount"];
+      wantedBy = ["multi-user.target"];
+      path = [pkgs.gnugrep pkgs.util-linux];
+      serviceConfig = {
+        Type = "oneshot";
+        RemainAfterExit = true;
+        ExecStart = "${pkgs.coreutils}/bin/true";
+        ExecStop = pkgs.writeShellScript "cifs-lazy-umount" ''
+          # Lazy-detach every CIFS mount: a clean umount fails with EBUSY while
+          # any handle is open, MNT_DETACH always succeeds at once.
+          # Snapshot first: detaching a mount mutates /proc/mounts mid-loop.
+          mounts=$(cat /proc/mounts)
+          while read -r _dev mnt fstype _rest; do
+            [ "$fstype" = cifs ] || continue
+            # Undo /proc/mounts octal escapes (\040 space, \011 tab, \012 nl, \134 \)
+            mnt=$(printf '%b' "$mnt")
+            echo "cifs-lazy-umount: detaching $mnt"
+            umount -l "$mnt" || echo "cifs-lazy-umount: could not detach $mnt" >&2
+          done <<< "$mounts"
+        '';
+      };
+    };
+
     fileSystems = {
       "/mnt/brix0" = lib.mkIf (config.networking.hostName != "brix0") {
         device = "//brix0/dane";

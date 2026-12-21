@@ -27,13 +27,21 @@ in {
   };
 
   config = lib.mkIf cfg {
+    # /tmp lives on a size-capped tmpfs; slow devices get the tighter cap.
+    boot.tmp.useTmpfs = true;
+    boot.tmp.tmpfsSize =
+      if config.features.core.hardware.slow
+      then "7G"
+      else "14G";
+
     systemd.tmpfiles.rules =
+      # /tmp is a volatile tmpfs (empty at boot, mode owned by the mount).
+      # Upstream's tmp.conf ages it 10d daily and systemd-tmp.conf excludes
+      # PrivateTmp dirs, so only the *-unix socket-dir exclusion (protects
+      # .X11-unix et al. from the aging) and disk-backed /var/tmp need rules.
       [
-        "q /tmp 1777 root root abcmBM:7d"
-        "q /var/tmp 1777 root root abcmBM:30d"
         "x /tmp/.*-unix"
-        "x /tmp/systemd-private-%b-*"
-        "X /tmp/systemd-private-%b-*/tmp"
+        "q /var/tmp 1777 root root abcmBM:30d"
       ]
       ++ lib.mapAttrsToList (dir: age: "e ${home}/${dir} - - - ${age}") homeCacheDirs;
   };

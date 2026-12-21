@@ -45,10 +45,6 @@ in {
           url = "github:igsova/SimpleCAD";
           flake = false;
         };
-        freecad-nxt = {
-          url = "github:obelisk79/FreeCAD-Nxt";
-          flake = false;
-        };
         freecad-searchbar = {
           url = "github:APEbbers/SearchBar";
           flake = false;
@@ -72,23 +68,10 @@ in {
               name = "freecad-with-modules";
               modules = [
                 inputs.simplecad
-                inputs.freecad-nxt
                 searchbar
-                # Rail Pipe / Rail Groove, Magic Loft and Dome for PartDesign and
-                # Part. Plain addon tree (Init.py + InitGui.py), no third-party
-                # Python beyond the numpy/pivy FreeCAD already ships.
                 inputs.pimpmyfreecad
-                # Curves workbench: NURBS curves and surfaces (parametric blend
-                # curve, Gordon surfaces, sweep on rails, discretize, geometric
-                # analysis). Namespace addon (package.xml + freecad/Curves with
-                # init_gui.py), discovered by pkgutil on the module path; its
-                # declared deps are numpy/scipy, both already bundled by FreeCAD.
                 curveswb
               ];
-              # SearchBar needs defusedxml (startup XML parsing, dark-mode
-              # detection) and lxml (search results); Curves only needs
-              # defusedxml for Paste SVG and falls back to xml.sax; Nxt,
-              # SimpleCAD and Pimp My FreeCAD use what FreeCAD already bundles.
               pythons = [
                 (ps: [ps.defusedxml ps.lxml])
               ];

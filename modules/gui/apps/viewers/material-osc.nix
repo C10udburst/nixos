@@ -21,7 +21,7 @@
   };
   # buildLua installs a script under its source file's basename; stage the script
   # as a clean "midi.lua" rather than replaceVars' hash-prefixed store name
-  midiSrc = pkgs.runCommand "mpv-midi-src" { } ''
+  midiSrc = pkgs.runCommand "mpv-midi-src" {} ''
     mkdir -p $out
     cp ${midiLua} $out/midi.lua
   '';
@@ -51,7 +51,7 @@
   # so app launchers only show the material-osc entry below
   mpvPackage = pkgs.symlinkJoin {
     name = "mpv-material-osc";
-    paths = [ mpvWithScripts ];
+    paths = [mpvWithScripts];
     postBuild = "rm -rf $out/share/applications";
   };
 
@@ -62,7 +62,6 @@
     comment = "mpv with the Material OSC interface";
     exec = "mpv %U";
     icon = "mpv";
-    # mpv windows carry WM_CLASS "mpv", so associate them with this entry
     startupWMClass = "mpv";
     categories = [
       "AudioVideo"
@@ -72,7 +71,6 @@
     ];
   };
 
-  # default every video/audio MIME type mpv handles to the material-osc desktop entry
   mimeDefaults =
     lib.mapAttrs' (
       mime: _: lib.nameValuePair mime ["material-osc.desktop"]
@@ -107,8 +105,6 @@ in {
           idle=yes
           border=no
         '';
-        # material-osc theme: accent_color is its only themeable knob (background
-        # and surfaces are hardcoded upstream); material-osc strips the quotes
         xdg.configFile."mpv/script-opts/material-osc.conf".text = ''
           accent_color = "#${cleanColors.base0B}"
         '';
@@ -118,7 +114,7 @@ in {
         # to material-osc explicitly (the mpv-midi script renders them via fluidsynth)
         xdg.mimeApps.defaultApplications =
           mimeDefaults
-          // { "audio/midi" = [ "material-osc.desktop" ]; };
+          // {"audio/midi" = ["material-osc.desktop"];};
       };
     })
   ];

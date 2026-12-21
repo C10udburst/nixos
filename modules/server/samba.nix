@@ -53,5 +53,9 @@ in {
       enable = true;
       openFirewall = true;
     };
+
+    # Stop smbd before the filesystems it shares are unmounted (WantsMountsFor
+    # gives stop-ordering without Requires= hard-failure propagation).
+    systemd.services.samba-smbd.unitConfig.WantsMountsFor = cfg.paths;
   };
 }

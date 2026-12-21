@@ -18,6 +18,7 @@
   isArduino = isDev && (config.features.gui.dev.arduino.enable or false);
   isThreed = config.features.gui.apps.threed.enable or false;
   isOmp = config.features.shell.utils.llm.omp.enable or false;
+  isNushell = config.features.shell.nushell.enable or false;
 
   # Zed extensions (slugs from https://github.com/zed-industries/extensions).
   # Rust, Go, Python, JSON, YAML and Markdown are bundled with Zed itself,
@@ -56,6 +57,7 @@
   allExtensions =
     coreExtensions
     ++ programmingExtensions
+    ++ lib.optionals isNushell ["nu"]
     ++ lib.optionals isLatex ["latex"]
     ++ lib.optionals isTypst ["typst"]
     ++ lib.optionals isArduino [
@@ -117,60 +119,90 @@ in {
             ]
             ++ [
               pkgs.nixd
-              pkgs.nixfmt
             ];
 
           userSettings =
             {
               # ── Appearance & editor UX ──────────────────────────────────────────────
-              "show_line_numbers" = true;
-              "relative_line_numbers" = false;
-              "minimap" = {
-                "show" = "always";
-                "current_line_highlight" = "all";
+              relative_line_numbers = "disabled";
+              languages = {
+                Nix = {
+                  language_servers = [
+                    "nixd"
+                    "!nil"
+                  ];
+                };
               };
-              "document_folding_ranges" = "on";
-              "document_symbols" = "on";
-              "soft_wrap" = "none";
-              "indent_guides" = {
-                "colorize_brackets" = true;
-              };
-              "mouse_wheel_zoom" = true;
-              "format_on_save" = "on";
-
-              # ── Startup / sessions ──────────────────────────────────────────────────
-              "session" = {
-                "trust_all_worktrees" = true;
-              };
-
-              # ── Files ───────────────────────────────────────────────────────────────
-              "autosave" = "on_focus_change";
-
-              # ── Telemetry — fully disabled ──────────────────────────────────────────
-              "telemetry" = {
-                "diagnostics" = false;
-                "metrics" = false;
-              };
-            }
-            // lib.optionalAttrs isRust {
-              # ── Rust Analyzer ───────────────────────────────────────────────────────
-              "lsp" = {
-                "rust-analyzer" = {
-                  "settings" = {
-                    "check" = {
-                      "onSave" = true;
+              lsp =
+                {
+                  nixd = {
+                    initialization_options = {
+                      formatting = {
+                        command = [
+                          "alejandra"
+                          "--quiet"
+                          "--"
+                        ];
+                      };
+                    };
+                  };
+                }
+                // lib.optionalAttrs isRust {
+                  # ── Rust Analyzer ─────────────────────────────────────────────────────
+                  rust-analyzer = {
+                    settings = {
+                      check = {
+                        onSave = true;
+                      };
                     };
                   };
                 };
+              minimap = {
+                show = "always";
+                current_line_highlight = "all";
+              };
+              document_folding_ranges = "on";
+              document_symbols = "on";
+              soft_wrap = "none";
+              colorize_brackets = true;
+              indent_guides = {
+                coloring = "indent_aware";
+              };
+              mouse_wheel_zoom = true;
+              format_on_save = "on";
+
+              # ── Startup / sessions ──────────────────────────────────────────────────
+              session = {
+                trust_all_worktrees = true;
+              };
+
+              # ── Files ───────────────────────────────────────────────────────────────
+              autosave = "on_focus_change";
+
+              # ── Telemetry — fully disabled ──────────────────────────────────────────
+              telemetry = {
+                diagnostics = false;
+                metrics = false;
+              };
+
+              # ── AI edit predictions (self-hosted OpenAI-compatible gateway) ────────
+              edit_predictions = {
+                open_ai_compatible_api = {
+                  prediction_debounce = 200;
+                  prompt_format = "qwen";
+                  model = "qwen4-35b-a3b";
+                  api_url = "https://evo-x2.brix0.wilkins.pl.eu.org/v1/completions";
+                };
+                provider = "open_ai_compatible_api";
               };
             }
             // lib.optionalAttrs isOmp {
               # ── External ACP agents ─────────────────────────────────────────────────
-              "agent_servers" = {
-                "omp" = {
-                  "type" = "custom";
-                  "command" = "omp";
-                  "args" = ["acp"];
+              agent_servers = {
+                omp = {
+                  type = "custom";
+                  command = "omp";
+                  args = ["acp"];
                 };
               };
             };

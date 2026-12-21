@@ -108,6 +108,24 @@ let
 
   models = [
     {
+      id = "deepseek-v4.1-1214";
+      name = "DeepSeek V4.1 Flash 1214 768B (osmos-evo-s + Q5_K dense overlay) with DSpark drafting, 1M context";
+      contextWindow = 1048576;
+      maxTokens = 32768;
+      thinkingFormat = "deepseek";
+      # libosmos DS dialect: minimal/low -> 50, medium/high -> 75, xhigh/max -> 100;
+      # "none" (or thinking: {type: "disabled"}) switches thinking off.
+      effortMap = {
+        off = "none";
+        minimal = "minimal";
+        low = "low";
+        medium = "medium";
+        high = "high";
+        xhigh = "xhigh";
+        max = "max";
+      };
+    }
+    {
       id = "deepseek-v4.1-flash";
       name = "DeepSeek V4.1 Flash UD-IQ1_M (140 GB + 203 GB streamed Engram table) with DSpark drafting, 1M context";
       contextWindow = 1048576;
@@ -115,6 +133,10 @@ let
       thinkingFormat = "deepseek";
       effortMap = {
         off = "none";
+        minimal = "minimal";
+        low = "low";
+        medium = "medium";
+        high = "high";
         xhigh = "xhigh";
         max = "max";
       };
@@ -127,6 +149,10 @@ let
       thinkingFormat = "deepseek";
       effortMap = {
         off = "none";
+        minimal = "minimal";
+        low = "low";
+        medium = "medium";
+        high = "high";
         xhigh = "xhigh";
         max = "max";
       };
@@ -147,10 +173,13 @@ let
         "image"
       ];
       thinkingFormat = "zai";
-      # Thinking cannot be switched off and GLM-5.3 only accepts "max".
+      # Kyojin's GLM template takes low/medium/high/max (default medium); no off, no minimal.
       effortMap = {
         off = null;
         minimal = null;
+        low = "low";
+        medium = "medium";
+        high = "high";
         xhigh = "max";
         max = "max";
       };
@@ -168,19 +197,16 @@ let
       effortMap = {
         off = null;
         minimal = null;
+        low = "low";
+        medium = "medium";
+        high = "high";
         xhigh = "max";
         max = "max";
       };
     }
     {
-      id = "lfm2.5-8b-a1b";
-      name = "LFM2.5 8B A1B (Q4_K_M)";
-      contextWindow = 128000;
-      maxTokens = 16384;
-    }
-    {
-      id = "mimo-v2.6-flash-mopd";
-      name = "MiMo V2.6 Flash MOPD mixed IQ2_XXS/XS + Q8 (309.8B) with vision, audio and video";
+      id = "muse-glimmer-1.5";
+      name = "Muse-Glimmer-1.5-30B (Meta INT4-QAT, W4A8) with DFlash2 drafter & vision";
       contextWindow = 1048576;
       maxTokens = 32768;
       input = [
@@ -188,46 +214,62 @@ let
         "image"
       ];
       thinkingFormat = "openai";
+      # Harmony ATEM takes only low/medium/high/xhigh (default xhigh); "none" and "max" are refused.
+      effortMap = {
+        off = null;
+        minimal = null;
+        low = "low";
+        medium = "medium";
+        high = "high";
+        xhigh = "xhigh";
+        max = null;
+      };
+    }
+    {
+      id = "nemochonk-nano";
+      name = "NemoChonk Nano 95B-A7B UD-Q4_K_XL with MTP speculative decoding & vision";
+      contextWindow = 1048576;
+      maxTokens = 32768;
+      input = [
+        "text"
+        "image"
+      ];
+      thinkingFormat = "openai";
+      # Gufo maps minimal/low -> low, medium/high -> high, xhigh/max -> max, off -> low.
       effortMap = {
         off = "none";
+        minimal = "minimal";
+        low = "low";
+        medium = "medium";
+        high = "high";
         xhigh = "xhigh";
         max = "max";
       };
     }
     {
       id = "qwen3:8b";
-      name = "Qwen 3:8B on the Ryzen AI NPU via OpenFlowLM";
+      name = "Qwen 3 8B on the Ryzen AI NPU via OpenFlowLM";
       contextWindow = 32768;
       maxTokens = 8192;
-    }
-    {
-      id = "qwen3.8-27b";
-      name = "Qwen 3.8 27B (UD-Q4_K_XL + DFlash2)";
-      contextWindow = 32768;
-      maxTokens = 8192;
-      input = [
-        "text"
-        "image"
-      ];
-      thinkingFormat = "qwen-chat-template";
-      effortMap = {
-        off = "none";
-        xhigh = "xhigh";
-        max = "max";
-      };
     }
     {
       id = "qwen3.8-flash-next";
-      name = "Qwen 3.8 Flash Next (UD-Q4_K_XL + MTP)";
+      name = "Qwen 3.8 Flash Next UD-Q4_K_XL with MTP speculative decoding & vision";
       contextWindow = 262144;
       maxTokens = 32768;
       input = [
         "text"
         "image"
       ];
-      thinkingFormat = "qwen-chat-template";
+      # Gufo validates the full ladder and maps per model (qwen4: minimal -> low,
+      # medium -> high, higher -> xhigh); "none" switches thinking off.
+      thinkingFormat = "openai";
       effortMap = {
         off = "none";
+        minimal = "minimal";
+        low = "low";
+        medium = "medium";
+        high = "high";
         xhigh = "xhigh";
         max = "max";
       };
@@ -241,9 +283,13 @@ let
         "text"
         "image"
       ];
-      thinkingFormat = "qwen-chat-template";
+      thinkingFormat = "openai";
       effortMap = {
         off = "none";
+        minimal = "minimal";
+        low = "low";
+        medium = "medium";
+        high = "high";
         xhigh = "xhigh";
         max = "max";
       };
@@ -257,9 +303,13 @@ let
         "text"
         "image"
       ];
-      thinkingFormat = "qwen-chat-template";
+      thinkingFormat = "openai";
       effortMap = {
         off = "none";
+        minimal = "minimal";
+        low = "low";
+        medium = "medium";
+        high = "high";
         xhigh = "xhigh";
         max = "max";
       };
@@ -273,9 +323,13 @@ let
         "text"
         "image"
       ];
-      thinkingFormat = "qwen-chat-template";
+      thinkingFormat = "openai";
       effortMap = {
         off = "none";
+        minimal = "minimal";
+        low = "low";
+        medium = "medium";
+        high = "high";
         xhigh = "xhigh";
         max = "max";
       };

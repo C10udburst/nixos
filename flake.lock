@@ -510,22 +510,6 @@
         "type": "github"
       }
     },
-    "freecad-nxt": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1797536679,
-        "narHash": "sha256-5kV2Wn3kbESJmXMjg6MXGTgk/v9UKoZd/vRgEJnhp5I=",
-        "owner": "obelisk79",
-        "repo": "FreeCAD-Nxt",
-        "rev": "75fa46cff5b1924a473282b55340dee8afe5a8dd",
-        "type": "github"
-      },
-      "original": {
-        "owner": "obelisk79",
-        "repo": "FreeCAD-Nxt",
-        "type": "github"
-      }
-    },
     "freecad-searchbar": {
       "flake": false,
       "locked": {
@@ -1365,7 +1349,6 @@
         "driftwm-desktop": "driftwm-desktop",
         "fetlife-browser": "fetlife-browser",
         "flake-file": "flake-file",
-        "freecad-nxt": "freecad-nxt",
         "freecad-searchbar": "freecad-searchbar",
         "gitr": "gitr",
         "glmocr-src": "glmocr-src",
