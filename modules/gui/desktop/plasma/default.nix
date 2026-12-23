@@ -25,6 +25,8 @@ in {
     (lib.mkIf cfg.enable {
       services.xserver.enable = true;
       services.desktopManager.plasma6.enable = true;
+      # Upstream plasma6 module enables the screen reader via mkDefault; disable it.
+      services.orca.enable = false;
       programs.xwayland.enable = true;
       programs.kdeconnect.enable = true;
 
