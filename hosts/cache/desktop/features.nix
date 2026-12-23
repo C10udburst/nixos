@@ -4,6 +4,8 @@ _: {
   features = {
     shell.utils.llm.enable = false;
 
+    core.hardware.touchscreen = true;
+
     gui = {
       apps.enable = false;
       desktop.driftwm = {

@@ -20,7 +20,10 @@ _: {
       desktop.enable = false;
       # voxtype lives under gui.services; the explicit enable beats the gate
       # on gui.enable, same trick as the threed worker's apps.threed.
-      services.enable = true;
+      services = {
+        enable = true;
+        voxtype.enable = true;
+      };
       apps.enable = false;
     };
   };
