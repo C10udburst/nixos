@@ -1,14 +1,14 @@
 {
-  "docker.io/jms1717/8mblocal:latest": "docker.io/jms1717/8mblocal@sha256:a034dbaa79610461b15e3acc14f02b5cfc51d27bf3af5a245db21d5742090d04",
+  "docker.io/jms1717/8mblocal:latest": "docker.io/jms1717/8mblocal@sha256:390c5eac151d80fa2a7a42353575eef9eb192f10c4755a976e5f0c92e368d713",
   "ghcr.io/alexta69/metube:latest": "ghcr.io/alexta69/metube@sha256:a1e9f7e68fe269eaacd4d6cead981dc2c740f8fe338e1064041a61bd80f65bf8",
   "ghcr.io/flaresolverr/flaresolverr:latest": "ghcr.io/flaresolverr/flaresolverr@sha256:c80ae007ce2ccdcd217a12426e4f039ef763ff90738c808d38810c3e59323767",
   "ghcr.io/highkay/googleaisearch2api:latest": "ghcr.io/highkay/googleaisearch2api@sha256:e3b4208eb38538cb36e5b3cc30cad7191a8b11de5f7e1d3ffa10a73e687bea7c",
   "ghcr.io/homarr-labs/homarr:latest": "ghcr.io/homarr-labs/homarr@sha256:b0b3ce2b5c025331b78c899938eefc56e073bfe973cb387a0d44957cf60ef33a",
-  "ghcr.io/home-assistant/home-assistant:stable": "ghcr.io/home-assistant/home-assistant@sha256:03c0f60f78b6957be16883a996aca11ba3b8bb9cdde4110e6f926a85cdcb2c6d",
+  "ghcr.io/home-assistant/home-assistant:stable": "ghcr.io/home-assistant/home-assistant@sha256:fa89e5dd48140095bf5294949a4c8fdf5fd1bcf25bd2ef5b94638a68a140bbae",
   "ghcr.io/ibuhub/aistudio-to-api:latest": "ghcr.io/ibuhub/aistudio-to-api@sha256:223e4a66af259e2617847947639b7c00224773207017a20b34b139f6dbf4d9d0",
   "ghcr.io/sablierapp/sablier:latest": "ghcr.io/sablierapp/sablier@sha256:6f2f55318ba7eeb2ad0dbfc555347d15ae3864cb152d684c0b261f6a769ee993",
-  "ghcr.io/tautvydasderzinskas/thingport-backend:latest": "ghcr.io/tautvydasderzinskas/thingport-backend@sha256:2741c516379e10115194fabbf104e2f090a6a541771a6dbfda6a91d02e940c35",
-  "ghcr.io/tautvydasderzinskas/thingport-frontend:latest": "ghcr.io/tautvydasderzinskas/thingport-frontend@sha256:74fdc11b5dbf890fad5347829464c49ab1571de5a5a365fc47be3c99b713e8a5",
+  "ghcr.io/tautvydasderzinskas/thingport-backend:latest": "ghcr.io/tautvydasderzinskas/thingport-backend@sha256:a71b7d964459b167de38bad2a54dd8efeb0e266f8c720ec372b26b40a4795955",
+  "ghcr.io/tautvydasderzinskas/thingport-frontend:latest": "ghcr.io/tautvydasderzinskas/thingport-frontend@sha256:a0668e37ddeec1b3e16d28a01d72d951ad769dc947bb72736952dcf9282bd950",
   "ghcr.io/transmute-app/transmute:latest": "ghcr.io/transmute-app/transmute@sha256:aa28bf8ec758768fb233b3aa23f46feb9517b58240052111c2652f4879fcb6f6",
-  "ghcr.io/wealthfolio/wealthfolio:latest": "ghcr.io/wealthfolio/wealthfolio@sha256:71874b5f061ef7ce3f99fb6140e47e689ff9097aed2cce5054e3f3134ece02a4"
+  "ghcr.io/wealthfolio/wealthfolio:latest": "ghcr.io/wealthfolio/wealthfolio@sha256:083fc9542e855fa9f9ef67e3c67ab330bdea4ef8ff17e59f43ec722bff9c2530"
 }
