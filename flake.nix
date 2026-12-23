@@ -82,6 +82,10 @@
     };
     nixos-hardware.url = "github:NixOS/nixos-hardware/master";
     nixpkgs.url = "github:nixos/nixpkgs/nixos-26.11";
+    nixscope = {
+      url = "git+ssh://git@github.com/C10udburst/nixscope.git";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     noctalia-cloudburst = {
       url = "github:C10udburst/noctalia-v5";
       flake = false;

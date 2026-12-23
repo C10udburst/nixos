@@ -967,6 +967,26 @@
         "type": "github"
       }
     },
+    "nixscope": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797997103,
+        "narHash": "sha256-QLMeNbsS7OYOe1zRyyPjB1wXlpCxxZjJEozvtlgkRuo=",
+        "ref": "refs/heads/master",
+        "rev": "b6e3daaace75a3cfc484467396a4807b4b5058b3",
+        "revCount": 13,
+        "type": "git",
+        "url": "ssh://git@github.com/C10udburst/nixscope.git"
+      },
+      "original": {
+        "type": "git",
+        "url": "ssh://git@github.com/C10udburst/nixscope.git"
+      }
+    },
     "noctalia-cloudburst": {
       "flake": false,
       "locked": {
@@ -1364,6 +1384,7 @@
         "nixcache-oci": "nixcache-oci",
         "nixos-hardware": "nixos-hardware",
         "nixpkgs": "nixpkgs_2",
+        "nixscope": "nixscope",
         "noctalia-cloudburst": "noctalia-cloudburst",
         "noctalia-community-plugins": "noctalia-community-plugins",
         "oci-lock": "oci-lock",
