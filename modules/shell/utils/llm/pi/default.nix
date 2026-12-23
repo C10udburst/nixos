@@ -62,7 +62,7 @@ in {
         # Every extension a full pi agent loads: the machine lease, the LiteLLM
         # catalog and the web search tool. The prompt is not one of them: pi reads
         # it from its agent directory, see the prompt module.
-        extensions = ext.piAgentExtensions;
+        extensions = ext.shared.piAgentExtensions;
 
         settings = {
           theme = "dark";

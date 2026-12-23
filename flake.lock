@@ -913,7 +913,7 @@
         "flake-compat": "flake-compat_2",
         "flake-utils": "flake-utils_5",
         "nixpkgs": [
-          "scrcpy-app-src",
+          "scrcpy-app",
           "nixpkgs"
         ]
       },
@@ -1116,11 +1116,11 @@
     },
     "nixpkgs_2": {
       "locked": {
-        "lastModified": 1797808816,
-        "narHash": "sha256-vJFigjmXHH8iHNqF5rExgZeRZktXNgyxaGLo+jFnY28=",
+        "lastModified": 1797992934,
+        "narHash": "sha256-87L3IbZXHiTMm++tTFFuX8MmiGxnsxYRj16TOZ4z6iw=",
         "owner": "nixos",
         "repo": "nixpkgs",
-        "rev": "1fbe61b5b2777efca71359c92e61e1a638760997",
+        "rev": "a70507a5bf7d2cf17e49402ec3da4471a4d2867d",
         "type": "github"
       },
       "original": {
@@ -1169,11 +1169,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797997103,
-        "narHash": "sha256-QLMeNbsS7OYOe1zRyyPjB1wXlpCxxZjJEozvtlgkRuo=",
+        "lastModified": 1798302871,
+        "narHash": "sha256-un5tGImWFx3okT7ecYZ/s2hixpb0h+vkgEU9W/B0GwA=",
         "ref": "refs/heads/master",
-        "rev": "b6e3daaace75a3cfc484467396a4807b4b5058b3",
-        "revCount": 13,
+        "rev": "e6f8a088920a5fbda12585ffa25a41a20f097d78",
+        "revCount": 16,
         "type": "git",
         "url": "ssh://git@github.com/C10udburst/nixscope.git"
       },
@@ -1599,7 +1599,7 @@
         "ranger-devicons": "ranger-devicons",
         "rclone-flake": "rclone-flake",
         "rusty-teams": "rusty-teams",
-        "scrcpy-app-src": "scrcpy-app-src",
+        "scrcpy-app": "scrcpy-app",
         "silentsddm": "silentsddm",
         "simplecad": "simplecad",
         "stylix": "stylix",
@@ -1649,7 +1649,7 @@
         "type": "github"
       }
     },
-    "scrcpy-app-src": {
+    "scrcpy-app": {
       "inputs": {
         "nix-appimage": "nix-appimage",
         "nix-appimage-src": "nix-appimage-src",
@@ -1658,11 +1658,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797889167,
-        "narHash": "sha256-ClhiBHvJfo8/P36q+vXpHoTMmfzVXhw/XUCpvHBgIYY=",
+        "lastModified": 1798288317,
+        "narHash": "sha256-i5Q6aNZgSNgFIEwDsW4sJkol/MfHKvlgt5OVx4Xa2c0=",
         "owner": "C10udburst",
         "repo": "scrcpy-app",
-        "rev": "996de1ae6c899a3a2851bb2bf1286d610d4d7203",
+        "rev": "525af62e4be446bbf3b4db37f5d4872d234f49d7",
         "type": "github"
       },
       "original": {

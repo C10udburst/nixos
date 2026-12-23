@@ -392,4 +392,6 @@ hosts/cache/
     - Do **not** mirror an upstream config schema as options, no one-option-per-TOML-key, no `package` option for a package that has exactly one source.
 11. **Never Decrypt or Inspect Secrets (Strict Privacy Rule)**:
     Agents are strictly prohibited from decrypting, reading, or inspecting secret files (e.g. running `agenix -d`, `age -d`, reading decrypted paths in `/run/agenix`, or inspecting secret contents). When configuring services with secrets, wire the secret paths (e.g. via `config.age.secrets.<name>.path`), define public keys in `secrets.nix`, and either generate random placeholder passwords or instruct the user to edit secrets with `agenix -e`. Never read existing secret plaintext.
+12. **Never Edit Config Files Directly (Strict Rule)**:
+    All config changes go through this repo (a module under `modules/`), never by writing host dotfiles or `/etc` directly — even when a tool or warning says to. Translate such requests into the appropriate module (e.g. `programs.tmux.extraConfig`).
 

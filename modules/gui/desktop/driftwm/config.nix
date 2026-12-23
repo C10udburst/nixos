@@ -240,7 +240,6 @@ in {
             };
             trackpad = {
               accel_speed = 0.1;
-              click_method = "button_areas";
             };
           };
           session = {
@@ -297,6 +296,7 @@ in {
             corners = true;
           };
           zoom = {
+            max = 2.5;
             trackpad_speed = 1.2;
             reset_on_new_window = false;
             reset_on_activation = false;

@@ -60,10 +60,10 @@ in {
     }
     (lib.mkIf cfg {
       environment.systemPackages =
-        lib.optionals isRust [pkgs.jetbrains.rust-rover]
-        ++ lib.optionals isGo [pkgs.jetbrains.goland]
-        ++ lib.optionals isPython [pkgs.jetbrains.pycharm]
-        ++ lib.optionals isKotlin [pkgs.jetbrains.idea];
+        lib.optionals isRust [pkgs.rust-rover]
+        ++ lib.optionals isGo [pkgs.goland]
+        ++ lib.optionals isPython [pkgs.pycharm]
+        ++ lib.optionals isKotlin [pkgs.intellij-idea];
 
       home-manager.users.cloudburst = {
         home.packages = [jetbra-netfilter];

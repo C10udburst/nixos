@@ -49,7 +49,7 @@
           # The pi group: the machine lease and the LiteLLM catalog, same as the
           # terminal agent minus the web search tool. No web search, so the prompt
           # below must not mention it.
-          extensions = ext.piExtensions;
+          extensions = ext.shared.piExtensions;
           environment =
             {
               # TODO: can i use "~" here instead of hardcoding the path?

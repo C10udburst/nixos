@@ -25,5 +25,12 @@ in {
       tmux
       jless
     ];
+
+    home-manager.users.cloudburst.programs.tmux = {
+      enable = true;
+      extraConfig = ''
+        set -g extended-keys on
+      '';
+    };
   };
 }

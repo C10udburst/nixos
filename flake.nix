@@ -162,7 +162,7 @@
       url = "github:danieldaeschle/rusty-teams";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    scrcpy-app-src = {
+    scrcpy-app = {
       url = "github:C10udburst/scrcpy-app";
       inputs.nixpkgs.follows = "nixpkgs";
     };

@@ -7,7 +7,7 @@
 }: let
   devEnabled = config.features.gui.dev.enable;
   cfg = config.features.gui.dev.android;
-  scrcpy-app = inputs.scrcpy-app-src.defaultPackage.${pkgs.stdenv.hostPlatform.system} or null;
+  scrcpy-app = inputs.scrcpy-app.defaultPackage.${pkgs.stdenv.hostPlatform.system} or null;
 in {
   options.features.gui.dev.android = {
     enable = lib.mkOption {
@@ -35,7 +35,7 @@ in {
   config = lib.mkMerge [
     {
       flake-file.inputs = {
-        scrcpy-app-src = {
+        scrcpy-app = {
           url = "github:C10udburst/scrcpy-app";
           inputs.nixpkgs.follows = "nixpkgs";
         };

@@ -34,6 +34,14 @@
   prompt = piCfg.prompt;
   modelsJson = pkgs.writeText "pi-web-models.json" evoX2.piJson;
 
+  # Fixed pi-stats runtime settings, module-internal: the dashboard always
+  # binds the network, keeps its SQLite index in the default home and polls
+  # the session logs every five minutes with catalogue pricing on.
+  dashHost = "0.0.0.0";
+  dashDbPath = "~/.local/share/pi-stats/pi-stats.db";
+  dashPollInterval = 300;
+  dashRefreshPricing = true;
+
   # Starting point for the separate agent directory: the settings the terminal
   # agent declares, without ever touching ~/.pi/agent.
   baseSettings = pkgs.writeText "pi-web-base-settings.json" (
@@ -43,9 +51,10 @@
   # pi-web has no --extension flag; it loads pi's plugins from settings.json,
   # so the plugin paths are handed to the wrapper as JSON. Each plugin is
   # copied out first: settings.json must name a store path of its own, not a
-  # file inside the checked out flake.
+  # file inside the checked out flake. The group is module-internal: pi-web
+  # loads exactly the terminal agent's set, never a host choice.
   plugins = pkgs.writeText "pi-web-plugins.json" (
-    builtins.toJSON (map pkgs.copyPathToStore cfg.plugins)
+    builtins.toJSON (map pkgs.copyPathToStore piCfg.extensions.shared.piAgentExtensions)
   );
 
   # The npm/git sources of settings.json, the other place pi loads resources
@@ -114,14 +123,6 @@ in {
       default = piCfg.enable && false;
     };
 
-    # The plugins this server loads, and the only ones it ever loads: the wrapper
-    # overwrites both plugin keys of settings.json on every start, so whatever
-    # the web UI installed or toggled in them is gone again on the next restart.
-    plugins = lib.mkOption {
-      type = lib.types.listOf lib.types.path;
-      default = ext.piAgentExtensions;
-    };
-
     packages = lib.mkOption {
       type = lib.types.listOf lib.types.str;
       default = [];
@@ -148,13 +149,6 @@ in {
         default = cfg.enable && true;
       };
 
-      # 0.0.0.0 for the same reason pi-web is: server.web.pi-dash fronts this
-      # port from another host, so the reverse proxy reaches it over the network.
-      host = lib.mkOption {
-        type = lib.types.str;
-        default = "0.0.0.0";
-      };
-
       port = lib.mkOption {
         type = lib.types.port;
         default = 30143;
@@ -165,24 +159,6 @@ in {
       roots = lib.mkOption {
         type = lib.types.listOf lib.types.str;
         default = [];
-      };
-
-      # The SQLite index; pi-stats expandusers it and creates its parent.
-      dbPath = lib.mkOption {
-        type = lib.types.str;
-        default = "~/.local/share/pi-stats/pi-stats.db";
-      };
-
-      pollInterval = lib.mkOption {
-        type = lib.types.int;
-        default = 300;
-      };
-
-      # Off makes it offline: the OpenRouter and LiteLLM catalogues are never
-      # contacted, and only what a gateway actually billed gets a price.
-      refreshPricing = lib.mkOption {
-        type = lib.types.bool;
-        default = true;
       };
     };
   };
@@ -249,15 +225,15 @@ in {
               [
                 (lib.getExe piStats)
                 "--host"
-                dash.host
+                dashHost
                 "--port"
                 (toString dash.port)
                 "--db-path"
-                (lib.escapeShellArg dash.dbPath)
+                (lib.escapeShellArg dashDbPath)
                 "--poll-interval"
-                (toString dash.pollInterval)
+                (toString dashPollInterval)
               ]
-              ++ lib.optionals (!dash.refreshPricing) ["--no-pricing-refresh"]
+              ++ lib.optionals (!dashRefreshPricing) ["--no-pricing-refresh"]
               ++ lib.concatMap (root: ["--root" (lib.escapeShellArg root)]) dash.roots
             );
             Restart = "on-failure";

@@ -13,7 +13,7 @@
   evoX2 = import ../_evo-x2.nix;
   ext = piCfg.extensions;
   ompExtensions =
-    ext.baseExtensions ++ lib.optional (ext.googleUrl != null) ext.shared.googleSearch;
+    ext.shared.baseExtensions ++ lib.optional (ext.googleUrl != null) ext.shared.googleSearch;
   ompExtensionFiles = lib.listToAttrs (
     map (path: {
       name = ".omp/agent/extensions/${lib.removePrefix "_" (baseNameOf path)}";
