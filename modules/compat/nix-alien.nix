@@ -3,9 +3,11 @@
   lib,
   pkgs,
   inputs,
+  helpers,
   ...
 }: let
   cfg = config.features.compat.nix-alien;
+  nixAlienPkg = helpers.fromFlakeAttr inputs.nix-alien "nix-alien";
 in {
   options.features.compat.nix-alien = lib.mkOption {
     type = lib.types.bool;
@@ -22,14 +24,7 @@ in {
       };
     }
     (lib.mkIf cfg {
-      environment.systemPackages =
-        lib.optionals (
-          inputs ? nix-alien
-          && inputs.nix-alien ? packages
-          && inputs.nix-alien.packages ? ${pkgs.stdenv.hostPlatform.system}
-        ) [
-          inputs.nix-alien.packages.${pkgs.stdenv.hostPlatform.system}.nix-alien
-        ];
+      environment.systemPackages = [nixAlienPkg];
     })
   ];
 }

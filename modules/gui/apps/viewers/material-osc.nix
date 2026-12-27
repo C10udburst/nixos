@@ -8,9 +8,7 @@
 }: let
   cfg = config.features.gui.apps.viewers.material-osc;
   viewersEnabled = config.features.gui.apps.viewers.enable;
-  inherit (helpers) cleanColors associatePackage;
-
-  system = pkgs.stdenv.hostPlatform.system;
+  inherit (helpers) cleanColors associatePackage fromFlake;
 
   # mpv has no MIDI demuxer (and no pipe: stream protocol), so MIDI files are
   # rendered to a temporary WAV with fluidsynth and re-opened by mpv through the
@@ -37,7 +35,7 @@
   # visualizer; everything but material-osc comes from nixpkgs mpvScripts
   mpvWithScripts = pkgs.mpv.override {
     scripts = [
-      inputs.material-osc.packages.${system}.default
+      (fromFlake inputs.material-osc)
       pkgs.mpvScripts.thumbfast
       pkgs.mpvScripts.webtorrent-mpv-hook
       pkgs.mpvScripts.mpris
@@ -106,7 +104,7 @@ in {
           border=no
         '';
         xdg.configFile."mpv/script-opts/material-osc.conf".text = ''
-          accent_color = "#${cleanColors.base0B}"
+          accent_color = "#${cleanColors.base05}"
         '';
         # thumbfast: also build thumbnails for network streams
         xdg.configFile."mpv/script-opts/thumbfast.conf".text = "network=yes\n";

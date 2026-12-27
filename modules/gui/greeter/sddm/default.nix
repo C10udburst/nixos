@@ -53,33 +53,23 @@
     }
   );
 
-  silentsddmPackage =
-    if inputs ? silentsddm && inputs.silentsddm ? packages
-    then inputs.silentsddm.packages.${pkgs.stdenv.hostPlatform.system}.default or null
-    else null;
+  silentsddmPackage = h.fromFlake inputs.silentsddm;
 
-  themePkg =
-    if silentsddmPackage != null
-    then
-      silentsddmPackage.overrideAttrs (old: {
-        installPhase =
-          (old.installPhase or "")
-          + ''
-            chmod +w $out/share/sddm/themes/silent/metadata.desktop
-            substituteInPlace $out/share/sddm/themes/silent/metadata.desktop \
-              --replace-warn configs/default.conf configs/stylix.conf
-            chmod +w $out/share/sddm/themes/silent/configs
-            cp -f ${renderedConfig} $out/share/sddm/themes/silent/configs/stylix.conf
-            chmod +w $out/share/sddm/themes/silent/icons/sessions
-            cp -f ${./_driftwm.svg} $out/share/sddm/themes/silent/icons/sessions/driftwm.svg
-          '';
-      })
-    else null;
+  themePkg = silentsddmPackage.overrideAttrs (old: {
+    installPhase =
+      (old.installPhase or "")
+      + ''
+        chmod +w $out/share/sddm/themes/silent/metadata.desktop
+        substituteInPlace $out/share/sddm/themes/silent/metadata.desktop \
+          --replace-warn configs/default.conf configs/stylix.conf
+        chmod +w $out/share/sddm/themes/silent/configs
+        cp -f ${renderedConfig} $out/share/sddm/themes/silent/configs/stylix.conf
+        chmod +w $out/share/sddm/themes/silent/icons/sessions
+        cp -f ${./_driftwm.svg} $out/share/sddm/themes/silent/icons/sessions/driftwm.svg
+      '';
+  });
 
-  silentsddmFonts =
-    if inputs ? silentsddm
-    then pkgs.callPackage "${inputs.silentsddm}/nix/fonts.nix" {}
-    else null;
+  silentsddmFonts = pkgs.callPackage "${inputs.silentsddm}/nix/fonts.nix" {};
 in {
   options.features.gui.greeter.sddm = {
     enable = lib.mkOption {
@@ -98,9 +88,9 @@ in {
       };
     }
     (lib.mkIf (greeterCfg.enable && cfg.enable && !hasAutologin) {
-      environment.systemPackages = lib.optional (themePkg != null) themePkg;
+      environment.systemPackages = [themePkg];
 
-      fonts.packages = lib.optional (silentsddmFonts != null) silentsddmFonts;
+      fonts.packages = [silentsddmFonts];
 
       services.displayManager.sddm = {
         enable = true;
@@ -112,7 +102,7 @@ in {
           pkgs.kdePackages.qtvirtualkeyboard
           pkgs.kdePackages.qtimageformats
         ];
-        settings = lib.mkIf (themePkg != null) {
+        settings = {
           General = {
             GreeterEnvironment = "QML2_IMPORT_PATH=${themePkg}/share/sddm/themes/silent/components/,QT_IM_MODULE=qtvirtualkeyboard";
             InputMethod = "qtvirtualkeyboard";

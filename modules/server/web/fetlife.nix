@@ -3,17 +3,14 @@
   lib,
   pkgs,
   inputs,
+  helpers,
   ...
 }: let
   cfg = config.features.server.web.fetlife;
   storage = config.features.server.web.storage;
   webHelper = import ./_webService.nix {inherit config lib pkgs;};
   port = 6969;
-  hasPkg = inputs ? fetlife-browser && inputs.fetlife-browser ? packages;
-  fetlifePkg =
-    if hasPkg
-    then inputs.fetlife-browser.packages.${pkgs.stdenv.hostPlatform.system}.default
-    else null;
+  fetlifePkg = helpers.fromFlake inputs.fetlife-browser;
 in {
   options.features.server.web.fetlife = lib.mkOption {
     type = lib.types.bool;
@@ -29,7 +26,7 @@ in {
         };
       };
     }
-    (lib.mkIf (cfg && hasPkg) (
+    (lib.mkIf cfg (
       lib.mkMerge [
         (webHelper.mkWebApp {
           name = "fetlife";

@@ -3,13 +3,14 @@
   lib,
   pkgs,
   inputs,
+  helpers,
   ...
 }: let
   cfg = config.features.server.web.organizeer;
   storage = config.features.server.web.storage;
   webHelper = import ./_webService.nix {inherit config lib pkgs;};
   port = 8085;
-  organizeerPkg = inputs.organizeer.packages.${pkgs.stdenv.hostPlatform.system}.server;
+  organizeerPkg = helpers.fromFlakeAttr inputs.organizeer "server";
 in {
   options.features.server.web.organizeer = lib.mkOption {
     type = lib.types.bool;
@@ -24,7 +25,7 @@ in {
         };
       };
     }
-    (lib.mkIf (cfg && inputs ? organizeer && inputs.organizeer ? packages) (
+    (lib.mkIf cfg (
       lib.mkMerge [
         (webHelper.mkWebApp {
           name = "tasks";

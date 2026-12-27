@@ -1169,11 +1169,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798302871,
-        "narHash": "sha256-un5tGImWFx3okT7ecYZ/s2hixpb0h+vkgEU9W/B0GwA=",
+        "lastModified": 1798385869,
+        "narHash": "sha256-TNf1x0yTFfy8lFVd43lGjQwpgHNBTy8JVOi9i8fM5no=",
         "ref": "refs/heads/master",
-        "rev": "e6f8a088920a5fbda12585ffa25a41a20f097d78",
-        "revCount": 16,
+        "rev": "e2ba64d41c5eae63b9e9c268d28027dbd06b01c3",
+        "revCount": 23,
         "type": "git",
         "url": "ssh://git@github.com/C10udburst/nixscope.git"
       },
@@ -1357,11 +1357,11 @@
         "nixpkgs": "nixpkgs_3"
       },
       "locked": {
-        "lastModified": 1797371279,
-        "narHash": "sha256-3W0pqNdc0EWtDsmS+9flm32TUMe9PGl+xVGSRrInWwM=",
+        "lastModified": 1798411118,
+        "narHash": "sha256-0kxpxATFs3Vtsh2Zq9SeX8BeyK0jVNktUnYSEJ59//M=",
         "ref": "refs/heads/master",
-        "rev": "f12ae14bb27fad0e3d98c394dbe795eef2741c49",
-        "revCount": 181,
+        "rev": "529aca0197c3e3486000bf6f0b370b36e714b7be",
+        "revCount": 182,
         "type": "git",
         "url": "ssh://git@github.com/C10udburst/Organizeer.git"
       },
@@ -1435,11 +1435,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797952883,
-        "narHash": "sha256-HxiHwcReht2hP0RtNQvlFk0ud33z8WyEQcKyflBcvhc=",
+        "lastModified": 1798372056,
+        "narHash": "sha256-Ms+Ow/+Bg4/aDaX3qoDW2ONo9rX434lr8d4hytqO/E4=",
         "owner": "C10udburst",
         "repo": "pi-dashboard",
-        "rev": "a3a3af6bf3a7f9008defd043b7d97f311dd6c7e9",
+        "rev": "612e4e2811a2783626c24d8e8f7563d43054aed9",
         "type": "github"
       },
       "original": {
@@ -1451,11 +1451,11 @@
     "pi-web": {
       "flake": false,
       "locked": {
-        "lastModified": 1797950254,
-        "narHash": "sha256-l4ZIBR6bgB8oOcGNP50kOE//ApUURbxLUBcQ9xHapoA=",
+        "lastModified": 1798385945,
+        "narHash": "sha256-9fb3X9CLQ3eBRbn2aP2ZkQBazhJpilaeJUTzohNMPnQ=",
         "owner": "agegr",
         "repo": "pi-web",
-        "rev": "216256170b09d537383fa568cd27c1303ed8bfb4",
+        "rev": "e25fdd4402dae09b16ebad4ed1a5c85d7da50ccd",
         "type": "github"
       },
       "original": {

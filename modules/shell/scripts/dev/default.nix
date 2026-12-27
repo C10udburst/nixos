@@ -3,6 +3,7 @@
   lib,
   pkgs,
   inputs,
+  helpers,
   ...
 }: let
   cfg = config.features.shell.scripts.dev;
@@ -14,7 +15,7 @@
   };
   nix-py = pkgs.writeShellScriptBin "nix-py" (builtins.readFile ./_nix-py.sh);
   sarif-md = pkgs.writers.writePython3Bin "sarif-md" {} (builtins.readFile ./_sarif-md.py);
-  oci-lock = inputs.oci-lock.packages.${pkgs.stdenv.hostPlatform.system}.default;
+  oci-lock = helpers.fromFlake inputs.oci-lock;
 in {
   options.features.shell.scripts.dev = lib.mkOption {
     type = lib.types.bool;

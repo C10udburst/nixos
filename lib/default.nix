@@ -10,5 +10,6 @@
     then import ./jinja.nix (args // {inherit pkgs lib config;})
     else {};
   oci = import ./oci.nix {inherit lib;};
+  fromFlake = import ./from-flake.nix {inherit lib pkgs;};
 in
-  associations // jinja // oci
+  associations // jinja // oci // fromFlake

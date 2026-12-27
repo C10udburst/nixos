@@ -7,9 +7,7 @@
 }: let
   cfg = config.features.services.rclone;
 in {
-  imports = lib.optionals (inputs ? rclone-flake && inputs.rclone-flake ? nixosModules) [
-    inputs.rclone-flake.nixosModules.default
-  ];
+  imports = [inputs.rclone-flake.nixosModules.default];
 
   options.features.services.rclone = {
     enable = lib.mkOption {

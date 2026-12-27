@@ -3,11 +3,12 @@
   lib,
   pkgs,
   inputs,
+  helpers,
   ...
 }: let
   cfg = config.features.gui.apps.brave.apps.other;
   braveEnabled = config.features.gui.apps.brave.apps.enable;
-  icons = inputs.webicons.packages.${pkgs.stdenv.hostPlatform.system} or {};
+  icons = helpers.fromFlakeSet inputs.webicons;
   mkWebApp = import ../_mkwebapp.nix {inherit lib pkgs;};
   #isVscode = config.features.gui.apps.editors.vscode.enable or false;
 in {

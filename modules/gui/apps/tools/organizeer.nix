@@ -3,13 +3,13 @@
   lib,
   pkgs,
   inputs,
+  helpers,
   ...
 }: let
   cfg = config.features.gui.apps.tools.organizeer;
+  organizeerApp = helpers.fromFlakeAttr inputs.organizeer "app";
 in {
-  imports = lib.optionals (inputs ? organizeer && inputs.organizeer ? nixosModules) [
-    inputs.organizeer.nixosModules.default
-  ];
+  imports = [inputs.organizeer.nixosModules.default];
 
   options.features.gui.apps.tools.organizeer = lib.mkOption {
     type = lib.types.bool;
@@ -25,13 +25,11 @@ in {
         };
       };
     }
-    (lib.mkIf (cfg && inputs ? organizeer && inputs.organizeer ? nixosModules) {
+    (lib.mkIf cfg {
       services.organizeer-daemon.enable = true;
     })
     (lib.mkIf cfg {
-      environment.systemPackages = lib.optionals (inputs ? organizeer && inputs.organizeer ? packages) [
-        inputs.organizeer.packages.${pkgs.stdenv.hostPlatform.system}.app
-      ];
+      environment.systemPackages = [organizeerApp];
     })
   ];
 }

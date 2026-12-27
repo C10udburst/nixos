@@ -3,6 +3,7 @@
   lib,
   pkgs,
   inputs,
+  helpers,
   ...
 }: let
   cfg = config.features.gui.desktop.driftwm;
@@ -41,13 +42,7 @@ in {
     (lib.mkIf cfg.enable {
       nixpkgs.overlays = [
         (_final: prev: {
-          driftwm =
-            if
-              inputs ? driftwm
-              && inputs.driftwm ? packages
-              && inputs.driftwm.packages ? ${prev.stdenv.hostPlatform.system}
-            then inputs.driftwm.packages.${prev.stdenv.hostPlatform.system}.default
-            else prev.driftwm or null;
+          driftwm = helpers.fromFlake inputs.driftwm;
         })
       ];
 

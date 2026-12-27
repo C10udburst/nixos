@@ -3,11 +3,12 @@
   lib,
   pkgs,
   inputs,
+  helpers,
   ...
 }: let
   cfg = config.features.gui.apps.brave.apps.office;
   braveEnabled = config.features.gui.apps.brave.apps.enable;
-  icons = inputs.webicons.packages.${pkgs.stdenv.hostPlatform.system} or {};
+  icons = helpers.fromFlakeSet inputs.webicons;
   mkWebApp = import ../_mkwebapp.nix {inherit lib pkgs;};
   hasOffice =
     (config.features.gui.apps.editors.office.libreoffice or false)

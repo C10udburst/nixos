@@ -3,6 +3,7 @@
   lib,
   pkgs,
   inputs,
+  helpers,
   ...
 }: let
   cfg = config.features.shell.utils.llm.pi;
@@ -18,17 +19,14 @@
   # The bun runtime binary requires AVX (SIGILL on `vzeroupper` pre-Haswell,
   # e.g. the Pentium 4415Y in surface). The node variant runs everywhere.
   piPackage =
-    if config.features.core.hardware.avx
-    then inputs.pi.packages.${pkgs.stdenv.hostPlatform.system}.coding-agent-bun
-    else inputs.pi.packages.${pkgs.stdenv.hostPlatform.system}.coding-agent;
+    helpers.fromFlakeAttr inputs.pi
+    (
+      if config.features.core.hardware.avx
+      then "coding-agent-bun"
+      else "coding-agent"
+    );
 in {
-  imports =
-    lib.optionals (inputs ? pi && inputs.pi ? nixosModules) [
-      inputs.pi.nixosModules.default
-    ]
-    ++ lib.optionals (inputs ? pi-agent && inputs.pi-agent ? nixosModules) [
-      inputs.pi-agent.nixosModules.default
-    ];
+  imports = [ inputs.pi.nixosModules.default ];
 
   options.features.shell.utils.llm.pi = {
     enable = lib.mkOption {

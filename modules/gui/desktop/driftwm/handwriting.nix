@@ -3,13 +3,14 @@
   lib,
   pkgs,
   inputs,
+  helpers,
   ...
 }: let
   cfg = config.features.gui.desktop.driftwm.handwriting;
   driftwmEnabled = config.features.gui.desktop.driftwm.enable;
   touchscreen = config.features.core.hardware.touchscreen or false;
 
-  handwriting-input = inputs.handwriting-input.packages.${pkgs.stdenv.hostPlatform.system}.handwriting-input;
+  handwriting-input = helpers.fromFlakeAttr inputs.handwriting-input "handwriting-input";
 
   # The app has no flags: its single positional argument is the path to this TOML
   # file, and any key left out falls back to the upstream default. English and

@@ -3,6 +3,7 @@
   lib,
   pkgs,
   inputs,
+  helpers,
   ...
 }: let
   cfg = config.features.shell.utils.llm.pi.organizeer;
@@ -20,9 +21,12 @@
   modelsJson = pkgs.writeText "organizeer-models.json" evoX2.piJson;
   # bun needs AVX, node runs everywhere (see the pi module)
   piPackage =
-    if config.features.core.hardware.avx
-    then inputs.pi.packages.${pkgs.stdenv.hostPlatform.system}.coding-agent-bun
-    else inputs.pi.packages.${pkgs.stdenv.hostPlatform.system}.coding-agent;
+    helpers.fromFlakeAttr inputs.pi
+    (
+      if config.features.core.hardware.avx
+      then "coding-agent-bun"
+      else "coding-agent"
+    );
   organizeerAgent = inputs.pi.lib.mkCodingAgent {
     inherit pkgs;
     modules = [

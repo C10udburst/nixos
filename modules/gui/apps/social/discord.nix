@@ -3,6 +3,7 @@
   lib,
   pkgs,
   inputs,
+  helpers,
   ...
 }: let
   cfg = config.features.gui.apps.social.discord;
@@ -22,7 +23,7 @@ in {
     }
     (lib.mkIf cfg {
       environment.systemPackages = [
-        inputs.discord-phoenix.packages.${pkgs.stdenv.hostPlatform.system}.default
+        (helpers.fromFlake inputs.discord-phoenix)
       ];
     })
   ];

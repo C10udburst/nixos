@@ -3,6 +3,7 @@
   lib,
   pkgs,
   inputs,
+  helpers,
   ...
 }: let
   cfg = config.features.gui.apps.social.teams;
@@ -22,7 +23,7 @@ in {
     }
     (lib.mkIf cfg {
       environment.systemPackages = [
-        inputs.rusty-teams.packages.${pkgs.stdenv.hostPlatform.system}.default
+        (helpers.fromFlake inputs.rusty-teams)
       ];
     })
   ];

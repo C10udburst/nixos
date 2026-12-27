@@ -3,9 +3,11 @@
   lib,
   pkgs,
   inputs,
+  helpers,
   ...
 }: let
   cfg = config.features.core.secrets;
+  agenixPkg = helpers.fromFlake inputs.agenix;
 in {
   options.features.core.secrets = {
     enable = lib.mkOption {
@@ -24,19 +26,10 @@ in {
       };
     }
     (lib.mkIf cfg.enable {
-      environment.systemPackages =
-        lib.optionals
-        (
-          inputs ? agenix
-          && inputs.agenix ? packages
-          && inputs.agenix.packages ? ${pkgs.stdenv.hostPlatform.system}
-        )
-        [
-          inputs.agenix.packages.${pkgs.stdenv.hostPlatform.system}.default
-        ]
-        ++ [
-          pkgs.age
-        ];
+      environment.systemPackages = [
+        agenixPkg
+        pkgs.age
+      ];
     })
   ];
 }

@@ -3,13 +3,13 @@
   lib,
   pkgs,
   inputs,
+  helpers,
   ...
 }: let
   cfg = config.features.shell.utils.llm.omp;
   piCfg = config.features.shell.utils.llm.pi;
   llmEnabled = config.features.shell.utils.llm.enable;
-  system = pkgs.stdenv.hostPlatform.system;
-  basePackage = inputs.omp.packages.${system}.default;
+  basePackage = helpers.fromFlake inputs.omp;
   evoX2 = import ../_evo-x2.nix;
   ext = piCfg.extensions;
   ompExtensions =
@@ -46,7 +46,7 @@ in {
       # in the native auto-discovery root ~/.omp/agent/extensions.
       home-manager.users.cloudburst = {
         imports =
-          lib.optionals (inputs ? omp && inputs.omp ? homeManagerModules) [
+          [
             # Upstream home-manager module; its `{self}` parameter is filled
             # from the flake's specialArgs.
             inputs.omp.homeManagerModules.default

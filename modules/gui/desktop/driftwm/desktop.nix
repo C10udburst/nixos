@@ -3,9 +3,11 @@
   lib,
   pkgs,
   inputs,
+  helpers,
   ...
 }: let
   cfg = config.features.gui.desktop.driftwm;
+  driftwmDesktopPkg = helpers.fromFlake inputs.driftwm-desktop;
   isSlow = config.features.core.hardware.slow or false;
   noctaliaEnabled = cfg.noctalia.enable or false;
 
@@ -309,11 +311,7 @@ in {
   };
 
   config = lib.mkIf cfg.desktop {
-    environment.systemPackages = lib.optionals (
-      inputs ? driftwm-desktop
-      && inputs.driftwm-desktop ? packages
-      && inputs.driftwm-desktop.packages ? ${pkgs.stdenv.hostPlatform.system}
-    ) [inputs.driftwm-desktop.packages.${pkgs.stdenv.hostPlatform.system}.default];
+    environment.systemPackages = [driftwmDesktopPkg];
 
     home-manager.users.cloudburst.xdg.configFile."driftwm-desktop/config.toml".source = configToml;
   };

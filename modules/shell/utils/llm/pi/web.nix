@@ -3,6 +3,7 @@
   lib,
   pkgs,
   inputs,
+  helpers,
   ...
 }: let
   cfg = config.features.shell.utils.llm.pi.web;
@@ -22,7 +23,7 @@
 
   # Analytics over the session logs every agent leaves on disk: one binary that
   # serves both its JSON API and its compiled Astro bundle on a single port.
-  piStats = inputs.pi-dashboard.packages.${pkgs.stdenv.hostPlatform.system}.pi-stats;
+  piStats = helpers.fromFlakeAttr inputs.pi-dashboard "pi-stats";
 
   # Shared EVO-X2 gateway catalog, same source as the terminal agent's.
   evoX2 = import ../_evo-x2.nix;
