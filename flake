@@ -38,6 +38,9 @@ let
           dummyArgs = {
             config = {};
             inherit lib;
+            # Modules destructure `helpers` at call time; the value is never
+            # forced because findInputsInAttrs skips mkIf contents.
+            helpers = import ./lib { inherit lib; };
             pkgs = {
               stdenv.hostPlatform.system = "x86_64-linux";
               system = "x86_64-linux";

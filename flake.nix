@@ -14,10 +14,6 @@
       url = "github:tomate44/CurvesWB";
       flake = false;
     };
-    discord-phoenix = {
-      url = "github:c10udburst-discord/DiscordPhoeNix";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
     driftwm = {
       url = "github:malbiruk/driftwm";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -78,6 +74,10 @@
     };
     nixcache-oci = {
       url = "github:cmspam/nixcache-oci";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    nixcord = {
+      url = "github:4evy/nixcord";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     nixos-hardware.url = "github:NixOS/nixos-hardware/master";
