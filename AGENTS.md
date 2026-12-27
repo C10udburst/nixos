@@ -247,7 +247,7 @@ Modules coordinate this via conditional defaults referencing the parent node's e
     default = config.features.<parent>.enable && canonicalDefault;
   };
   ```
-- Modules receive common helpers as a first-class module argument: `{ config, lib, pkgs, helpers, ... }:` (e.g. `helpers.render`, `helpers.cleanColors`, `helpers.associatePackage`, `helpers.mkTOML`).
+- Modules receive common helpers as a first-class module argument: `{ config, lib, pkgs, helpers, ... }:` (e.g. `helpers.render`, `helpers.cleanColors`, `helpers.associatePackage`, `helpers.resolveImage`).
 
 ---
 
