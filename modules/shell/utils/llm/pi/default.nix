@@ -26,7 +26,7 @@
       else "coding-agent"
     );
 in {
-  imports = [ inputs.pi.nixosModules.default ];
+  imports = [inputs.pi.nixosModules.default];
 
   options.features.shell.utils.llm.pi = {
     enable = lib.mkOption {
