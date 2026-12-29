@@ -1,0 +1,78 @@
+#!/usr/bin/env bash
+#
+# Reverts a single flake input in flake.lock to its previous version.
+#
+# Usage: ./revert <input-name>
+#
+# - If flake.lock has uncommitted edits (staged or not), the "current" state
+#   is the working tree, so the input is reverted to its value in the last
+#   commit that touched flake.lock.
+# - Otherwise the search walks back through history for the most recent
+#   commit where this input's lock entry differs from the current one.
+#
+# Only the named node in .nodes is replaced; the rest of flake.lock is kept.
+set -eo pipefail
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+cd "$SCRIPT_DIR"
+
+LOCK="flake.lock"
+
+die() { echo "❌ $*" >&2; exit 1; }
+
+[[ $# -eq 1 ]] || die "usage: ./revert <flake-input-name>"
+name="$1"
+
+command -v jq >/dev/null || die "jq is required"
+[[ -f "$LOCK" ]] || die "$LOCK not found"
+git rev-parse --git-dir >/dev/null 2>&1 || die "not inside a git repository"
+
+# ── Resolve the node key ─────────────────────────────────────────────────────
+# Exact match wins; otherwise accept suffixed variants (e.g. "nixpkgs_2").
+candidates=$(jq -r --arg n "$name" '.nodes | keys[] | select(. == $n or startswith($n + "_"))' "$LOCK")
+[[ -n "$candidates" ]] || die "no flake input matching '$name' in $LOCK"
+
+if [[ $(wc -l <<< "$candidates") -gt 1 ]]; then
+  echo "❌ '$name' is ambiguous, matches:" >&2
+  sed 's/^/   /' <<< "$candidates" >&2
+  exit 1
+fi
+key="$candidates"
+[[ "$key" == "$name" ]] || echo "ℹ️  resolved '$name' to node '$key'"
+
+# ── Current entry (working tree) ─────────────────────────────────────────────
+current=$(jq -cS --arg k "$key" '.nodes[$k]' "$LOCK")
+[[ "$current" != "null" ]] || die "node '$key' is null"
+
+cur_rev=$(jq -r --arg k "$key" '.nodes[$k].locked.rev // .nodes[$k].locked.ref // "unknown"' "$LOCK")
+
+# ── Walk history for the most recent different entry ─────────────────────────
+old=""
+old_commit=""
+while IFS= read -r commit; do
+  entry=$(git show "$commit:$LOCK" 2>/dev/null | jq -cS --arg k "$key" '.nodes[$k] // empty')
+  [[ -n "$entry" ]] || continue
+  if [[ "$entry" != "$current" ]]; then
+    old="$entry"
+    old_commit="$commit"
+    break
+  fi
+done < <(git log --format=%H -- "$LOCK")
+
+[[ -n "$old" ]] || die "no previous version of '$key' found in $LOCK history"
+
+# ── Apply: replace just this node ────────────────────────────────────────────
+tmp=$(mktemp)
+jq --arg k "$key" --argjson e "$old" '.nodes[$k] = $e' "$LOCK" > "$tmp"
+jq empty "$tmp" || { rm -f "$tmp"; die "generated invalid JSON, aborting"; }
+mv "$tmp" "$LOCK"
+
+old_rev=$(jq -r '.locked.rev // .locked.ref // "unknown"' <<< "$old")
+short=$(git rev-parse --short "$old_commit")
+subj=$(git log -1 --format=%s "$old_commit")
+
+echo "✅ reverted '$key' in $LOCK"
+echo "   from: $cur_rev"
+echo "   to:   $old_rev  (from commit $short: $subj)"
+echo
+echo "Review with: git diff $LOCK"
