@@ -308,10 +308,17 @@ in {
       home-manager.users.cloudburst.home.packages =
         lib.attrValues enabledExtensions;
 
+      # Chromium keeps only the last occurrence of a repeated switch, so
+      # the Stylix browser theme (gui.theme.chromium) rides along in this
+      # single --load-extension flag.
       home-manager.users.cloudburst.programs.chromium.commandLineArgs =
-        lib.mkAfter [
+        let
+          themePkg = config.features.gui.apps.browser.theme.package;
+        in lib.mkAfter [
           "--load-extension=${
-            lib.concatStringsSep "," (lib.attrValues enabledExtensions)
+            lib.concatStringsSep ","
+            (lib.mapAttrsToList (_: pkg: "${pkg}/${pkg.pname}") enabledExtensions
+              ++ lib.optional (themePkg != null) themePkg)
           }"
         ];
     })

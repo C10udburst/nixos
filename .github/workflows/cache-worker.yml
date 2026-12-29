@@ -11,6 +11,11 @@ on:
         description: "hosts/cache/<worker> directory name (flake target cache-<worker>)"
         required: true
         type: string
+      check-npm-deps:
+        description: "Run ./npmdeps --check in this worker (only needed once, on core)"
+        required: false
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -98,6 +103,7 @@ jobs:
         run: echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
 
       - name: Check npm dependency hashes
+        if: ${{ inputs.check-npm-deps }}
         run: |
           ./npmdeps --check
 
@@ -114,7 +120,22 @@ jobs:
 
           # Resolve nixcache-oci source directly from locked flake inputs
           NIXCACHE_SRC=$(nix eval --raw --impure --expr '(builtins.getFlake (toString ./.)).inputs.nixcache-oci.outPath')
-          source "${NIXCACHE_SRC}/lib/cache-builder.sh"
+
+          # Upstream bug in find_locally_built_paths: index membership is
+          # tested with `echo "$own_hashes" | grep -qxF "$h"`. grep -q exits
+          # on first match and SIGPIPEs the echo (141); under the script's
+          # `set -o pipefail` the condition then flips false, so already-
+          # indexed paths get re-uploaded and the log fills with
+          # "echo: write error: Broken pipe". Swap in a here-string check.
+          # Remove once cmspam/nixcache-oci fixes it upstream.
+          BUILDER=$(mktemp /tmp/cache-builder.XXXXXX.sh)
+          cp "${NIXCACHE_SRC}/lib/cache-builder.sh" "$BUILDER"
+          sed -i 's#echo "$own_hashes" | grep -qxF "$h"#grep -qxF "$h" <<<"$own_hashes"#' "$BUILDER"
+          grep -qF 'grep -qxF "$h" <<<"$own_hashes"' "$BUILDER" || {
+            echo "nixcache-oci upstream changed; update the cache-builder patch here" >&2
+            exit 1
+          }
+          source "$BUILDER"
 
           # Target only this worker's configuration
           discover_outputs() {

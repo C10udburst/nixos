@@ -12,6 +12,7 @@
   labsExperiments = [
     "desktop-glow-up@1"
     "disable-search-engine-collection"
+    "enable-incognito-themes"
     "enable-parallel-downloading@1"
     "extension-mime-request-handling@2"
     "extensions-menu-access-control@1"
@@ -19,6 +20,7 @@
     "fingerprinting-canvas-measuretext-noise"
     "fingerprinting-client-rects-noise"
     "force-punycode-hostnames"
+    "increase-incognito-storage-quota@1"
     "middle-click-autoscroll@1"
     "minimal-referrers@1"
     "no-default-browser-check"
@@ -79,28 +81,6 @@ in {
       };
     }
     (lib.mkIf cfg.enable {
-      environment.etc."chromium/policies/managed/GroupPolicy.json".text = builtins.toJSON (
-        {
-          PasswordManagerEnabled = false;
-          SpellcheckEnabled = true;
-          SpellcheckLanguage = [
-            "pl-PL"
-            "en-US"
-          ];
-          ExtensionManifestV2Availability = 2;
-          SafeBrowsingExtendedReportingEnabled = false;
-          SafeBrowsingSurveysEnabled = false;
-          SafeBrowsingDeepScanningEnabled = false;
-          AlternateErrorPagesEnabled = false;
-          FeedbackSurveysEnabled = false;
-          BrowserGuestModeEnabled = true;
-        }
-        // lib.optionalAttrs isSlow {
-          HighEfficiencyModeEnabled = true;
-          MemorySaverModeSavings = "MAXIMUM";
-        }
-      );
-
       home-manager.users.cloudburst = {
         programs.chromium = {
           enable = true;

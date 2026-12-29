@@ -1,7 +1,8 @@
 # Build an unpacked Chromium extension from source.
 #
-# The resulting derivation's root *is* the extension directory
-# (manifest.json at the top level), ready for `--load-extension`.
+# The extension directory lands in $out/<pname>/ (pname is unique per
+# extension), so several extensions can coexist in one buildEnv profile
+# without colliding on shared top-level files like manifest.json.
 #
 # pkgManager:
 #   "npm"  → buildNpmPackage (depsHash = npmDepsHash)
@@ -61,12 +62,12 @@
 
   installExtension = ''
     runHook preInstall
-    mkdir -p $out
-    cp -R ${outDir}/. $out/
+    mkdir -p $out/${pname}
+    cp -R ${outDir}/. $out/${pname}/
     ${lib.optionalString (extensionKey != null) ''
       ${pkgs.jq}/bin/jq '.key = "${extensionKey}"' \
-        $out/manifest.json > $out/manifest.json.tmp \
-        && mv $out/manifest.json.tmp $out/manifest.json
+        $out/${pname}/manifest.json > $out/${pname}/manifest.json.tmp \
+        && mv $out/${pname}/manifest.json.tmp $out/${pname}/manifest.json
     ''}
     runHook postInstall
   '';

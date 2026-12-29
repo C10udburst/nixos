@@ -55,6 +55,9 @@ jobs:
     secrets: inherit
     with:
       worker: core
+      # The hash gate runs once, here; the parallel workers substitute
+      # core's paths and don't need to re-check.
+      check-npm-deps: true
 
   cache:
     name: Cache ${{ matrix.worker }}
@@ -98,7 +101,22 @@ jobs:
           export NIXCACHE_IMAGE="ghcr.io/${NIXCACHE_REPO}/nix-cache"
 
           NIXCACHE_SRC=$(nix eval --raw --impure --expr '(builtins.getFlake (toString ./.)).inputs.nixcache-oci.outPath')
-          source "${NIXCACHE_SRC}/lib/cache-builder.sh"
+
+          # Upstream bug in find_locally_built_paths: index membership is
+          # tested with `echo "$own_hashes" | grep -qxF "$h"`. grep -q exits
+          # on first match and SIGPIPEs the echo (141); under the script's
+          # `set -o pipefail` the condition then flips false, so already-
+          # indexed paths get re-uploaded and the log fills with
+          # "echo: write error: Broken pipe". Swap in a here-string check.
+          # Remove once cmspam/nixcache-oci fixes it upstream.
+          BUILDER=$(mktemp /tmp/cache-builder.XXXXXX.sh)
+          cp "${NIXCACHE_SRC}/lib/cache-builder.sh" "$BUILDER"
+          sed -i 's#echo "$own_hashes" | grep -qxF "$h"#grep -qxF "$h" <<<"$own_hashes"#' "$BUILDER"
+          grep -qF 'grep -qxF "$h" <<<"$own_hashes"' "$BUILDER" || {
+            echo "nixcache-oci upstream changed; update the cache-builder patch here" >&2
+            exit 1
+          }
+          source "$BUILDER"
 
           # Current shared index as the merge base: it already holds the core
           # entries (core runs alone before the matrix) plus prior runs'.

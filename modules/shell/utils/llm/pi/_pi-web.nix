@@ -36,6 +36,9 @@ in
     pname = "pi-web";
     inherit version src npmDepsHash;
 
+    # ./npmdeps hashes with fetcher v2; buildNpmPackage still defaults to v1.
+    npmDepsFetcherVersion = 2;
+
     postPatch = ''
       for layout in app/layout.tsx demo/app/layout.tsx; do
         grep -q 'from "next/font/google"' "$layout"

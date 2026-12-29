@@ -1,0 +1,24 @@
+{
+  "name": "{{ scheme_name }}",
+  "description": "Generated base16 theme",
+  "version": "1",
+  "manifest_version": 3,
+  "theme": {
+    "colors": {
+      "frame": [{{ hex2dec(base01) }}],
+      "frame_incognito": [{{ hex2dec(base01) }}],
+      "frame_inactive": [{{ hex2dec(base00) }}],
+      "frame_incognito_inactive": [{{ hex2dec(base00) }}],
+      "toolbar": [{{ hex2dec(base00) }}],
+      "tab_text": [{{ hex2dec(base06) }}],
+      "ntp_text": [{{ hex2dec(base07) }}],
+      "ntp_link": [{{ hex2dec(base0C) }}],
+      "ntp_section": [{{ hex2dec(base01) }}],
+      "ntp_background": [{{ hex2dec(base00) }}],
+      "button_background": [{{ hex2dec(base01) }}]
+    },
+    "tints": {
+      "buttons": [{{ hex2hsv(base0C) }}]
+    }
+  }
+}

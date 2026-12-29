@@ -35,6 +35,26 @@
           b = int(hex_str[4:6], 16)
           return f'{r} {g} {b}'
 
+      def hex2hsv(hex_str):
+          # Chrome theme tints want [hue (0-360), saturation (0-1), value (0-1)].
+          hex_str = hex_str.lstrip('#')
+          r = int(hex_str[0:2], 16) / 255.0
+          g = int(hex_str[2:4], 16) / 255.0
+          b = int(hex_str[4:6], 16) / 255.0
+          mx = max(r, g, b)
+          mn = min(r, g, b)
+          d = mx - mn
+          if d == 0:
+              h = 0.0
+          elif mx == r:
+              h = 60.0 * (((g - b) / d) % 6.0)
+          elif mx == g:
+              h = 60.0 * (((b - r) / d) + 2.0)
+          else:
+              h = 60.0 * (((r - g) / d) + 4.0)
+          s = 0.0 if mx == 0 else d / mx
+          return f'{round(h)}, {s:.3f}, {mx:.3f}'
+
       with open('$jsonDataPath') as f:
           data = json.load(f)
 
@@ -44,6 +64,7 @@
       tmpl.globals['to_rgb_vec3'] = to_rgb_vec3
       tmpl.globals['hex2dec'] = hex2dec
       tmpl.globals['hex2dec_space'] = hex2dec_space
+      tmpl.globals['hex2hsv'] = hex2hsv
 
       with open('$out', 'w') as f:
           f.write(tmpl.render(**data))
