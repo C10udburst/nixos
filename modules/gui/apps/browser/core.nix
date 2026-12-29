@@ -9,35 +9,39 @@
   extKeys = import ./_extension-keys.nix;
 
   # Chromium feature flags seeded into Local State (see BROWSER.md).
-  labsExperiments = [
-    "desktop-glow-up@1"
-    "disable-search-engine-collection"
-    "enable-incognito-themes"
-    "enable-parallel-downloading@1"
-    "extension-mime-request-handling@2"
-    "extensions-menu-access-control@1"
-    "fingerprinting-canvas-image-data-noise"
-    "fingerprinting-canvas-measuretext-noise"
-    "fingerprinting-client-rects-noise"
-    "force-punycode-hostnames"
-    "increase-incognito-storage-quota@1"
-    "middle-click-autoscroll@1"
-    "minimal-referrers@1"
-    "no-default-browser-check"
-    "no-pings"
-    "reduced-system-info@1"
-    "remove-client-hints@1"
-    "show-avatar-button@2"
-    "smooth-scrolling@1"
-    "spoof-webgl-info@1"
-    "webrtc-ip-handling-policy@3"
-  ]
-  # Low-end device mode is a labs experiment, not a CLI flag.
-  ++ lib.optionals isSlow ["enable-low-end-device-mode"];
+  labsExperiments =
+    [
+      "desktop-glow-up@1"
+      "disable-search-engine-collection"
+      "enable-incognito-themes"
+      "enable-parallel-downloading@1"
+      "extension-mime-request-handling@2"
+      "extensions-menu-access-control@1"
+      "fingerprinting-canvas-image-data-noise"
+      "fingerprinting-canvas-measuretext-noise"
+      "fingerprinting-client-rects-noise"
+      "force-punycode-hostnames"
+      "increase-incognito-storage-quota@1"
+      "middle-click-autoscroll@1"
+      "minimal-referrers@1"
+      "no-default-browser-check"
+      "no-pings"
+      "reduced-system-info@1"
+      "remove-client-hints@1"
+      "show-avatar-button@2"
+      "smooth-scrolling@1"
+      "spoof-webgl-info@1"
+      "webrtc-ip-handling-policy@3"
+    ]
+    # Low-end device mode is a labs experiment, not a CLI flag.
+    ++ lib.optionals isSlow ["enable-low-end-device-mode"];
   effectiveLabs = labsExperiments ++ cfg.extraFlags;
 
   # Default profile preferences seeded on first run (see BROWSER.md).
   prefsSeed = {
+    # Home button target (show_home_button is enabled below).
+    homepage = "https://home.brix0.wilkins.pl.eu.org/";
+    homepage_is_newtabpage = false;
     browser = {
       ctrl_tab_mru = true;
       custom_chrome_frame = false;
@@ -118,10 +122,11 @@ in {
               [ -f "$LOCAL_STATE" ] || echo "{}" > "$LOCAL_STATE"
               ${pkgs.jq}/bin/jq \
                 --argjson labs '${builtins.toJSON effectiveLabs}' \
-                '.enabled_labs_experiments = $labs
-                 | .first_run_finished = true
-                 | .hovercard.memory_usage_enabled = true
-                 | .hovercard.memory_usage_disable_migration_complete = true' \
+                'del(.enabled_labs_experiments, .first_run_finished, .hovercard)
+                 | .browser.enabled_labs_experiments = $labs
+                 | .browser.first_run_finished = true
+                 | .browser.hovercard.memory_usage_enabled = true
+                 | .browser.hovercard.memory_usage_disable_migration_complete = true' \
                 "$LOCAL_STATE" > "$LOCAL_STATE.tmp" && mv "$LOCAL_STATE.tmp" "$LOCAL_STATE"
 
               PREFS="$CONFIG_DIR/Default/Preferences"

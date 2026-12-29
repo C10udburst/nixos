@@ -17,13 +17,12 @@
   theme = pkgs.linkFarm "base16-chrome-theme" [
     {
       name = "manifest.json";
-      path =
-        helpers.render "base16-chrome-theme" ./_templates/chrome-theme.j2 (
-          helpers.cleanColors
-          // {
-            scheme_name = colors.scheme-name;
-          }
-        );
+      path = helpers.render "base16-chrome-theme" ./_templates/chrome-theme.j2 (
+        helpers.cleanColors
+        // {
+          scheme_name = colors.scheme-name;
+        }
+      );
     }
   ];
 in {
@@ -42,7 +41,10 @@ in {
     package = lib.mkOption {
       type = lib.types.nullOr lib.types.package;
       internal = true;
-      default = if cfg.enable then theme else null;
+      default =
+        if cfg.enable
+        then theme
+        else null;
     };
   };
 

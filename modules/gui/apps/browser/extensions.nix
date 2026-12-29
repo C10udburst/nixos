@@ -144,10 +144,17 @@
       extensionKey = extKeys.fastforward.key;
       src = inputs.extension-fastforward;
       depsHash = npmHash "fastforward";
+      # `nover` mode versions via `git rev-list --count HEAD`, which is
+      # undefined for flake sources (no .git) → invalid "0.undefined"
+      # manifest. Use `ver` mode and derive version.txt from the source's
+      # own platform manifest instead.
+      postPatch = ''
+        ${pkgs.jq}/bin/jq -r '.version' platform_spec/chromium/manifest.json > version.txt
+      '';
       buildPhase = ''
         runHook preBuild
         export HOME=$TMPDIR
-        npm run build -- chromium nover
+        npm run build -- chromium ver
         runHook postBuild
       '';
       outDir = "build/FastForward.chromium";
@@ -311,10 +318,10 @@ in {
       # Chromium keeps only the last occurrence of a repeated switch, so
       # the Stylix browser theme (gui.theme.chromium) rides along in this
       # single --load-extension flag.
-      home-manager.users.cloudburst.programs.chromium.commandLineArgs =
-        let
-          themePkg = config.features.gui.apps.browser.theme.package;
-        in lib.mkAfter [
+      home-manager.users.cloudburst.programs.chromium.commandLineArgs = let
+        themePkg = config.features.gui.apps.browser.theme.package;
+      in
+        lib.mkAfter [
           "--load-extension=${
             lib.concatStringsSep ","
             (lib.mapAttrsToList (_: pkg: "${pkg}/${pkg.pname}") enabledExtensions

@@ -44,7 +44,11 @@
   # (the first such key is always the package's own), plain files (e.g.
   # uBlock's dist/version) yield their trimmed contents.
   autoVersion = let
-    contents = builtins.readFile "${if versionFrom == null then src else versionFrom}/${versionFile}";
+    contents = builtins.readFile "${
+      if versionFrom == null
+      then src
+      else versionFrom
+    }/${versionFile}";
     ifJson = lib.hasSuffix ".json" versionFile;
     parts = builtins.split ''"version"[[:space:]]*:[[:space:]]*"([^"]+)"'' contents;
   in
@@ -58,7 +62,10 @@
       if builtins.isList cap
       then builtins.head cap
       else cap;
-  effectiveVersion = if version != null then version else autoVersion;
+  effectiveVersion =
+    if version != null
+    then version
+    else autoVersion;
 
   installExtension = ''
     runHook preInstall
