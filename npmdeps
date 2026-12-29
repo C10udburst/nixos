@@ -59,8 +59,12 @@ export NPM_FETCHER_VERSION=2
 
 stale=0
 
-JQ=$(nix eval --raw --impure --expr \
-  '(builtins.getFlake (toString ./.)).inputs.nixpkgs.legacyPackages.x86_64-linux.jq.outPath')/bin/jq
+# nix build (not eval): the path must exist on the machine, and CI
+# hasn't built whatever eval hands back. jq has multiple outputs
+# (bin, man); pick the one that actually ships the binary.
+JQ=$(nix build --no-link --print-out-paths --no-write-lock-file --impure --expr \
+  '(builtins.getFlake (toString ./.)).inputs.nixpkgs.legacyPackages.x86_64-linux.jq' \
+  | while read -r p; do [ -x "$p/bin/jq" ] && echo "$p" && break; done)/bin/jq
 
 for spec in "${NPM_SPECS[@]}"; do
   read -r file input lock jqprog <<<"$spec"
