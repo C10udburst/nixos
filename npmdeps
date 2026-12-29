@@ -17,9 +17,17 @@ set -eo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 pushd "$SCRIPT_DIR" > /dev/null
 
-# <hash file> <flake input> <lockfile inside the input>
+# <hash file> <flake input> <lockfile inside the input> [jq program to
+# normalize the lockfile before hashing]
 NPM_SPECS=(
   "modules/shell/utils/llm/pi/_npm-deps-hash pi-web package-lock.json"
+  "modules/gui/apps/browser/_hashes/consent-o-matic extension-consent-o-matic package-lock.json"
+  "modules/gui/apps/browser/_hashes/dearrow extension-dearrow package-lock.json modules/gui/apps/browser/_locks/fix-resolved.jq"
+  "modules/gui/apps/browser/_hashes/fastforward extension-fastforward package-lock.json"
+  "modules/gui/apps/browser/_hashes/opfs-explorer extension-opfs-explorer package-lock.json"
+  "modules/gui/apps/browser/_hashes/refined-github extension-refined-github package-lock.json"
+  "modules/gui/apps/browser/_hashes/sponsorblock extension-sponsorblock package-lock.json modules/gui/apps/browser/_locks/fix-resolved.jq"
+  "modules/gui/apps/browser/_hashes/thingport extension-thingport extension/package-lock.json"
 )
 
 # Inputs whose pnpm tree hash is pinned in their own repo: rebuilding them only
@@ -30,6 +38,14 @@ PNPM_SPECS=(
   "fetlife-browser packages.x86_64-linux.default"
 )
 
+# pnpm trees vendored inside this repo: the fixed-output fetch is the only
+# thing that has to run, so a stale hash fails in seconds. Rebuilding the
+# extension is not needed to refresh these.
+# <hash file> <flake input>
+PNPM_LOCAL_SPECS=(
+  "modules/gui/apps/browser/_hashes/violentmonkey extension-violentmonkey"
+)
+
 CHECK=0
 if [[ "${1:-}" == "--check" ]]; then CHECK=1; shift; fi
 
@@ -38,10 +54,16 @@ PREFETCH=$(
     '(builtins.getFlake (toString ./.)).inputs.nixpkgs.legacyPackages.x86_64-linux.prefetch-npm-deps'
 )
 
+# Keep in sync with npmDepsFetcherVersion in _mkextension.nix.
+export NPM_FETCHER_VERSION=2
+
 stale=0
 
+JQ=$(nix eval --raw --impure --expr \
+  '(builtins.getFlake (toString ./.)).inputs.nixpkgs.legacyPackages.x86_64-linux.jq.outPath')/bin/jq
+
 for spec in "${NPM_SPECS[@]}"; do
-  read -r file input lock <<<"$spec"
+  read -r file input lock jqprog <<<"$spec"
   if (($# > 0)) && [[ ! " $* " =~ " $input " ]]; then continue; fi
 
   src=$(nix eval --raw --impure --expr "(builtins.getFlake (toString ./.)).inputs.${input}.outPath")
@@ -49,8 +71,17 @@ for spec in "${NPM_SPECS[@]}"; do
     echo "❌ $input: no $lock in $src"
     exit 1
   }
+  if [[ -n "${jqprog:-}" ]]; then
+    lockfile=$(mktemp)
+    # Bind the literal name now; a bare 'rm "$lockfile"' trap would
+    # resolve the variable at exit time and could delete a store path.
+    trap "rm -f '$lockfile'" EXIT
+    "$JQ" -f "$SCRIPT_DIR/$jqprog" "$src/$lock" >"$lockfile"
+  else
+    lockfile="$src/$lock"
+  fi
 
-  hash=$("$PREFETCH/bin/prefetch-npm-deps" "$src/$lock" 2>/dev/null | tail -1)
+  hash=$("$PREFETCH/bin/prefetch-npm-deps" "$lockfile" 2>/dev/null | tail -1)
   current=$(cat "$file" 2>/dev/null || echo "missing")
 
   if [[ "$hash" == "$current" ]]; then
@@ -77,7 +108,7 @@ for spec in "${PNPM_SPECS[@]}"; do
     (builtins.getFlake (toString ./.)).inputs.$input.$attr" 2>&1); then
     echo "✅ $input: pnpm $PNPM fetch still resolves"
   else
-    want=$(printf '%s\n' "$log" | grep -oE 'got:[[:space:]]+sha256-[A-Za-z0-9+/]{43}=' | tail -1 | awk '{print $2}')
+    want=$(printf '%s\n' "$log" | grep -oE 'got:[[:space:]]+sha256-[A-Za-z0-9+/]{43}=' | tail -1 | awk '{print $2}' || true)
     if [[ -n "$want" ]]; then
       echo "❌ $input: its pinned pnpm tree hash is stale, pnpm $PNPM wants $want"
       echo "   bump it in the $input repo, with its own flake.lock, then: nix flake update $input"
@@ -86,6 +117,43 @@ for spec in "${PNPM_SPECS[@]}"; do
       printf '%s\n' "$log" | tail -8
     fi
     stale=1
+  fi
+done
+
+for spec in "${PNPM_LOCAL_SPECS[@]}"; do
+  read -r file input <<<"$spec"
+  if (($# > 0)) && [[ ! " $* " =~ " $input " ]]; then continue; fi
+
+  hash=$(cat "$file" 2>/dev/null || echo "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=")
+  if log=$(nix build --no-link --no-write-lock-file --impure --expr "
+    let
+      flake = builtins.getFlake (toString ./.);
+      pkgs = flake.inputs.nixpkgs.legacyPackages.x86_64-linux;
+    in
+      pkgs.fetchPnpmDeps {
+        pname = \"$input\";
+        version = \"0\";
+        src = flake.inputs.$input.outPath;
+        pnpm = pkgs.pnpm;
+        fetcherVersion = 4;
+        hash = \"$hash\";
+      }" 2>&1); then
+    echo "✅ $input: pnpm deps hash matches $file"
+  else
+    want=$(printf '%s\n' "$log" | grep -oE 'got:[[:space:]]+sha256-[A-Za-z0-9+/]{43}=' | tail -1 | awk '{print $2}' || true)
+    if [[ -n "$want" ]]; then
+      if ((CHECK)); then
+        echo "❌ $input: $file holds $hash, fetcher wants $want"
+        stale=1
+      else
+        printf '%s\n' "$want" >"$file"
+        echo "🔄 $input: $file → $want (updated; commit the new hash)"
+      fi
+    else
+      echo "❌ $input: fetch failed"
+      printf '%s\n' "$log" | tail -8
+      stale=1
+    fi
   fi
 done
 

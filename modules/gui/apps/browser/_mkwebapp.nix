@@ -38,25 +38,20 @@
     if size != ""
     then " --window-size=${size}"
     else "";
-  withoutProto = lib.last (builtins.split "://" url);
-  urlParts = builtins.filter (x: builtins.isString x && x != "") (builtins.split "/" withoutProto);
-  host = builtins.head urlParts;
-  pathParts = builtins.tail urlParts;
-  pathStr =
-    if pathParts == []
-    then "__"
-    else "_" + (lib.concatStringsSep "_" pathParts);
-  wmClass = "brave-" + host + pathStr + "-Default";
+  # --class pins the window's WM_CLASS / Wayland app_id to the desktop
+  # item's own ID, so driftwm (and other tools) resolve the window back
+  # to this entry instead of chromium's per-profile generated class.
+  appId = "webapp-${sanitizedName}";
 in
   pkgs.makeDesktopItem {
-    name = "webapp-${sanitizedName}";
+    name = appId;
     desktopName = name;
-    exec = "brave --app=${url}${windowSizeArg}";
+    exec = "chromium --class=${appId} --app=${url}${windowSizeArg}";
     icon =
       if icon != ""
       then icon
-      else "brave-browser";
-    startupWMClass = wmClass;
+      else "chromium-browser";
+    startupWMClass = appId;
     terminal = false;
     type = "Application";
     inherit categories;

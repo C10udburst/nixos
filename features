@@ -16,7 +16,9 @@ let
 
   extractDefaults = v:
     if isOption v then
-      if v ? default then v.default else null
+      if v ? internal && v.internal
+      then null
+      else if v ? default then v.default else null
     else if builtins.isAttrs v then
       let
         sub = lib.filterAttrs (k: val: val != null) (

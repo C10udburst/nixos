@@ -6,12 +6,12 @@
   helpers,
   ...
 }: let
-  cfg = config.features.gui.apps.brave.apps.social;
-  braveEnabled = config.features.gui.apps.brave.apps.enable;
+  cfg = config.features.gui.apps.browser.apps.social;
+  browserEnabled = config.features.gui.apps.browser.apps.enable;
   icons = helpers.fromFlakeSet inputs.webicons;
   mkWebApp = import ../_mkwebapp.nix {inherit lib pkgs;};
 in {
-  options.features.gui.apps.brave.apps.social = {
+  options.features.gui.apps.browser.apps.social = {
     core = lib.mkOption {
       type = lib.types.bool;
       default = true;
@@ -34,7 +34,7 @@ in {
     };
   };
 
-  config = lib.mkIf braveEnabled {
+  config = lib.mkIf browserEnabled {
     environment.systemPackages =
       lib.optionals cfg.core [
         (mkWebApp {

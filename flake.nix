@@ -22,6 +22,62 @@
       url = "github:C10udburst/driftwm-desktop";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    extension-bw-lite = {
+      url = "github:yowmamasita/bw-lite";
+      flake = false;
+    };
+    extension-consent-o-matic = {
+      url = "github:cavi-au/consent-o-matic";
+      flake = false;
+    };
+    extension-dearrow = {
+      url = "github:ajayyy/DeArrow";
+      flake = false;
+    };
+    extension-fastforward = {
+      url = "github:fastforwardteam/fastforward";
+      flake = false;
+    };
+    extension-locales = {
+      url = "github:ajayyy/ExtensionTranslations";
+      flake = false;
+    };
+    extension-maze-utils = {
+      url = "github:ajayyy/maze-utils";
+      flake = false;
+    };
+    extension-opfs-explorer = {
+      url = "github:hasanbayatme/opfs-explorer";
+      flake = false;
+    };
+    extension-refined-github = {
+      url = "github:refined-github/refined-github";
+      flake = false;
+    };
+    extension-sponsorblock = {
+      url = "github:ajayyy/SponsorBlock";
+      flake = false;
+    };
+    extension-thingport = {
+      url = "github:Thingport/Thingport";
+      flake = false;
+    };
+    extension-uassets = {
+      url = "github:uBlockOrigin/uAssets";
+      flake = false;
+    };
+    extension-uassets-prod = {
+      url = "github:uBlockOrigin/uAssets/gh-pages";
+      flake = false;
+    };
+    extension-ublock = {
+      url = "github:gorhill/ublock";
+      flake = false;
+    };
+    extension-violentmonkey = {
+      url = "github:violentmonkey/violentmonkey";
+      flake = false;
+    };
     fetlife-browser = {
       url = "git+ssh://git@github.com/C10udburst/fetlife-browser.git";
       inputs.nixpkgs.follows = "nixpkgs";

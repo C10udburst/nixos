@@ -98,7 +98,7 @@ in {
         "blender"
         "Mayo"
         "org.nomacs.ImageLounge"
-        "brave-browser"
+        "chromium-browser"
         "org.freecad.FreeCAD"
         "OrcaSlicer"
       ];
@@ -145,9 +145,9 @@ in {
           "ctrl+shift+escape" = "exec plasma-systemmonitor";
 
           "XF86Calculator" = "exec qalculate-qt";
-          "XF86Search" = "exec brave";
-          "XF86WWW" = "exec brave";
-          "XF86Mail" = "exec brave https://mail.google.com";
+          "XF86Search" = "exec chromium";
+          "XF86WWW" = "exec chromium";
+          "XF86Mail" = "exec chromium https://mail.google.com";
           "XF86AudioRaiseVolume" = "spawn pamixer -i 5";
           "XF86AudioLowerVolume" = "spawn pamixer -d 5";
           "XF86AudioMute" = "spawn pamixer -t";

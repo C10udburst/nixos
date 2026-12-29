@@ -6,15 +6,15 @@
   helpers,
   ...
 }: let
-  cfg = config.features.gui.apps.brave.apps.homelab;
-  braveEnabled = config.features.gui.apps.brave.apps.enable;
+  cfg = config.features.gui.apps.browser.apps.homelab;
+  browserEnabled = config.features.gui.apps.browser.apps.enable;
   icons = helpers.fromFlakeSet inputs.webicons;
   mkWebApp = import ../_mkwebapp.nix {inherit lib pkgs;};
   isOrganizeer = config.features.gui.apps.tools.organizeer or false;
 in {
-  options.features.gui.apps.brave.apps.homelab = lib.mkOption {
+  options.features.gui.apps.browser.apps.homelab = lib.mkOption {
     type = lib.types.bool;
-    default = braveEnabled && true;
+    default = browserEnabled && true;
   };
 
   config = lib.mkIf cfg {

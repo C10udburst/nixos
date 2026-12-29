@@ -3,7 +3,7 @@
   lib,
   ...
 }: {
-  options.features.gui.apps.brave = {
+  options.features.gui.apps.browser = {
     enable = lib.mkOption {
       type = lib.types.bool;
       default =

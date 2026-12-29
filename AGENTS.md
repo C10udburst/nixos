@@ -14,7 +14,7 @@ Traditional NixOS configurations often suffer from **host-centric fragmentation*
 The **dendritic pattern** (from Greek *dendron* = tree) reorganizes the codebase into an organic, hierarchical tree of concerns:
 
 1. **Feature-Centric Organization**:
-   Code is structured around *what a feature does* (e.g., `gui/brave`, `shell/nushell`, `gui/theme`), not *where it runs* or *which tool evaluates it*.
+   Code is structured around *what a feature does* (e.g., `gui/browser`, `shell/nushell`, `gui/theme`), not *where it runs* or *which tool evaluates it*.
 2. **Co-located Configurations**:
    A single module file contains everything needed for a feature:
    - External dependencies (`flake-file.inputs`)
@@ -58,7 +58,7 @@ features
  │    ├── greeter          # Display manager (sddm / greetd / regreet)
  │    ├── theme            # Stylix theming engine (core, wallpaper, font)
  │    ├── apps             # Desktop applications
- │    │    ├── brave       # Brave browser & categorized webapps
+ │    │    ├── browser     # Ungoogled Chromium & categorized webapps
  │    │    ├── editors     # VSCode, JetBrains (dynamic per lang), LibreOffice & PDF
  │    │    ├── social      # Discord, Telegram, Signal, Teams, Zapfast
  │    │    └── tools       # Dolphin, Konsole, OBS, MIME associations
@@ -88,25 +88,29 @@ Every module in `./modules/` is automatically discovered by `import-tree`. **Nev
 ```nix
 { config, lib, pkgs, inputs, ... }:
 let
-  cfg = config.features.gui.apps.brave;
+  cfg = config.features.gui.apps.browser;
 in
 {
   # ─────────────────────────────────────────────────────────────────────────────
   # 1. Co-located Flake Inputs (Managed by flake-file)
   # ─────────────────────────────────────────────────────────────────────────────
   # Any input required solely by this feature is declared right here.
-  # Run `./flake` to regenerate root flake.nix.
-  flake-file.inputs = {
-    webicons = {
-      url = "github:C10udburst/webicons-nix";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-  };
+  # Run `./flake` to regenerate root flake.nix. Note: `flake-file` lives
+  # inside `config` (mkMerge), never as a bare top-level attribute.
+  config = lib.mkMerge [
+    {
+      flake-file.inputs = {
+        webicons = {
+          url = "github:C10udburst/webicons-nix";
+          inputs.nixpkgs.follows = "nixpkgs";
+        };
+      };
+    }
 
   # ─────────────────────────────────────────────────────────────────────────────
   # 2. Dendritic Option Definitions (Imports are 100% implicit via import-tree)
   # ─────────────────────────────────────────────────────────────────────────────
-  options.features.gui.apps.brave = {
+  options.features.gui.apps.browser = {
     enable = lib.mkOption {
       type = lib.types.bool;
       default = true;
@@ -125,23 +129,26 @@ in
   # 3. System (NixOS) and User (Home Manager) Configuration
   # ─────────────────────────────────────────────────────────────────────────────
   config = lib.mkIf cfg.enable {
-    # System-level NixOS packages & policies
-    environment.systemPackages = [ pkgs.brave ];
-    environment.etc."brave/policies/managed/GroupPolicy.json".text = builtins.toJSON {
+    # System-level NixOS policies
+    environment.etc."chromium/policies/managed/GroupPolicy.json".text = builtins.toJSON {
       PasswordManagerEnabled = false;
       SpellcheckEnabled = true;
-      BraveRewardsDisabled = true;
     };
 
-    # User-level Home Manager MIME bindings
+    # User-level Home Manager browser + MIME bindings
     home-manager.users.cloudburst = {
+      programs.chromium = {
+        enable = true;
+        package = pkgs.ungoogled-chromium.override { enableWideVine = true; };
+      };
       xdg.mimeApps.defaultApplications = {
-        "text/html" = "brave-browser.desktop";
-        "x-scheme-handler/http" = "brave-browser.desktop";
-        "x-scheme-handler/https" = "brave-browser.desktop";
+        "text/html" = "chromium-browser.desktop";
+        "x-scheme-handler/http" = "chromium-browser.desktop";
+        "x-scheme-handler/https" = "chromium-browser.desktop";
       };
     };
-  };
+    })
+  ];
 }
 ```
 
@@ -150,12 +157,12 @@ And in a child submodule, such as `./apps/office.nix`:
 ```nix
 { config, lib, pkgs, inputs, ... }:
 let
-  cfg = config.features.gui.apps.brave.apps.office;
+  cfg = config.features.gui.apps.browser.apps.office;
   icons = inputs.webicons.packages.${pkgs.stdenv.hostPlatform.system};
 in
 {
   # No manual imports required! Discovered automatically by import-tree.
-  options.features.gui.apps.brave.apps.office = lib.mkOption {
+  options.features.gui.apps.browser.apps.office = lib.mkOption {
     type = lib.types.bool;
     default = false;
   };
@@ -165,7 +172,7 @@ in
       (pkgs.makeDesktopItem {
         name = "webapp-google-docs";
         desktopName = "Google Docs";
-        exec = "brave --app=https://docs.google.com/document";
+        exec = "chromium --app=https://docs.google.com/document";
         icon = icons.google-docs;
       })
     ];
@@ -278,8 +285,8 @@ Never manually edit the inputs in `flake.nix`. When adding or changing a flake i
 ### Module Scaffolding Helper (`./mkmodule`)
 To accelerate creating new dendritic modules and avoid manual boilerplate writing or typos in directory nesting:
 ```bash
-./mkmodule features.gui.apps.brave
-# Outputs: modules/gui/apps/brave/default.nix
+./mkmodule features.gui.apps.browser
+# Outputs: modules/gui/apps/browser/default.nix
 ```
 - **Normalizes Path**: Strips `features.` or `config.features.` prefixes.
 - **Creates Interim Folders**: Automatically runs `mkdir -p` for all missing parent directories.

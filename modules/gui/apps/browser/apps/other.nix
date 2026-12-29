@@ -6,20 +6,20 @@
   helpers,
   ...
 }: let
-  cfg = config.features.gui.apps.brave.apps.other;
-  braveEnabled = config.features.gui.apps.brave.apps.enable;
+  cfg = config.features.gui.apps.browser.apps.other;
+  browserEnabled = config.features.gui.apps.browser.apps.enable;
   icons = helpers.fromFlakeSet inputs.webicons;
   mkWebApp = import ../_mkwebapp.nix {inherit lib pkgs;};
   #isVscode = config.features.gui.apps.editors.vscode.enable or false;
 in {
-  options.features.gui.apps.brave.apps.other = {
+  options.features.gui.apps.browser.apps.other = {
     enable = lib.mkOption {
       type = lib.types.bool;
-      default = braveEnabled && true;
+      default = browserEnabled && true;
     };
     vscode = lib.mkOption {
       type = lib.types.bool;
-      default = braveEnabled && true;
+      default = browserEnabled && true;
     };
   };
 

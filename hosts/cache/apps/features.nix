@@ -1,5 +1,5 @@
-# Apps worker: browser webapps and the rest of the apps suite; threed, desktop
-# and dev toolchains are cached by their own workers.
+# Apps worker: the rest of the apps suite; the browser (and its webapps and
+# bundled extensions) is cached by the dedicated browser worker instead.
 _: {
   features = {
     shell.utils.llm.enable = false;
@@ -7,14 +7,8 @@ _: {
     gui = {
       desktop.enable = false;
       apps = {
+        browser.enable = false;
         threed.enable = false;
-        brave.apps = {
-          office = true;
-          social = {
-            discord = true;
-            telegram = true;
-          };
-        };
       };
     };
   };

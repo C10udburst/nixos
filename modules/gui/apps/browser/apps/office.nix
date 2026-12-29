@@ -6,8 +6,8 @@
   helpers,
   ...
 }: let
-  cfg = config.features.gui.apps.brave.apps.office;
-  braveEnabled = config.features.gui.apps.brave.apps.enable;
+  cfg = config.features.gui.apps.browser.apps.office;
+  browserEnabled = config.features.gui.apps.browser.apps.enable;
   icons = helpers.fromFlakeSet inputs.webicons;
   mkWebApp = import ../_mkwebapp.nix {inherit lib pkgs;};
   hasOffice =
@@ -18,9 +18,9 @@
       && (config.features.gui.apps.editors.artcraft.deckcraft or false)
     );
 in {
-  options.features.gui.apps.brave.apps.office = lib.mkOption {
+  options.features.gui.apps.browser.apps.office = lib.mkOption {
     type = lib.types.bool;
-    default = braveEnabled && (!hasOffice);
+    default = browserEnabled && (!hasOffice);
   };
 
   config = lib.mkIf cfg {

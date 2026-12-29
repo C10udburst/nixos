@@ -320,7 +320,7 @@ in {
               show_dots = true;
               magnification_scale = 1.55;
               pinned = [
-                "brave-browser"
+                "chromium-browser"
                 "org.kde.dolphin"
                 "org.kde.konsole"
               ];

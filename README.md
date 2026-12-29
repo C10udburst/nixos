@@ -130,7 +130,7 @@ _: {
     gui = {
       enable = true;
       desktop.driftwm.enable = true;
-      apps.brave.apps.office = true;
+      apps.browser.apps.office = true;
       dev.enable = true;
     };
   };

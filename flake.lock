@@ -332,6 +332,231 @@
         "type": "github"
       }
     },
+    "extension-bw-lite": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1798220319,
+        "narHash": "sha256-UaZcF3DN09uCKH46Fp0dGFD3AmXIeEcQ/NW2PiIwwxc=",
+        "owner": "yowmamasita",
+        "repo": "bw-lite",
+        "rev": "ed153b20a23f656d826462f0c17f950d5b62a807",
+        "type": "github"
+      },
+      "original": {
+        "owner": "yowmamasita",
+        "repo": "bw-lite",
+        "type": "github"
+      }
+    },
+    "extension-consent-o-matic": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1762527159,
+        "narHash": "sha256-WUiUK2qSl0po7np3+4ndytx9sHh49F6T++uWx5QhKDA=",
+        "owner": "cavi-au",
+        "repo": "consent-o-matic",
+        "rev": "8ca8500d26434c586039e126ad091e1bfccd205d",
+        "type": "github"
+      },
+      "original": {
+        "owner": "cavi-au",
+        "repo": "consent-o-matic",
+        "type": "github"
+      }
+    },
+    "extension-dearrow": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1798407039,
+        "narHash": "sha256-ImxY9DElG1NRG4f3c284TaV1zjt8LLiqOGLjTa4lVsk=",
+        "owner": "ajayyy",
+        "repo": "DeArrow",
+        "rev": "c7510c336e7f0148f4e2cdb0ade872772841359f",
+        "type": "github"
+      },
+      "original": {
+        "owner": "ajayyy",
+        "repo": "DeArrow",
+        "type": "github"
+      }
+    },
+    "extension-fastforward": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1732150111,
+        "narHash": "sha256-ztXL15JsRuhZz/mG19DkHVip+8f9xWKxYmDTDhO2N3I=",
+        "owner": "fastforwardteam",
+        "repo": "fastforward",
+        "rev": "a9b1894387e5b14892bc6c4deab1dd4edd46c0d2",
+        "type": "github"
+      },
+      "original": {
+        "owner": "fastforwardteam",
+        "repo": "fastforward",
+        "type": "github"
+      }
+    },
+    "extension-locales": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1797661867,
+        "narHash": "sha256-UUFkS4qELvKS1mMOPNz5/zmHQYyoAmtnbUxMZNXkXd0=",
+        "owner": "ajayyy",
+        "repo": "ExtensionTranslations",
+        "rev": "a9b57c5d19ae2ce3a6be05e3d3f6d51321e5198f",
+        "type": "github"
+      },
+      "original": {
+        "owner": "ajayyy",
+        "repo": "ExtensionTranslations",
+        "type": "github"
+      }
+    },
+    "extension-maze-utils": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1798485840,
+        "narHash": "sha256-4OeZLHZLfcRweCln3fG0ELem6TYcIbjgQ8NoUDoq+Ng=",
+        "owner": "ajayyy",
+        "repo": "maze-utils",
+        "rev": "2f3e054817b84721b475ec5bb97cd157b540a10c",
+        "type": "github"
+      },
+      "original": {
+        "owner": "ajayyy",
+        "repo": "maze-utils",
+        "type": "github"
+      }
+    },
+    "extension-opfs-explorer": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1788274892,
+        "narHash": "sha256-tBq38W7vDCtE3NDZ2fjT22yaYwHzMxjN/4SF2R7ZjDk=",
+        "owner": "hasanbayatme",
+        "repo": "opfs-explorer",
+        "rev": "8e6dce5a841137eb0d0f62c46138d633de953eb5",
+        "type": "github"
+      },
+      "original": {
+        "owner": "hasanbayatme",
+        "repo": "opfs-explorer",
+        "type": "github"
+      }
+    },
+    "extension-refined-github": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1798533786,
+        "narHash": "sha256-d7zxugzt+lx8GeQkULTgowGviVRJ0kGO3amrtH7mk2Q=",
+        "owner": "refined-github",
+        "repo": "refined-github",
+        "rev": "2f8da48da159755a8c7484a960dc44fadb62ec7e",
+        "type": "github"
+      },
+      "original": {
+        "owner": "refined-github",
+        "repo": "refined-github",
+        "type": "github"
+      }
+    },
+    "extension-sponsorblock": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1798486466,
+        "narHash": "sha256-18QetwIiVmc0j2IoNflVt/QonLi+sEdX8qPMGvt96Xc=",
+        "owner": "ajayyy",
+        "repo": "SponsorBlock",
+        "rev": "ce241a1c7326be8bd5c1a535d7ab58a0929080f1",
+        "type": "github"
+      },
+      "original": {
+        "owner": "ajayyy",
+        "repo": "SponsorBlock",
+        "type": "github"
+      }
+    },
+    "extension-thingport": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1798568306,
+        "narHash": "sha256-mjiR7A6pbjcIDjEsz+Qurvk9U/HPMQJCygRwppdK2d4=",
+        "owner": "Thingport",
+        "repo": "Thingport",
+        "rev": "4f92fd5e7f5b3cc95cae6c05d27038859230ae13",
+        "type": "github"
+      },
+      "original": {
+        "owner": "Thingport",
+        "repo": "Thingport",
+        "type": "github"
+      }
+    },
+    "extension-uassets": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1798565536,
+        "narHash": "sha256-/wqLY7KcURhzWoTvhwPNVmGf/qTyVt5rvWq0b2tvCyY=",
+        "owner": "uBlockOrigin",
+        "repo": "uAssets",
+        "rev": "01f64e8b4ca885a0da2515e894d3797a40178d9f",
+        "type": "github"
+      },
+      "original": {
+        "owner": "uBlockOrigin",
+        "repo": "uAssets",
+        "type": "github"
+      }
+    },
+    "extension-uassets-prod": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1798565551,
+        "narHash": "sha256-eCKAwgycXnBasc0RPKsH94I0xiGMqgOcv3cc2zzDOpU=",
+        "owner": "uBlockOrigin",
+        "repo": "uAssets",
+        "rev": "994db9cc5d5f898ef4d0c53a4c785b69d17282e8",
+        "type": "github"
+      },
+      "original": {
+        "owner": "uBlockOrigin",
+        "ref": "gh-pages",
+        "repo": "uAssets",
+        "type": "github"
+      }
+    },
+    "extension-ublock": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1798548304,
+        "narHash": "sha256-k5CXp0OAcvHGLgHFWjl5WTmd5PJjnAlVXTQRaSQXvSU=",
+        "owner": "gorhill",
+        "repo": "ublock",
+        "rev": "f123c705ad5d4434d61d70aaa77785b89063ddcc",
+        "type": "github"
+      },
+      "original": {
+        "owner": "gorhill",
+        "repo": "ublock",
+        "type": "github"
+      }
+    },
+    "extension-violentmonkey": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1798477959,
+        "narHash": "sha256-ASPmEH/UwChVGiHvPCnWgzdTqn61ilJuVRT+to1Z8xo=",
+        "owner": "violentmonkey",
+        "repo": "violentmonkey",
+        "rev": "26ed29bfe11fbd918aa4e286e1303b8f6f91b7e9",
+        "type": "github"
+      },
+      "original": {
+        "owner": "violentmonkey",
+        "repo": "violentmonkey",
+        "type": "github"
+      }
+    },
     "fetlife-browser": {
       "inputs": {
         "nixpkgs": [
@@ -1259,11 +1484,11 @@
     "noctalia-cloudburst": {
       "flake": false,
       "locked": {
-        "lastModified": 1797947849,
-        "narHash": "sha256-1c1D6InMn233oYsH30G423hZO+rrkA9Ktt0n0ZOkYAs=",
+        "lastModified": 1798490630,
+        "narHash": "sha256-CQefWEenCmCjEU44dJGx/jzkjRvnE7jlQBAOTkx/eqM=",
         "owner": "C10udburst",
         "repo": "noctalia-v5",
-        "rev": "a6467e69652505808d2acb3508101c0295d13f2d",
+        "rev": "89573dc38ca48791e354f4de0f4860cdec6e02ad",
         "type": "github"
       },
       "original": {
@@ -1619,6 +1844,20 @@
         "curveswb": "curveswb",
         "driftwm": "driftwm",
         "driftwm-desktop": "driftwm-desktop",
+        "extension-bw-lite": "extension-bw-lite",
+        "extension-consent-o-matic": "extension-consent-o-matic",
+        "extension-dearrow": "extension-dearrow",
+        "extension-fastforward": "extension-fastforward",
+        "extension-locales": "extension-locales",
+        "extension-maze-utils": "extension-maze-utils",
+        "extension-opfs-explorer": "extension-opfs-explorer",
+        "extension-refined-github": "extension-refined-github",
+        "extension-sponsorblock": "extension-sponsorblock",
+        "extension-thingport": "extension-thingport",
+        "extension-uassets": "extension-uassets",
+        "extension-uassets-prod": "extension-uassets-prod",
+        "extension-ublock": "extension-ublock",
+        "extension-violentmonkey": "extension-violentmonkey",
         "fetlife-browser": "fetlife-browser",
         "flake-file": "flake-file",
         "freecad-searchbar": "freecad-searchbar",
