@@ -23,7 +23,6 @@ NPM_SPECS=(
   "modules/shell/utils/llm/pi/_npm-deps-hash pi-web package-lock.json"
   "modules/gui/apps/browser/_hashes/consent-o-matic extension-consent-o-matic package-lock.json"
   "modules/gui/apps/browser/_hashes/dearrow extension-dearrow package-lock.json modules/gui/apps/browser/_locks/fix-resolved.jq"
-  "modules/gui/apps/browser/_hashes/fastforward extension-fastforward package-lock.json"
   "modules/gui/apps/browser/_hashes/opfs-explorer extension-opfs-explorer package-lock.json"
   "modules/gui/apps/browser/_hashes/refined-github extension-refined-github package-lock.json"
   "modules/gui/apps/browser/_hashes/sponsorblock extension-sponsorblock package-lock.json modules/gui/apps/browser/_locks/fix-resolved.jq"
