@@ -139,27 +139,6 @@
       outDir = "dist/chrome";
     };
 
-    fastforward = mkExtension {
-      pname = "fastforward";
-      extensionKey = extKeys.fastforward.key;
-      src = inputs.extension-fastforward;
-      depsHash = npmHash "fastforward";
-      # `nover` mode versions via `git rev-list --count HEAD`, which is
-      # undefined for flake sources (no .git) → invalid "0.undefined"
-      # manifest. Use `ver` mode and derive version.txt from the source's
-      # own platform manifest instead.
-      postPatch = ''
-        ${pkgs.jq}/bin/jq -r '.version' platform_spec/chromium/manifest.json > version.txt
-      '';
-      buildPhase = ''
-        runHook preBuild
-        export HOME=$TMPDIR
-        npm run build -- chromium ver
-        runHook postBuild
-      '';
-      outDir = "build/FastForward.chromium";
-    };
-
     consentOmatic = mkExtension {
       pname = "consent-o-matic";
       extensionKey = extKeys.consentOmatic.key;
@@ -216,10 +195,6 @@ in {
     deArrow = lib.mkOption {
       type = lib.types.bool;
       default = extCfg.enable && true;
-    };
-    fastforward = lib.mkOption {
-      type = lib.types.bool;
-      default = extCfg.enable && !isSlow;
     };
     thingport = lib.mkOption {
       type = lib.types.bool;
@@ -288,10 +263,6 @@ in {
         };
         extension-thingport = {
           url = "github:Thingport/Thingport";
-          flake = false;
-        };
-        extension-fastforward = {
-          url = "github:fastforwardteam/fastforward";
           flake = false;
         };
         extension-consent-o-matic = {

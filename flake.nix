@@ -34,10 +34,6 @@
       url = "github:ajayyy/DeArrow";
       flake = false;
     };
-    extension-fastforward = {
-      url = "github:fastforwardteam/fastforward";
-      flake = false;
-    };
     extension-locales = {
       url = "github:ajayyy/ExtensionTranslations";
       flake = false;

@@ -58,7 +58,10 @@
       prompt_for_download = false;
     };
     enable_do_not_track = true;
-    toolbar.pinned_actions = ["kActionShowChromeLabs" "kActionDevTools"];
+    toolbar.pinned_actions = [
+      "kActionShowChromeLabs"
+      "kActionDevTools"
+    ];
     translate.enabled = true;
     vertical_tabs = {
       collapsed_state = true;
@@ -85,6 +88,17 @@ in {
       };
     }
     (lib.mkIf cfg.enable {
+      # Google as the default search engine. Policy keys (verified against
+      # the Chromium 159 build's policy strings) are stable across updates,
+      # unlike seeding the internal Preferences schema.
+      environment.etc."chromium/policies/managed/GroupPolicy.json".text = builtins.toJSON {
+        DefaultSearchProviderEnabled = true;
+        DefaultSearchProviderName = "Google";
+        DefaultSearchProviderKeyword = "google";
+        DefaultSearchProviderSearchURL = "https://www.google.com/search?q={searchTerms}";
+        DefaultSearchProviderSuggestURL = "https://www.google.com/complete/search?client=chrome&q={searchTerms}";
+      };
+
       home-manager.users.cloudburst = {
         programs.chromium = {
           enable = true;
@@ -106,8 +120,6 @@ in {
         };
 
         # Seed Local State labs + Default/Preferences declaratively
-        # (see BROWSER.md); pinned extension IDs are kept in sync on
-        # every start without clobbering user changes.
         systemd.user.services.chromium-state = {
           Unit.Description = "Set Chromium flags and preferences declaratively";
           Install.WantedBy = ["default.target"];
@@ -133,7 +145,6 @@ in {
               PINNED='${builtins.toJSON (map (n: extKeys.${n}.id) extKeys.pinned)}'
               EXISTING='{}'
               [ -f "$PREFS" ] && EXISTING=$(cat "$PREFS")
-              # BROWSER.md prefs act as defaults (user values win);
               # pinned extension IDs are enforced on every run.
               ${pkgs.jq}/bin/jq -n \
                 --argjson seed '${builtins.toJSON prefsSeed}' \

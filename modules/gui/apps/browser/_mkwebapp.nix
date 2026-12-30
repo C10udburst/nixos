@@ -38,10 +38,16 @@
     if size != ""
     then " --window-size=${size}"
     else "";
-  # --class pins the window's WM_CLASS / Wayland app_id to the desktop
-  # item's own ID, so driftwm (and other tools) resolve the window back
-  # to this entry instead of chromium's per-profile generated class.
   appId = "webapp-${sanitizedName}";
+  # Wayland: chromium ignores --class and derives app_id from the URL:
+  # chrome-<host>__-<profile-dir>. startupWMClass must match that.
+  urlHost = let
+    m = builtins.match "https?://([^/]+).*" url;
+  in
+    if m == null
+    then ""
+    else builtins.head m;
+  waylandClass = "chrome-${urlHost}__-Default";
 in
   pkgs.makeDesktopItem {
     name = appId;
@@ -51,7 +57,10 @@ in
       if icon != ""
       then icon
       else "chromium-browser";
-    startupWMClass = appId;
+    startupWMClass =
+      if urlHost != ""
+      then waylandClass
+      else appId;
     terminal = false;
     type = "Application";
     inherit categories;

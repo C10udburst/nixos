@@ -380,22 +380,6 @@
         "type": "github"
       }
     },
-    "extension-fastforward": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1732150111,
-        "narHash": "sha256-ztXL15JsRuhZz/mG19DkHVip+8f9xWKxYmDTDhO2N3I=",
-        "owner": "fastforwardteam",
-        "repo": "fastforward",
-        "rev": "a9b1894387e5b14892bc6c4deab1dd4edd46c0d2",
-        "type": "github"
-      },
-      "original": {
-        "owner": "fastforwardteam",
-        "repo": "fastforward",
-        "type": "github"
-      }
-    },
     "extension-locales": {
       "flake": false,
       "locked": {
@@ -1847,7 +1831,6 @@
         "extension-bw-lite": "extension-bw-lite",
         "extension-consent-o-matic": "extension-consent-o-matic",
         "extension-dearrow": "extension-dearrow",
-        "extension-fastforward": "extension-fastforward",
         "extension-locales": "extension-locales",
         "extension-maze-utils": "extension-maze-utils",
         "extension-opfs-explorer": "extension-opfs-explorer",
